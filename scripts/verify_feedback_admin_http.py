@@ -31,6 +31,8 @@ ADMIN_PATHS = {
     "/admin/feedback/audits/{judgment_id}",
     "/admin/feedback/audits/{judgment_id}/retry",
     "/admin/feedback/issues",
+    "/admin/feedback/candidates",
+    "/admin/feedback/training-readiness",
 }
 
 
@@ -40,6 +42,14 @@ def sha256_file(path: Path) -> str:
         for block in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def recursive_keys(value: Any) -> set[str]:
+    if isinstance(value, dict):
+        return set(value).union(*(recursive_keys(item) for item in value.values()))
+    if isinstance(value, list):
+        return set().union(*(recursive_keys(item) for item in value))
+    return set()
 
 
 def http_json(
@@ -139,7 +149,12 @@ def source_text_for_judgment(database: Path, judgment_id: int) -> str:
     return row[0]
 
 
-def run(database: Path, *, port: int) -> dict[str, Any]:
+def run(
+    database: Path,
+    *,
+    port: int,
+    scope: str = "actual_stored_stt_operational_shadow_only",
+) -> dict[str, Any]:
     database = database.resolve()
     source_before = sha256_file(database)
     token = secrets.token_urlsafe(32)
@@ -162,6 +177,12 @@ def run(database: Path, *, port: int) -> dict[str, Any]:
                 base_url, "/admin/feedback/audits?limit=500", token=token
             )
             issues_status, issues = http_json(base_url, "/admin/feedback/issues", token=token)
+            candidates_status, candidates = http_json(
+                base_url, "/admin/feedback/candidates", token=token
+            )
+            training_status, training = http_json(
+                base_url, "/admin/feedback/training-readiness", token=token
+            )
             readiness_status, readiness = http_json(base_url, "/ready/feedback", token=token)
 
             if not audits:
@@ -192,6 +213,7 @@ def run(database: Path, *, port: int) -> dict[str, Any]:
     leaked_keys = sorted({
         key for row in audits for key in row if key in FORBIDDEN_LIST_KEYS
     })
+    candidate_leaked_keys = sorted(recursive_keys(candidates) & FORBIDDEN_LIST_KEYS)
     issue_status_counts: dict[str, int] = {}
     issue_kind_counts: dict[str, int] = {}
     for issue in issues:
@@ -208,11 +230,22 @@ def run(database: Path, *, port: int) -> dict[str, Any]:
         "health_200": health_status == 200,
         "audit_list_200": list_status == 200,
         "issues_200": issues_status == 200,
+        "candidates_200": candidates_status == 200,
+        "training_readiness_200": training_status == 200,
         "detail_200": detail_status == 200,
         "succeeded_retry_is_409": retry_status == 409,
         "stopped_model_readiness_is_503": readiness_status == 503,
         "disabled_feature_is_503": disabled_status == 503,
         "audit_list_content_free": not leaked_keys,
+        "candidates_content_free": (
+            not candidate_leaked_keys
+            and candidates.get("contains_request_content") is False
+            and candidates.get("contains_user_ids") is False
+        ),
+        "training_readiness_content_free": (
+            training.get("contains_request_content") is False
+            and training.get("contains_user_ids") is False
+        ),
         "detail_excludes_source_text": source_text not in json.dumps(
             detail, ensure_ascii=False
         ),
@@ -226,7 +259,7 @@ def run(database: Path, *, port: int) -> dict[str, Any]:
 
     return {
         "schema_version": "feedback-admin-http-shadow-v0.2",
-        "scope": "actual_stored_stt_operational_shadow_only",
+        "scope": scope,
         "quality_claim_allowed": False,
         "database_sha256_before": source_before,
         "database_sha256_after": source_after,
@@ -239,6 +272,8 @@ def run(database: Path, *, port: int) -> dict[str, Any]:
             "authenticated_health_status": health_status,
             "authenticated_audit_list_status": list_status,
             "authenticated_issue_list_status": issues_status,
+            "authenticated_candidate_list_status": candidates_status,
+            "authenticated_training_readiness_status": training_status,
             "authenticated_detail_status": detail_status,
             "succeeded_job_retry_status": retry_status,
             "model_stopped_readiness_status": readiness_status,
@@ -252,10 +287,20 @@ def run(database: Path, *, port: int) -> dict[str, Any]:
             "issue_group_count": len(issues),
             "issue_status_counts": dict(sorted(issue_status_counts.items())),
             "issue_kind_member_counts": dict(sorted(issue_kind_counts.items())),
+            "candidate_review_alert_count": candidates["review_alert_count"],
+            "candidate_training_candidate_count": candidates["training_candidate_count"],
+            "candidate_contains_content_keys": False,
+            "training_admission_status": training["status"],
+            "training_eligible_distinct_judgment_count": training[
+                "eligible_distinct_judgment_count"
+            ],
+            "training_dataset_generation_allowed": training[
+                "dataset_generation_allowed"
+            ],
             "detail_contains_source_text": False,
         },
         "limitations": (
-            "Actual stored-STT operational wiring and access-control evidence only; "
+            "Operational wiring and access-control evidence only; "
             "not a language-quality or production-approval claim."
         ),
     }
@@ -267,6 +312,15 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--port", type=int, default=18001)
     parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument(
+        "--scope",
+        choices=(
+            "actual_stored_stt_operational_shadow_only",
+            "single_audit_isolated_smoke",
+            "synthetic_operational_branch_wiring_only",
+        ),
+        default="actual_stored_stt_operational_shadow_only",
+    )
     args = parser.parse_args()
 
     if not 1024 <= args.port <= 65534:
@@ -276,7 +330,7 @@ def main() -> int:
         print(f"refusing to overwrite {args.output}", file=sys.stderr)
         return 1
     try:
-        result = run(args.database, port=args.port)
+        result = run(args.database, port=args.port, scope=args.scope)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         temporary = args.output.with_suffix(args.output.suffix + ".tmp")
         temporary.write_text(

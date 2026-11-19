@@ -52,10 +52,10 @@ def percentile(values: list[float], percentile_value: float) -> float | None:
     return round(ordered[rank], 3)
 
 
-def load_inputs(path: Path) -> list[dict[str, Any]]:
+def load_inputs(path: Path, *, expected_count: int = 200) -> list[dict[str, Any]]:
     rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-    if len(rows) != 200 or len({row["id"] for row in rows}) != 200:
-        raise ValueError("synthetic shadow input must contain 200 unique IDs")
+    if len(rows) != expected_count or len({row["id"] for row in rows}) != expected_count:
+        raise ValueError(f"shadow input must contain {expected_count} unique IDs")
     for row in rows:
         if set(row) != {"id", "input", "stratum"}:
             raise ValueError("input row contains unsupported fields")
@@ -100,7 +100,11 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     if judgment_raw_path.exists() and not args.overwrite:
         raise FileExistsError(f"refusing to overwrite {judgment_raw_path}")
 
-    rows = load_inputs(inputs_path)
+    bounded_size = getattr(args, "bounded_sample_size", None)
+    if bounded_size is not None and not 1 <= bounded_size <= 10:
+        raise ValueError("bounded_sample_size must be between 1 and 10")
+    expected_count = 200 if bounded_size is None else bounded_size
+    rows = load_inputs(inputs_path, expected_count=expected_count)
     engine = create_engine(f"sqlite:///{database_path}", connect_args={"check_same_thread": False})
     Base.metadata.create_all(engine)
     SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
@@ -217,8 +221,8 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                     "adapter_sha256": args.judgment_adapter_sha256,
                 })
                 db.commit()
-            if index % 10 == 0:
-                print(f"judgment {index}/200", file=sys.stderr, flush=True)
+            if index % 10 == 0 or index == len(rows):
+                print(f"judgment {index}/{len(rows)}", file=sys.stderr, flush=True)
 
         before_hash = judgment_snapshot(db)
         queued = db.query(models.FeedbackAuditJob).count()
@@ -259,6 +263,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
             if scope == "synthetic_operational_shadow_only"
             else "actual-stored-stt-feedback-shadow-result-v0.1"
         ),
+        "bounded_sample_size": bounded_size,
         "scope": scope,
         "quality_claim_allowed": False,
         "source_runtime": "gpu_bf16",
@@ -323,6 +328,7 @@ def main() -> int:
     parser.add_argument("--database", type=Path, required=True)
     parser.add_argument("--summary", type=Path, required=True)
     parser.add_argument("--judgment-endpoint", default="http://127.0.0.1:1234/v1/chat/completions")
+    parser.add_argument("--bounded-sample-size", type=int)
     parser.add_argument("--judgment-model", default="judgment-v02d")
     parser.add_argument("--judgment-adapter", default="judgment-qwen3-4b-failure-focus-v0.2-d")
     parser.add_argument("--judgment-model-sha256")

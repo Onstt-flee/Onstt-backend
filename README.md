@@ -52,7 +52,7 @@ holdout v0.10에서 Stage 1/2 계약 100%, 불일치 정밀도·재현율 100%, 
 - 연구·staging 기준선: `Qwen3-4B + judgment-v0.2-D LoRA` 단독
 - 최종 운영 승격 후보: 없음
 - 운영 기본값 승인 모델: 없음
-- 현재 단계: feedback-v0.8은 내부 shadow만 유지하고, 최종 후보 v0.9는 Stage 2 계약 95%로 미채택. 피드백 연구는 동결했으며 운영 승인 피드백모델은 없음
+- 현재 단계: feedback-v0.8은 내부 shadow만 유지한다. 실제 저장 STT 비중복 15건에서 판단 계약과 피드백 audit이 모두 성공했다. 비동의·검수불가·계약 실패를 원문 없이 집계하는 관리자 후보 API도 구현했지만, 반복 기준을 충족한 학습 후보는 현재 0건이다. 라벨 없는 운영 검증이므로 품질·학습자 노출 승인은 아니며 운영 승인 피드백모델은 없음
 
 기존 `POST /utterances/{id}/analyze`의 이진 분석 계약은 그대로 유지합니다. 별도 `POST /utterances/{id}/judgment`는 3단계 판단 계약을 사용하며 `JUDGMENT_ENABLED=false`가 기본값입니다. 모델 서버가 없거나 출력 계약을 위반하면 판단 보류로 위장하지 않고 HTTP 503을 반환합니다.
 
@@ -60,7 +60,7 @@ holdout v0.10에서 Stage 1/2 계약 100%, 불일치 정밀도·재현율 100%, 
 
 | 작업 과정 | 우선 참고할 Markdown | 용도 |
 | --- | --- | --- |
-| 현재 모델·검증·승인 범위 통합 요약 | [`docs/MODEL_SYSTEM_STATUS_2026-10-15.md`](docs/MODEL_SYSTEM_STATUS_2026-10-15.md) | 판단 v0.2-D와 feedback-v0.3의 역할, 핵심 결과, 한계, Git 상태와 다음 작업을 한 번에 확인 |
+| 현재 모델·검증·승인 범위 통합 요약 | [`docs/MODEL_SYSTEM_STATUS_2026-10-22.md`](docs/MODEL_SYSTEM_STATUS_2026-10-22.md) | 판단 v0.2-D·feedback-v0.8의 상태, 실제 shadow 32건, admission 0/100, 금지 경계와 다음 트리거를 한 번에 확인 |
 | 전체 진행 현황·완료/미완료 구분 | [`PROGRESS.md`](PROGRESS.md) | 매 작업 후 계속 갱신하는 단일 진행 현황 문서 |
 | GPU 피드백 듀얼모델 설계·구현 | [`docs/FEEDBACK_DUAL_MODEL_DESIGN.md`](docs/FEEDBACK_DUAL_MODEL_DESIGN.md) | 검수 계약, DB·worker·관리 API 경계, 봉인 데이터와 다음 실행 순서 |
 | 피드백 staging 배포 | [`deployment/feedback-staging/README.md`](deployment/feedback-staging/README.md) | A6000 듀얼 vLLM 자원 배분, 비활성 기본값, 서비스 시작·장애 처리 |
@@ -97,6 +97,11 @@ holdout v0.10에서 Stage 1/2 계약 100%, 불일치 정밀도·재현율 100%, 
 | feedback-v0.8 실제 STT shadow·실패 단계 진단 | [`training/feedback/FEEDBACK_V0.8_ACTUAL_STT_SHADOW_RESULT.md`](training/feedback/FEEDBACK_V0.8_ACTUAL_STT_SHADOW_RESULT.md) | audit coverage 195/198로 운영 게이트 실패, 최종 실패 3건 모두 Stage 2 계약 실패·원문 비노출 진단 |
 | feedback-v0.3 합성 비노출 shadow | [`training/feedback/FEEDBACK_V0.3_SYNTHETIC_SHADOW_RESULT.md`](training/feedback/FEEDBACK_V0.3_SYNTHETIC_SHADOW_RESULT.md) | 실제 데이터 부재 시 200건 운영 배선 검증, 판단 불변성·queue 무결성·지연시간과 품질 주장 금지 경계 |
 | feedback-v0.3 실제 저장 STT shadow | [`training/feedback/FEEDBACK_V0.3_ACTUAL_STT_SHADOW_RESULT.md`](training/feedback/FEEDBACK_V0.3_ACTUAL_STT_SHADOW_RESULT.md) | 실제 200건 계약·재시도·격리·불변성 결과와 품질 주장 금지 경계 |
+| 비중복 실제 STT 제한 배치 | [`v0.1`](evaluation/feedback/bounded_actual_v0.1.result.json), [`v0.2`](evaluation/feedback/bounded_actual_v0.2.result.json), [`v0.3`](evaluation/feedback/bounded_actual_v0.3.result.json), [`v0.4`](evaluation/feedback/bounded_actual_v0.4.result.json), [`가용성 검사기`](scripts/check_feedback_actual_input_availability.py) | 실제 저장 STT 총 32건의 판단 계약·feedback-v0.8 audit 32/32, 모두 `agree`. 인증 snapshot 5개·고유 175종 제외 후 현재 신규 입력 0건이며 모델 기동 전 읽기 전용으로 재확인 가능 |
+| 피드백 관리자 검수 후보 집계 | [`evaluation/feedback/review_candidates_v0.1.result.json`](evaluation/feedback/review_candidates_v0.1.result.json) | 비동의·검수불가·계약 실패의 내용 없는 경고 그룹, 반복 3건 미만 학습 제외와 수동 승인 경계 |
+| 검수 후보 보호 API HTTP smoke | [`evaluation/feedback/review_candidates_v0.1.admin-http.result.json`](evaluation/feedback/review_candidates_v0.1.admin-http.result.json) | Swagger 경로, 비인증 401, 인증 200, 기능 비활성 503, 후보 내용 비노출과 DB 불변성 |
+| 피드백 학습 데이터 admission | [`evaluation/feedback/training_admission_v0.1.result.json`](evaluation/feedback/training_admission_v0.1.result.json) | 반복 비동의 고유 판단 100건 기준, 현재 0/100 `not_ready`, 데이터셋 생성·자동 학습·자동 배포 차단 |
+| admission 연동 학습 데이터·preflight | [`scripts/check_feedback_retraining_state.py`](scripts/check_feedback_retraining_state.py), [`scripts/materialize_feedback_training_jsonl.py`](scripts/materialize_feedback_training_jsonl.py), [`scripts/mix_feedback_training_anchors.py`](scripts/mix_feedback_training_anchors.py), [`scripts/prepare_feedback_retraining_plan.py`](scripts/prepare_feedback_retraining_plan.py), [`training/judgment/train_feedback_retraining_plan.py`](training/judgment/train_feedback_retraining_plan.py), [`scripts/bind_feedback_retraining_candidate.py`](scripts/bind_feedback_retraining_candidate.py), [`scripts/execute_feedback_holdout_v0_6_once.py`](scripts/execute_feedback_holdout_v0_6_once.py) | `ready`일 때만 수동 학습·후보 결합을 허용하고, v0.6은 원자적 claim 뒤 정확히 한 번 실행·채점함. 성공과 실패 모두 소비 receipt를 남겨 재실행을 차단하며 현재 0/100에서는 실제 산출물·추론이 없음 |
 | feedback 관리자 API 합성 shadow | [`training/feedback/FEEDBACK_V0.3_ADMIN_SHADOW_RESULT.md`](training/feedback/FEEDBACK_V0.3_ADMIN_SHADOW_RESULT.md) | Bearer 보호, 목록 비노출, 이슈 집계, retry 차단과 모델 장애 readiness 503 검증 |
 | 실제 STT 관리자 집계 결과 | [`evaluation/feedback/actual_shadow_v0.1.admin.result.json`](evaluation/feedback/actual_shadow_v0.1.admin.result.json) | DB 불변성, 고유 판단 기준 반복 그룹, 계약 실패 경고와 내용 비노출 집계 |
 | 실제 STT 관리자 HTTP/Swagger 결과 | [`evaluation/feedback/actual_shadow_v0.1.admin-http.result.json`](evaluation/feedback/actual_shadow_v0.1.admin-http.result.json) | Swagger/OpenAPI, 인증, 보호 API, retry 차단, readiness·비활성 503과 DB 불변성 |
@@ -142,6 +147,8 @@ holdout v0.10에서 Stage 1/2 계약 100%, 불일치 정밀도·재현율 100%, 
 | 제한 용량 shadow 큐 실기동 | [`training/judgment/STAGING_ANALYZE_SHADOW_QUEUE_RESULT.md`](training/judgment/STAGING_ANALYZE_SHADOW_QUEUE_RESULT.md) | 단일 worker·64건·TTL 30초, 동일 burst 처리 26/26·drop 0·큐 대기 p95 14.88초 |
 | shadow 입력률별 rate probe | [`training/judgment/STAGING_ANALYZE_SHADOW_RATE_RESULT.md`](training/judgment/STAGING_ANALYZE_SHADOW_RATE_RESULT.md) | admission 전 10 req/s에서 queue full·TTL bounded drop과 응답 100/100 보호 |
 | shadow admission 결과 | [`training/judgment/STAGING_ANALYZE_SHADOW_ADMISSION_RESULT.md`](training/judgment/STAGING_ANALYZE_SHADOW_ADMISSION_RESULT.md) | 1 req/s token bucket, 100/100 응답 보호, shadow 23건·sampled out 77건·failure/drop 0 |
+| shadow 100건 운영 관찰 | [`evaluation/judgment/shadow_observation_v0.1.result.json`](evaluation/judgment/shadow_observation_v0.1.result.json) | 합성 0.5 req/s, 응답·shadow 계약 100/100, 재시도·실패·drop 0, p95 644.084ms, 판단 DB 저장 0 |
+| 피드백 재학습용 신규 holdout v0.6 | [`evaluation/judgment/holdout_v0.6.manifest.json`](evaluation/judgment/holdout_v0.6.manifest.json), [`evaluation/judgment/holdout_v0.6.protocol.json`](evaluation/judgment/holdout_v0.6.protocol.json) | 자동 검증 120문항, 기존 평가·학습·RAG 정확/근접 중복 0, 모델 추론 0회, 후보 결합 전 봉인 상태 |
 | v0.2.1 원문 보존 프롬프트 실험 | [`training/judgment/V0.2_1_PROMPT_HARDENING_RESULT.md`](training/judgment/V0.2_1_PROMPT_HARDENING_RESULT.md) | 동일 서버 v0.2 대조, 구조·판단·재현율 후퇴와 미채택 근거 |
 | v0.2-G 합성 계약 보강 실험 | [`training/judgment/V0.2_G_TRAIN_AND_DEV72_RESULT.md`](training/judgment/V0.2_G_TRAIN_AND_DEV72_RESULT.md) | 운영 원문 미사용 108문항, 45-step 학습과 D/G 개발셋 비교·미채택 근거 |
 | v0.2-H 고정 노출 샘플링 실험 | [`training/judgment/V0.2_H_TRAIN_AND_DEV72_RESULT.md`](training/judgment/V0.2_H_TRAIN_AND_DEV72_RESULT.md) | 같은 G 의미 소스의 720개 노출 고정, D/G/H 비교와 미채택·v0.4 미사용 근거 |

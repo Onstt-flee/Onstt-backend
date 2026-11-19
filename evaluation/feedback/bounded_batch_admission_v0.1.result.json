@@ -1,0 +1,27 @@
+{
+  "schema_version": "feedback-bounded-batch-admission-v0.1",
+  "scope": "actual_gpu_judgment_read_only_admission",
+  "passed": true,
+  "admitted": false,
+  "reason": "insufficient_eligible_judgments",
+  "required_count": 5,
+  "eligible_count": 1,
+  "maximum_batch_size": 10,
+  "after_judgment_id": 0,
+  "judgment_model": "judgment-v02d",
+  "judgment_adapter": "judgment-qwen3-4b-failure-focus-v0.2-d",
+  "selection_sha256": null,
+  "source_counts": {
+    "judgment_provenance": 1,
+    "judgment_results": 1,
+    "utterances": 342
+  },
+  "source_database_sha256_before": "d63b1c2992df82834216f0ecf861b0e874faa9645a579139f55e6c33fa4356ae",
+  "source_database_sha256_after": "d63b1c2992df82834216f0ecf861b0e874faa9645a579139f55e6c33fa4356ae",
+  "source_database_unchanged": true,
+  "lifecycle_started": false,
+  "model_inference_count": 0,
+  "contains_request_content": false,
+  "quality_claim_allowed": false,
+  "authorizes_learner_exposure": false
+}

@@ -53,6 +53,7 @@ class JudgmentDeploymentTemplateTests(unittest.TestCase):
     def test_api_unit_is_single_worker_fail_closed_and_isolated(self):
         content = (DEPLOYMENT / "stt-api-judgment-staging.service").read_text()
         self.assertIn("--workers 1", content)
+        self.assertIn("--no-access-log", content)
         self.assertNotIn("--workers 2", content)
         self.assertIn("scripts.check_judgment_staging", content)
         self.assertIn("--skip-live", content)
@@ -67,6 +68,8 @@ class JudgmentDeploymentTemplateTests(unittest.TestCase):
         content = (DEPLOYMENT / "judgment-vllm.service").read_text()
         self.assertIn("VLLM_USE_FLASHINFER_SAMPLER=0", content)
         self.assertIn("--generation-config vllm", content)
+        self.assertIn("--no-enable-log-requests", content)
+        self.assertIn("--disable-uvicorn-access-log", content)
         self.assertIn("--host 127.0.0.1", content)
         self.assertIn("--port 1234", content)
         self.assertIn("--lora-modules judgment-v02d=", content)
@@ -81,6 +84,9 @@ class JudgmentDeploymentTemplateTests(unittest.TestCase):
             self.assertNotIn("[Install]", content.replace("# Deliberately no [Install]", ""))
             self.assertIn("--host 127.0.0.1", content)
         self.assertIn("--workers 1", api)
+        self.assertIn("--no-access-log", api)
+        self.assertIn("--no-enable-log-requests", model)
+        self.assertIn("--disable-uvicorn-access-log", model)
         self.assertIn("%S/stt-api-judgment-staging/stt_data.db", api)
         self.assertNotIn("Requires=judgment-vllm.service", api)
 

@@ -1,0 +1,22 @@
+{
+  "schema_version": "feedback-bounded-shadow-v0.1",
+  "scope": "two_fixed_synthetic_operational_cases",
+  "passed": true,
+  "case_count": 2,
+  "verdict_counts": {
+    "disagree": 1,
+    "unreviewable": 1
+  },
+  "audit_count": 2,
+  "lifecycle_preflight_passed": true,
+  "worker_started": false,
+  "feature_flags_remained_disabled": true,
+  "all_services_stopped": true,
+  "staging_database_sha256_before": "d63b1c2992df82834216f0ecf861b0e874faa9645a579139f55e6c33fa4356ae",
+  "staging_database_sha256_after": "d63b1c2992df82834216f0ecf861b0e874faa9645a579139f55e6c33fa4356ae",
+  "staging_database_unchanged": true,
+  "private_database_sha256": "ee62f559a074754e35845200de13df0c91bcfef745bb4108d952ed9ba948be39",
+  "contains_request_content": false,
+  "quality_claim_allowed": false,
+  "authorizes_learner_exposure": false
+}

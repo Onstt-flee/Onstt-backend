@@ -3,14 +3,18 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
+import re
+import sqlite3
 import stat
 import subprocess
 import tempfile
 import time
 import urllib.request
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
@@ -106,6 +110,90 @@ def set_environment_flag(path: Path, name: str, enabled: bool) -> None:
 
 def set_environment_enabled(path: Path, enabled: bool) -> None:
     set_environment_flag(path, "JUDGMENT_ENABLED", enabled)
+
+
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _safe_database_stat(path: Path) -> os.stat_result:
+    metadata = path.lstat()
+    if stat.S_ISLNK(metadata.st_mode) or not stat.S_ISREG(metadata.st_mode):
+        raise RuntimeError("staging database must be a regular non-symlink file")
+    if metadata.st_uid != os.getuid():
+        raise RuntimeError("staging database must be owned by the current user")
+    if stat.S_IMODE(metadata.st_mode) & 0o077:
+        raise RuntimeError("staging database permissions must not allow group/other access")
+    return metadata
+
+
+def backup_database(
+    paths: UserStagingPaths, *, generated_at: str | None = None
+) -> dict[str, Any]:
+    _safe_database_stat(paths.database)
+    stamp = generated_at or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    if re.fullmatch(r"[0-9]{8}T[0-9]{6}Z", stamp) is None:
+        raise ValueError("generated_at must use YYYYMMDDTHHMMSSZ")
+
+    backup_root = paths.database.parent / "backups"
+    backup_root.mkdir(mode=0o700, parents=True, exist_ok=True)
+    root_metadata = backup_root.lstat()
+    if stat.S_ISLNK(root_metadata.st_mode) or not stat.S_ISDIR(root_metadata.st_mode):
+        raise RuntimeError("backup root must be a non-symlink directory")
+    if root_metadata.st_uid != os.getuid() or stat.S_IMODE(root_metadata.st_mode) & 0o077:
+        raise RuntimeError("backup root must be private and owned by the current user")
+
+    destination = backup_root / f"stt_data.{stamp}.sqlite3"
+    if destination.exists() or destination.is_symlink():
+        raise FileExistsError(destination)
+
+    descriptor, temporary_name = tempfile.mkstemp(prefix=".stt_data.", dir=backup_root)
+    os.close(descriptor)
+    temporary = Path(temporary_name)
+    source: sqlite3.Connection | None = None
+    target: sqlite3.Connection | None = None
+    try:
+        source_uri = f"file:{paths.database.resolve()}?mode=ro"
+        source = sqlite3.connect(source_uri, uri=True)
+        target = sqlite3.connect(temporary)
+        source.backup(target)
+        quick_check = target.execute("PRAGMA quick_check").fetchone()
+        if quick_check is None or quick_check[0] != "ok":
+            raise RuntimeError("SQLite backup quick_check failed")
+        target.commit()
+        target.close()
+        target = None
+        source.close()
+        source = None
+        os.chmod(temporary, 0o600)
+        with temporary.open("rb") as stream:
+            os.fsync(stream.fileno())
+        os.replace(temporary, destination)
+        directory_fd = os.open(backup_root, os.O_RDONLY)
+        try:
+            os.fsync(directory_fd)
+        finally:
+            os.close(directory_fd)
+    finally:
+        if target is not None:
+            target.close()
+        if source is not None:
+            source.close()
+        temporary.unlink(missing_ok=True)
+
+    return {
+        "schema_version": "judgment-staging-backup-v0.1",
+        "backup_filename": destination.name,
+        "backup_sha256": _sha256_file(destination),
+        "backup_size_bytes": destination.stat().st_size,
+        "sqlite_quick_check": "ok",
+        "backup_contains_private_data": True,
+        "report_contains_request_content": False,
+    }
 
 
 def _run(runner: Runner, *arguments: str, check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -225,7 +313,7 @@ def start(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("start", "status", "stop"))
+    parser.add_argument("command", choices=("start", "status", "stop", "backup"))
     parser.add_argument("--timeout", type=float, default=180.0)
     parser.add_argument(
         "--shadow", action="store_true",
@@ -237,6 +325,8 @@ def main() -> None:
         result = start(paths, timeout=args.timeout, enable_shadow=args.shadow)
     elif args.command == "stop":
         result = stop(paths)
+    elif args.command == "backup":
+        result = backup_database(paths)
     else:
         result = status(paths)
     print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))

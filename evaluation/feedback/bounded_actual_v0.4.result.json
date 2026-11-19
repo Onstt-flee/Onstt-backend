@@ -1,0 +1,81 @@
+{
+  "schema_version": "actual-stored-stt-feedback-shadow-result-v0.1",
+  "bounded_sample_size": 7,
+  "scope": "actual_stored_stt_operational_shadow_only",
+  "quality_claim_allowed": false,
+  "source_runtime": "gpu_bf16",
+  "input_count": 7,
+  "inputs_sha256": "bcf8e931035c5dee568565474c21f5b6943ee72a54bb4aa0bd075e03654b2b15",
+  "raw_judgment_sha256": "0956bec6b27a29682a105a229b6fa4dd26b79d4ca5425fa1ed3b9b883f06f8cd",
+  "judgment": {
+    "model": "judgment-v02d",
+    "adapter": "judgment-qwen3-4b-failure-focus-v0.2-d",
+    "adapter_sha256": "2e758256afe68c3005b595f9f664b5f76734606b923dbb2c7bc858e81e9e55c6",
+    "strategy": "d_only_with_single_preservation_retry",
+    "model_calls": 7,
+    "transport_success": 7,
+    "contract_valid": 7,
+    "contract_invalid": 0,
+    "retry_attempts": 0,
+    "retry_recoveries": 0,
+    "retry_failures": 0,
+    "retry_rate": 0.0,
+    "decision_counts": {
+      "acceptable": 3,
+      "insufficient_evidence": 4
+    },
+    "latency_ms": {
+      "p50": 730.991,
+      "p95": 1270.853
+    }
+  },
+  "feedback": {
+    "model": "feedback-qwen3-8b-v08-stage2-recovery-style",
+    "adapter": "feedback-verifier-v0.8-stage2-recovery-style",
+    "adapter_sha256": "c2f5901f97474337617f8e81fa61257f5e5d556f8b61a19ab57cb3e5e91e6180",
+    "queued": 7,
+    "attempted_once": 7,
+    "job_status_counts": {
+      "succeeded": 7
+    },
+    "audit_count": 7,
+    "verdict_counts": {
+      "agree": 7
+    },
+    "issue_counts": {},
+    "stratum_verdict_counts": {
+      "stored_stt_unlabeled_bounded": {
+        "agree": 7
+      }
+    },
+    "latency_ms": {
+      "p50": 1012.909,
+      "p95": 1033.623
+    }
+  },
+  "integrity": {
+    "judgment_snapshot_before_sha256": "7219feef202d55636998308082e54eb0a9b13adc0fb2ccf2fca23a2e166b5524",
+    "judgment_snapshot_after_sha256": "7219feef202d55636998308082e54eb0a9b13adc0fb2ccf2fca23a2e166b5524",
+    "judgments_unchanged": true,
+    "duplicate_job_count": 0,
+    "duplicate_audit_count": 0,
+    "feedback_input_excludes_runtime_and_model_identity": true
+  },
+  "lifecycle": {
+    "preflight_passed": true,
+    "worker_started": false,
+    "all_services_stopped": true,
+    "feature_flags_remained_disabled": true
+  },
+  "source_integrity": {
+    "database_sha256_before": "d63b1c2992df82834216f0ecf861b0e874faa9645a579139f55e6c33fa4356ae",
+    "database_sha256_after": "d63b1c2992df82834216f0ecf861b0e874faa9645a579139f55e6c33fa4356ae",
+    "database_unchanged": true
+  },
+  "private_artifacts": {
+    "paths_tracked": false,
+    "isolated_database_sha256": "2b053ed371e68d2cbf03d8b51039bf6f02cd33ba28ac9cb4b65425ad7de303ad"
+  },
+  "contains_source_text": false,
+  "contains_user_ids": false
+}

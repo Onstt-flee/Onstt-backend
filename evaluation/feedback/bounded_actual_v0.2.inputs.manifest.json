@@ -1,0 +1,33 @@
+{
+  "schema_version": "bounded-actual-feedback-inputs-v0.1",
+  "purpose": "label_free_operational_shadow_only",
+  "quality_claim_allowed": false,
+  "input_count": 10,
+  "source_policy": "latest_eligible_japanese_stt_excluding_authenticated_snapshots",
+  "source_database_sha256": "d63b1c2992df82834216f0ecf861b0e874faa9645a579139f55e6c33fa4356ae",
+  "prior_private_inputs_sha256": "667b0b3c6a074ac9e9a1f46e5a520408dd367f2c79becfe1a7d53b08e9de1330",
+  "prior_manifest_sha256": "a19f97f42cf2c510fe055b183104bdc464519adb8e89ddeb5b5ab3cd3cb9643f",
+  "prior_snapshot_row_count": 200,
+  "excluded_prior_unique_input_count": 143,
+  "exclusion_snapshots": [
+    {
+      "private_inputs_sha256": "667b0b3c6a074ac9e9a1f46e5a520408dd367f2c79becfe1a7d53b08e9de1330",
+      "manifest_sha256": "a19f97f42cf2c510fe055b183104bdc464519adb8e89ddeb5b5ab3cd3cb9643f",
+      "row_count": 200,
+      "unique_input_count": 143
+    },
+    {
+      "private_inputs_sha256": "3fef326390a219f0bf9cbd3e79447b6f8edb22cf65da07e36de1639a86ead1ad",
+      "manifest_sha256": "3af00b26aff31e294dbf3baebdea636c30f049fbb638116dc38fcfb1a0548379",
+      "row_count": 5,
+      "unique_input_count": 5
+    }
+  ],
+  "excluded_combined_unique_input_count": 148,
+  "exact_prior_overlap_count": 0,
+  "private_inputs_sha256": "e22b91a2bcee4a7a8c70b4e07e1ce9d3d58bdf86cd8e372ef21a081b72880341",
+  "selected_fingerprint_set_sha256": "2fa6d8d18f250e70f5339214e3bb6aab05004854e9c617d7f6076f1aff8672f0",
+  "contains_source_text": false,
+  "contains_user_ids": false,
+  "private_input_path_tracked": false
+}

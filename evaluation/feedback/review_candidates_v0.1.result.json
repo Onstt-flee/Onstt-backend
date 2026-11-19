@@ -1,0 +1,64 @@
+{
+  "schema_version": "feedback-review-candidates-v0.1",
+  "review_alert_count": 3,
+  "training_candidate_count": 0,
+  "review_alerts": [
+    {
+      "group_key": "25260015d711b028c86231af155e874dee2ffdb6e6d82a4a34611769d18bf381",
+      "kind": "model_disagreement",
+      "issue_code": "false_positive",
+      "error_category": null,
+      "runtime": "gpu_bf16",
+      "existing_decision": "needs_correction",
+      "recommended_decision": "acceptable",
+      "count": 1,
+      "judgment_ids": [
+        1
+      ],
+      "status": "emerging"
+    },
+    {
+      "group_key": "6fd71d42e9460525d4b22d5f99b60c7029ed8b4b028aafde61c4545daa32e7b9",
+      "kind": "model_disagreement",
+      "issue_code": "nonminimal_correction",
+      "error_category": null,
+      "runtime": "gpu_bf16",
+      "existing_decision": "needs_correction",
+      "recommended_decision": "acceptable",
+      "count": 1,
+      "judgment_ids": [
+        1
+      ],
+      "status": "emerging"
+    },
+    {
+      "group_key": "aca3b3408c8964e60c5a7cb3ed1348972f38314d7f5605117ded02c0d710f72e",
+      "kind": "unreviewable",
+      "issue_code": null,
+      "error_category": null,
+      "runtime": "gpu_bf16",
+      "existing_decision": "needs_correction",
+      "recommended_decision": null,
+      "count": 1,
+      "judgment_ids": [
+        2
+      ],
+      "status": "emerging"
+    }
+  ],
+  "training_candidates": [],
+  "excluded_group_counts": {
+    "emerging": 2,
+    "unreviewable": 1,
+    "audit_failure": 0
+  },
+  "minimum_distinct_judgments": 3,
+  "automatic_training_allowed": false,
+  "automatic_deployment_allowed": false,
+  "contains_request_content": false,
+  "contains_user_ids": false,
+  "source_database_sha256": "ee62f559a074754e35845200de13df0c91bcfef745bb4108d952ed9ba948be39",
+  "source_database_unchanged": true,
+  "quality_claim_allowed": false,
+  "learner_exposure_allowed": false
+}

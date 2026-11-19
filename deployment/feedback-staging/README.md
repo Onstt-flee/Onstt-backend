@@ -126,3 +126,133 @@ The summary contains counts, aggregate latency and hashes only. The isolated DB
 contains source text and must remain outside Git. Even a passing run is
 label-free operational evidence and cannot be reported as grammar accuracy or
 used to enable learner-visible warnings.
+
+## No-sudo user-systemd installation
+
+Install the isolated judgment staging profile first. It creates the private
+judgment environment and the isolated SQLite database required by the dual-model
+profile:
+
+```bash
+./scripts/install_judgment_user_services.sh
+./scripts/install_feedback_user_services.sh
+```
+
+The second installer copies only these user units into
+`~/.config/systemd/user/`:
+
+- `judgment-vllm-dual.service`
+- `feedback-vllm.service`
+- `stt-api-feedback-staging.service`
+- `feedback-worker.service`
+
+Installation performs `daemon-reload` and static unit verification, but never
+starts or enables a service. The units deliberately have no `[Install]`
+section, bind API/model servers to loopback, disable request/access logging, and
+reserve GPU memory fractions of 0.30 for judgment and 0.50 for feedback. Each
+process also uses an explicit 2 GiB KV cache and one concurrent sequence;
+without the explicit cache bound, independent vLLM processes can subtract each
+other's allocation and fail during automatic cache sizing. Do not
+run the older standalone 0.80 feedback service at the same time.
+
+The installer creates `~/.config/stt-api/feedback-staging.env` with mode 0600
+only when it does not already exist. Replace every placeholder token/hash,
+retain `FEEDBACK_AUDIT_ENABLED=false`, and validate the pinned policy before any
+manual smoke test:
+
+```bash
+venv/bin/python -B scripts/validate_feedback_model_policy.py
+systemctl --user start judgment-vllm-dual.service feedback-vllm.service
+```
+
+Start the API only after both model aliases are ready. Start the worker only
+after the API uses the isolated staging database and the private feedback
+configuration is valid. Enabling audit enqueue, learner exposure, production
+promotion, or automatic startup is not authorized by this installation path.
+
+## Single-audit isolated smoke
+
+The first real worker-path smoke uses a private copy and process-scoped audit
+enablement. It never changes the source staging database.
+
+Run `scripts/run_feedback_single_audit_smoke.py` with the private source DB, an
+outside-Git working DB, and a content-free result JSON path. Set
+`FEEDBACK_AUDIT_ENABLED=true` only for that process.
+
+The fixed run created one job and one audit in the copy, preserved both source
+DB and judgment snapshots, and completed in about 1.48 seconds. The result is
+content-free operational evidence only; it is not a grammar-quality result or
+authorization for learner exposure.
+
+The protected HTTP follow-up verifies Swagger paths, bearer authentication,
+content-free list projections, source-free detail output, retry conflict, and
+disabled/model-unavailable 503 responses without changing the audit database.
+
+## Non-agree branch smoke
+
+`scripts/run_feedback_branch_smoke.py` exercises the real v0.8 worker path with
+two synthetic operational cases in a fresh private database. The fixed run
+produced one valid `disagree` with a recommendation and one valid
+`unreviewable` without a recommendation. Protected admin HTTP exposed the two
+audits as three `emerging` issue groups while keeping the database unchanged.
+This proves branch wiring and access control only; it is not language-quality
+evidence and does not authorize learner exposure.
+
+## Fail-closed dual-model lifecycle
+
+Use the lifecycle manager only after installing the user services and replacing
+all private environment placeholders:
+
+```bash
+venv/bin/python -B scripts/manage_feedback_user_staging.py status
+venv/bin/python -B scripts/manage_feedback_user_staging.py start --timeout 600
+venv/bin/python -B scripts/manage_feedback_user_staging.py stop
+```
+
+Managed start requires `JUDGMENT_ENABLED`, `JUDGMENT_SHADOW_ENABLED`, and
+`FEEDBACK_AUDIT_ENABLED` to already be `false`. It starts the judgment model,
+waits for the pinned alias, starts the feedback model and waits for its pinned
+alias, then starts the API and verifies its health and protected feedback paths.
+It never starts the worker and never enables a feature flag. Any readiness
+failure stops worker, API, feedback model, and judgment model in that order and
+forces all three flags to `false`. Managed stop applies the same reverse order.
+
+This command prepares an inert, loopback-only dual-model stack for explicit
+smoke or process-scoped shadow work. It does not authorize audit enqueue,
+learner exposure, automatic startup, or production promotion.
+
+The recorded real-host run first failed closed on the older strict API
+preflight, rolled every service back, then passed after the feedback-only user
+unit adopted explicit `--allow-disabled`. Managed stop left all four services
+inactive, ports 1234/1235/8001 empty, and the staging database hash unchanged.
+
+## Fixed bounded shadow
+
+```bash
+venv/bin/python -B scripts/run_feedback_bounded_shadow.py \
+  --database /home/cap-minsung/lora-adapter-bank/runs/feedback-v0.3/bounded-shadow-v0.1.sqlite3 \
+  --output evaluation/feedback/bounded_shadow_v0.1.result.json
+```
+
+The command starts the inert stack through the lifecycle manager, enables audit
+only inside its own process, runs exactly two fixed synthetic branch cases in a
+new private database outside Git, restores the process environment, and always
+stops the stack. It refuses an existing artifact or an in-repository private
+database. The tracked result contains only counts and hashes and is operational
+wiring evidence, not a language-quality or learner-exposure approval.
+
+## Actual bounded-batch admission
+
+```bash
+venv/bin/python -B scripts/admit_feedback_bounded_batch.py \
+  --source-database /home/cap-minsung/.local/state/stt-api-judgment-staging/stt_data.db \
+  --output evaluation/feedback/bounded_batch_admission_v0.1.result.json \
+  --sample-size 5 --after-judgment-id 0
+```
+
+Admission reads the source SQLite database in read-only mode and permits only
+exact batches from 1 through 10 eligible, provenance-bearing GPU judgments. It
+does not start the lifecycle or invoke a model. The recorded staging check found
+only 1 eligible judgment for the required 5, so execution was not admitted and
+model inference remained zero. The content-free result is an operational gate,
+not a quality metric or permission to expose feedback to learners.

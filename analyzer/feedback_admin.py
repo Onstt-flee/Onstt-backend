@@ -113,6 +113,77 @@ def issue_groups(db: Session) -> list[dict]:
     return sorted(grouped.values(), key=lambda item: (-item["count"], item["group_key"]))
 
 
+def candidate_snapshot(db: Session) -> dict:
+    """Project content-free review alerts and conservative training candidates."""
+    groups = issue_groups(db)
+    candidates = []
+    excluded = {"emerging": 0, "unreviewable": 0, "audit_failure": 0}
+    for group in groups:
+        if group["kind"] != "model_disagreement":
+            excluded[group["kind"]] += 1
+            continue
+        if group["count"] < 3:
+            excluded["emerging"] += 1
+            continue
+        candidates.append({
+            **group,
+            "eligibility": "feedback_model_reviewed_candidate",
+            "requires_admin_approval": True,
+        })
+    return {
+        "schema_version": "feedback-review-candidates-v0.1",
+        "review_alert_count": len(groups),
+        "training_candidate_count": len(candidates),
+        "review_alerts": groups,
+        "training_candidates": candidates,
+        "excluded_group_counts": excluded,
+        "minimum_distinct_judgments": 3,
+        "automatic_training_allowed": False,
+        "automatic_deployment_allowed": False,
+        "contains_request_content": False,
+        "contains_user_ids": False,
+    }
+
+
+def training_admission(db: Session, *, minimum_judgments: int = 100) -> dict:
+    """Fail closed until enough distinct, contract-valid disagreement judgments exist."""
+    if minimum_judgments != 100:
+        raise ValueError("minimum_judgments is fixed at 100")
+    snapshot = candidate_snapshot(db)
+    eligible_ids = {
+        judgment_id
+        for group in snapshot["training_candidates"]
+        for judgment_id in group["judgment_ids"]
+    }
+    eligible_count = len(eligible_ids)
+    ready = eligible_count >= minimum_judgments
+    fingerprint_payload = [
+        {
+            "group_key": group["group_key"],
+            "count": group["count"],
+            "status": group["status"],
+        }
+        for group in snapshot["training_candidates"]
+    ]
+    return {
+        "schema_version": "feedback-training-admission-v0.1",
+        "status": "ready" if ready else "not_ready",
+        "reason": "threshold_met" if ready else "insufficient_eligible_disagreements",
+        "minimum_distinct_judgments": minimum_judgments,
+        "eligible_distinct_judgment_count": eligible_count,
+        "eligible_group_count": snapshot["training_candidate_count"],
+        "candidate_set_sha256": hashlib.sha256(
+            canonical_json(fingerprint_payload).encode("utf-8")
+        ).hexdigest(),
+        "dataset_generation_allowed": ready,
+        "automatic_training_allowed": False,
+        "automatic_deployment_allowed": False,
+        "requires_new_holdout_before_training": True,
+        "contains_request_content": False,
+        "contains_user_ids": False,
+    }
+
+
 def monitoring_snapshot(db: Session) -> dict:
     counts = dict(db.query(models.FeedbackAuditJob.status, __import__("sqlalchemy").func.count())
                   .group_by(models.FeedbackAuditJob.status).all())

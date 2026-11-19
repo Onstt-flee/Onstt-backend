@@ -1,0 +1,19 @@
+{
+  "schema_version": "feedback-training-admission-v0.1",
+  "status": "not_ready",
+  "reason": "insufficient_eligible_disagreements",
+  "minimum_distinct_judgments": 100,
+  "eligible_distinct_judgment_count": 0,
+  "eligible_group_count": 0,
+  "candidate_set_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "dataset_generation_allowed": false,
+  "automatic_training_allowed": false,
+  "automatic_deployment_allowed": false,
+  "requires_new_holdout_before_training": true,
+  "contains_request_content": false,
+  "contains_user_ids": false,
+  "source_database_sha256": "ee62f559a074754e35845200de13df0c91bcfef745bb4108d952ed9ba948be39",
+  "source_database_unchanged": true,
+  "quality_claim_allowed": false,
+  "learner_exposure_allowed": false
+}

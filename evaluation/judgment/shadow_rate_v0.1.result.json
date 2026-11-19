@@ -1,0 +1,81 @@
+{
+  "schema_version": "analyze-shadow-rate-probe-v0.2",
+  "passed": true,
+  "contains_request_or_response_content": false,
+  "phase_cooldown_seconds": 0.0,
+  "input_plan_sha256": "26d609726d470130d99fb466ac0745f34e8f07bef2cd0e0a5e42776b9bc666ce",
+  "phases": [
+    {
+      "passed": true,
+      "target_rps": 0.5,
+      "request_count": 100,
+      "mode": "stable",
+      "response_success_count": 100,
+      "response_failure_count": 0,
+      "contract_valid_count": 100,
+      "status_counts": {
+        "200": 100
+      },
+      "error_categories": {},
+      "delivery_seconds": 198.009,
+      "arrival_span_seconds": 198.0,
+      "actual_delivery_rps": 0.5,
+      "terminal_seconds": 198.698,
+      "response_latency_ms": {
+        "p50": 9.603,
+        "p95": 10.691,
+        "max": 32.026
+      },
+      "queue_depth_after_delivery": 0,
+      "latency_scope": "process_cumulative_since_api_start",
+      "database_delta": {
+        "analyses": 100,
+        "judgment_results": 0
+      },
+      "shadow_delta": {
+        "scheduled_total": 100,
+        "enqueued_total": 100,
+        "model_invocation_total": 100,
+        "success_total": 100,
+        "failure_total": 0,
+        "dropped_total": 0,
+        "expired_total": 0,
+        "shutdown_dropped_total": 0,
+        "sampled_out_total": 0,
+        "retry_used_total": 0,
+        "retry_recovered_total": 0,
+        "decision_counts": {
+          "acceptable": 100
+        },
+        "failure_categories": {},
+        "enabled": true,
+        "configuration_valid": true,
+        "accepting": true,
+        "worker_running": true,
+        "worker_active": false,
+        "queue_capacity": 64,
+        "queue_depth": 0,
+        "item_ttl_seconds": 30.0,
+        "admission_rate_per_second": 1.0,
+        "admission_burst": 1,
+        "admission_tokens": 0.0,
+        "admission_jitter_tolerance_seconds": 0.05,
+        "persists_results": false,
+        "affects_analyze_response": false,
+        "contains_request_content": false,
+        "latency_ms": {
+          "sample_count": 100,
+          "p50": 598.08,
+          "p95": 644.084,
+          "max": 746.519
+        },
+        "queue_wait_latency_ms": {
+          "sample_count": 100,
+          "p50": 0.195,
+          "p95": 0.497,
+          "max": 0.596
+        }
+      }
+    }
+  ]
+}

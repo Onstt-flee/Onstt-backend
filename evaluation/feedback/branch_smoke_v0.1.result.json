@@ -1,0 +1,32 @@
+{
+  "schema_version": "feedback-branch-smoke-v0.1",
+  "scope": "synthetic_operational_branch_wiring_only",
+  "passed": true,
+  "case_count": 2,
+  "job_status_counts": {
+    "succeeded": 2
+  },
+  "audit_count": 2,
+  "verdict_counts": {
+    "disagree": 1,
+    "unreviewable": 1
+  },
+  "disagree_has_recommendation": true,
+  "unreviewable_has_recommendation": false,
+  "issue_group_count": 3,
+  "issue_group_kinds": [
+    "model_disagreement",
+    "model_disagreement",
+    "unreviewable"
+  ],
+  "monitor_disagreement_count": 1,
+  "monitor_unreviewable_count": 1,
+  "latency_ms": [
+    2532.897,
+    1164.948
+  ],
+  "contains_request_content": false,
+  "quality_claim_allowed": false,
+  "authorizes_learner_exposure": false,
+  "database_sha256": "f39ae63e787a6a6de7b989f9f3d7f5ad295144efdd19253d60a8674d89cc0106"
+}

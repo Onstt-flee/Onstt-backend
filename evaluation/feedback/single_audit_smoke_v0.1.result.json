@@ -1,0 +1,23 @@
+{
+  "schema_version": "feedback-single-audit-smoke-v0.1",
+  "scope": "private_isolated_database_copy",
+  "passed": true,
+  "source_database_sha256_before": "d63b1c2992df82834216f0ecf861b0e874faa9645a579139f55e6c33fa4356ae",
+  "source_database_sha256_after": "d63b1c2992df82834216f0ecf861b0e874faa9645a579139f55e6c33fa4356ae",
+  "source_database_unchanged": true,
+  "working_database_sha256": "78e41a3e885b89503b504ed87c63d9b3c106642f75490ed5eafc78c3023fdddd",
+  "judgments_unchanged": true,
+  "judgment_snapshot_before_sha256": "67be4fef6d195473b7ce16cc2ef703f8cc28979d1bbcb18d4ef3adf882ee0f49",
+  "judgment_snapshot_after_sha256": "67be4fef6d195473b7ce16cc2ef703f8cc28979d1bbcb18d4ef3adf882ee0f49",
+  "job_delta": 1,
+  "audit_delta": 1,
+  "job_status": "succeeded",
+  "job_attempts": 1,
+  "verdict": "agree",
+  "issue_code_count": 0,
+  "has_recommendation": false,
+  "latency_ms": 1477.073,
+  "contains_request_content": false,
+  "authorizes_learner_exposure": false,
+  "quality_claim_allowed": false
+}

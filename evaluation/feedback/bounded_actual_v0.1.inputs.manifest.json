@@ -1,0 +1,18 @@
+{
+  "schema_version": "bounded-actual-feedback-inputs-v0.1",
+  "purpose": "label_free_operational_shadow_only",
+  "quality_claim_allowed": false,
+  "input_count": 5,
+  "source_policy": "latest_eligible_japanese_stt_excluding_authenticated_prior_snapshot",
+  "source_database_sha256": "d63b1c2992df82834216f0ecf861b0e874faa9645a579139f55e6c33fa4356ae",
+  "prior_private_inputs_sha256": "667b0b3c6a074ac9e9a1f46e5a520408dd367f2c79becfe1a7d53b08e9de1330",
+  "prior_manifest_sha256": "a19f97f42cf2c510fe055b183104bdc464519adb8e89ddeb5b5ab3cd3cb9643f",
+  "prior_snapshot_row_count": 200,
+  "excluded_prior_unique_input_count": 143,
+  "exact_prior_overlap_count": 0,
+  "private_inputs_sha256": "3fef326390a219f0bf9cbd3e79447b6f8edb22cf65da07e36de1639a86ead1ad",
+  "selected_fingerprint_set_sha256": "46adad37a061e3fa505cc6d8328c5f643eb681efa62c0abe139598aa29b3b5ea",
+  "contains_source_text": false,
+  "contains_user_ids": false,
+  "private_input_path_tracked": false
+}

@@ -34,5 +34,9 @@ class FeedbackAdminApiTests(unittest.TestCase):
                 result = main.feedback_readiness(Response(), None)
         self.assertTrue(result["ready"])
 
+    def test_openapi_exposes_protected_candidate_projection(self):
+        self.assertIn("/admin/feedback/candidates", main.app.openapi()["paths"])
+        self.assertIn("/admin/feedback/training-readiness", main.app.openapi()["paths"])
+
 
 if __name__ == "__main__": unittest.main()

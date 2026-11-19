@@ -154,6 +154,18 @@ def feedback_issues(_: None = Depends(require_feedback_admin), db: Session = Dep
     return feedback_admin.issue_groups(db)
 
 
+@app.get("/admin/feedback/candidates", tags=["Feedback Admin"])
+def feedback_candidates(_: None = Depends(require_feedback_admin), db: Session = Depends(get_db)):
+    return feedback_admin.candidate_snapshot(db)
+
+
+@app.get("/admin/feedback/training-readiness", tags=["Feedback Admin"])
+def feedback_training_readiness(
+    _: None = Depends(require_feedback_admin), db: Session = Depends(get_db)
+):
+    return feedback_admin.training_admission(db)
+
+
 @app.post("/admin/feedback/audits/{judgment_id}/retry", tags=["Feedback Admin"])
 def retry_feedback_audit(judgment_id: int, _: None = Depends(require_feedback_admin), db: Session = Depends(get_db)):
     if not feedback_admin.retry_job(db, judgment_id):

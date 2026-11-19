@@ -1,0 +1,38 @@
+{
+  "schema_version": "feedback-dual-model-lifecycle-v0.1",
+  "scope": "operational_lifecycle_wiring_only",
+  "passed": true,
+  "initial_attempt": {
+    "passed": false,
+    "failure_stage": "disabled_api_preflight",
+    "rollback_completed": true
+  },
+  "remediation": {
+    "strict_judgment_profile_preserved": true,
+    "feedback_user_api_uses_explicit_allow_disabled": true
+  },
+  "managed_start": {
+    "preflight_passed": true,
+    "judgment_model_service": "active",
+    "feedback_model_service": "active",
+    "api_service": "active",
+    "worker_service": "inactive",
+    "judgment_enabled": false,
+    "judgment_shadow_enabled": false,
+    "feedback_audit_enabled": false
+  },
+  "managed_stop": {
+    "judgment_model_service": "inactive",
+    "feedback_model_service": "inactive",
+    "api_service": "inactive",
+    "worker_service": "inactive",
+    "stop_errors": [],
+    "ports_1234_1235_8001_empty": true
+  },
+  "database_sha256_before": "d63b1c2992df82834216f0ecf861b0e874faa9645a579139f55e6c33fa4356ae",
+  "database_sha256_after": "d63b1c2992df82834216f0ecf861b0e874faa9645a579139f55e6c33fa4356ae",
+  "database_unchanged": true,
+  "contains_request_content": false,
+  "quality_claim_allowed": false,
+  "authorizes_learner_exposure": false
+}

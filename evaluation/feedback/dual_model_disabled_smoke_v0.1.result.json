@@ -1,0 +1,50 @@
+{
+  "schema_version": "feedback-dual-model-disabled-smoke-v0.1",
+  "executed_at": "2026-10-21",
+  "passed": true,
+  "scope": "loopback_disabled_feedback_operational_smoke_only",
+  "models": {
+    "judgment_alias": "judgment-v02d",
+    "feedback_alias": "feedback-qwen3-8b-v08-stage2-recovery-style",
+    "both_aliases_ready": true,
+    "gpu_memory_mib": {
+      "judgment": 10472,
+      "feedback": 18306,
+      "total": 28778
+    },
+    "kv_cache_bytes_each": 2147483648,
+    "max_sequences_each": 1
+  },
+  "http": {
+    "openapi_status": 200,
+    "required_paths_present": 6,
+    "judgment_ready_status": 200,
+    "feedback_unauthorized_status": 401,
+    "feedback_disabled_health_status": 503,
+    "feedback_disabled_ready_status": 503
+  },
+  "worker": {
+    "started_as_service": false,
+    "disabled_direct_exit_status": 1,
+    "disabled_fail_closed": true
+  },
+  "database": {
+    "sha256_before": "d63b1c2992df82834216f0ecf861b0e874faa9645a579139f55e6c33fa4356ae",
+    "sha256_after": "d63b1c2992df82834216f0ecf861b0e874faa9645a579139f55e6c33fa4356ae",
+    "byte_identical": true,
+    "row_counts_identical": true,
+    "utterances": 342,
+    "judgment_results": 1,
+    "feedback_audit_jobs": 0,
+    "feedback_audits": 0
+  },
+  "service_state_after": "inactive",
+  "feature_flags_after": {
+    "judgment_enabled": false,
+    "feedback_audit_enabled": false
+  },
+  "contains_request_content": false,
+  "authorizes_learner_exposure": false,
+  "authorizes_production_promotion": false,
+  "limitations": "Operational wiring evidence only; no requests were submitted and no language-quality claim is made."
+}

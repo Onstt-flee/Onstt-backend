@@ -338,6 +338,20 @@ shadow가 활성화된 `/analyze` 호출에서는 다음을 확인한다.
 
 `GET /health/judgment`는 shadow 집계 추가로 `judgment-monitor-v0.2` 계약을 사용한다. 합성 입력으로 검증하고 종료 후 격리 DB를 초기 snapshot으로 복원한다. 실측 결과는 `training/judgment/STAGING_ANALYZE_SHADOW_RESULT.md`를 따른다.
 
+### 비노출 shadow 관찰 구간 자동 보고서
+
+shadow가 켜진 상태에서 일정 구간의 운영 지표를 원문 없이 고정하려면 다음을 실행한다.
+
+```bash
+venv/bin/python -B scripts/capture_judgment_shadow_observation.py \
+  --duration-seconds 300 \
+  --poll-seconds 30 \
+  --minimum-completed 100 \
+  --output evaluation/judgment/shadow_observation.result.json
+```
+
+시작과 종료 사이에 API 프로세스가 바뀌거나 카운터가 감소하면 보고서를 실패 처리한다. 완료 100건 이상, 계약 성공률 99% 이상, 재시도율 5% 이하, 누적 p95 2.5초 이하, drop 0건, 종료 시 빈 큐를 요구한다. admission에서 제외된 `sampled_out`은 장애와 분리한다. 지연시간 표본은 프로세스 시작 이후 누적값이므로 보고서에도 `process_cumulative_at_final_sample`로 표시한다. 결과에는 원문·응답·사용자/발화 ID·원시 모델 출력이 들어가지 않으며, 언어 품질이나 발음 정확도 근거로 사용하지 않는다.
+
 ### shadow OFF/ON 제한 부하 확인
 
 원본 DB나 실제 사용자 발화 ID를 사용하지 않는다. 동일 snapshot에 합성 룰 기반 발화를 넣고 OFF와 ON을 각각 새 서비스 프로세스에서 실행한다.
@@ -369,4 +383,42 @@ venv/bin/python -B -m scripts.run_analyze_shadow_rate_probe \
 ```
 
 `stable-phase`는 전 건 enqueue·모델 성공·sample/drop 0을 요구한다. `sample-phase`는 `/analyze` 응답 전 건 성공과 판단 DB 무저장을 유지하면서 초과 입력이 `sampled_out`으로만 분리되고 failure/drop·`queue_full`·`expired`가 0인지 확인한다. admission 이전의 큐 경계 재현이 필요할 때만 `drop-phase`를 사용한다. 모니터의 지연시간 요약은 구간별이 아니라 API 프로세스 시작 이후 누적값이므로 `latency_scope=process_cumulative_since_api_start`로 해석한다. 실제 사용자 발화 ID와 원본 DB를 사용하지 않는다. 최신 실측은 `training/judgment/STAGING_ANALYZE_SHADOW_ADMISSION_RESULT.md`를 따른다.
+
+
+## 운영 안전 체크리스트: 접근·백업·로그·rollback
+
+### 접근 경계
+
+- API와 vLLM은 모두 `127.0.0.1`에만 bind한다. `0.0.0.0` 또는 공인 인터페이스로 변경하지 않는다.
+- 판단 API 자체에는 원격 사용자 인증이 없으므로 포트를 직접 외부에 공개하지 않는다.
+- 원격 Swagger가 꼭 필요하면 신뢰된 단말에서 SSH local forwarding 또는 인증된 VPN을 사용한다. 터널 종단도 서버의 `127.0.0.1:8001`로 제한한다.
+- 현재 기능 플래그는 기본 OFF이며 사용자 서비스에는 `[Install]`이 없어 자동 부팅되지 않는다.
+
+### 비공개 DB 백업
+
+서비스 실행 전 또는 중요한 shadow 관찰 전에 다음 명령으로 일관된 SQLite snapshot을 만든다.
+
+```bash
+venv/bin/python -B -m scripts.manage_judgment_user_staging stop
+venv/bin/python -B -m scripts.manage_judgment_user_staging backup
+```
+
+백업은 `~/.local/state/stt-api-judgment-staging/backups/`에 mode `0600`으로 생성되고 `PRAGMA quick_check`를 통과해야 한다. 명령 출력에는 파일명·SHA-256·크기만 포함되지만 백업 파일 자체에는 비공개 STT 데이터가 있으므로 Git, 메신저, 공개 저장소에 올리지 않는다. 같은 시각 파일을 덮어쓰지 않으며 오래된 백업 삭제는 자동화하지 않는다.
+
+### 로그 개인정보
+
+- Uvicorn은 `--no-access-log`로 발화 ID가 포함된 URL access log를 남기지 않는다.
+- vLLM은 `--no-enable-log-requests --disable-uvicorn-access-log`로 요청·응답 및 endpoint access log를 남기지 않는다.
+- 집계 보고서에는 원문·문맥·교정문·사용자/발화 ID·원시 모델 출력을 넣지 않는다.
+- 장애 조사에서도 journal 전체를 복사하거나 Git에 저장하지 말고, 서비스 상태·종료 코드·비식별 실패 범주만 기록한다.
+
+### 중단 및 rollback
+
+```bash
+venv/bin/python -B -m scripts.manage_judgment_user_staging stop
+venv/bin/python -B -m scripts.manage_judgment_user_staging status
+ss -ltn | rg ':(8001|1234)\\b' || true
+```
+
+완료 조건은 두 서비스 inactive, 두 기능 플래그 false, 8001/1234 listener 없음이다. `stop`은 DB나 백업을 삭제하지 않는다. DB 복원이 필요하면 서비스가 완전히 중단된 상태에서 정확한 백업 파일명과 SHA-256을 먼저 확인하고, 현재 DB를 별도로 보존한 후 수동 승인하에 교체한다. 자동 복원이나 자동 백업 삭제는 허용하지 않는다.
 

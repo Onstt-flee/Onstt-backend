@@ -1,0 +1,66 @@
+{
+  "schema_version": "feedback-admin-http-shadow-v0.2",
+  "scope": "synthetic_operational_branch_wiring_only",
+  "quality_claim_allowed": false,
+  "database_sha256_before": "ee62f559a074754e35845200de13df0c91bcfef745bb4108d952ed9ba948be39",
+  "database_sha256_after": "ee62f559a074754e35845200de13df0c91bcfef745bb4108d952ed9ba948be39",
+  "database_unchanged": true,
+  "checks": {
+    "docs_200": true,
+    "openapi_200": true,
+    "admin_paths_present": true,
+    "unauthenticated_is_401": true,
+    "health_200": true,
+    "audit_list_200": true,
+    "issues_200": true,
+    "candidates_200": true,
+    "training_readiness_200": true,
+    "detail_200": true,
+    "succeeded_retry_is_409": true,
+    "stopped_model_readiness_is_503": true,
+    "disabled_feature_is_503": true,
+    "audit_list_content_free": true,
+    "candidates_content_free": true,
+    "training_readiness_content_free": true,
+    "detail_excludes_source_text": true,
+    "health_content_free": true,
+    "source_database_unchanged": true,
+    "temporary_copy_unchanged": true
+  },
+  "http": {
+    "docs_status": 200,
+    "openapi_status": 200,
+    "unauthenticated_audit_list_status": 401,
+    "authenticated_health_status": 200,
+    "authenticated_audit_list_status": 200,
+    "authenticated_issue_list_status": 200,
+    "authenticated_candidate_list_status": 200,
+    "authenticated_training_readiness_status": 200,
+    "authenticated_detail_status": 200,
+    "succeeded_job_retry_status": 409,
+    "model_stopped_readiness_status": 503,
+    "model_stopped_readiness_reason": "model_unavailable",
+    "disabled_health_status": 503
+  },
+  "projections": {
+    "audit_list_count": 2,
+    "audit_list_contains_content_keys": false,
+    "health_contains_request_content": false,
+    "issue_group_count": 3,
+    "issue_status_counts": {
+      "emerging": 3
+    },
+    "issue_kind_member_counts": {
+      "model_disagreement": 2,
+      "unreviewable": 1
+    },
+    "candidate_review_alert_count": 3,
+    "candidate_training_candidate_count": 0,
+    "candidate_contains_content_keys": false,
+    "training_admission_status": "not_ready",
+    "training_eligible_distinct_judgment_count": 0,
+    "training_dataset_generation_allowed": false,
+    "detail_contains_source_text": false
+  },
+  "limitations": "Operational wiring and access-control evidence only; not a language-quality or production-approval claim."
+}

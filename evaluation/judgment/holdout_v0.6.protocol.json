@@ -1,0 +1,41 @@
+{
+  "protocol_version": "judgment-holdout-v0.6-feedback-retraining-seal-1",
+  "status": "sealed_waiting_for_candidate_binding",
+  "frozen_at": "2026-10-22",
+  "holdout": {
+    "path": "evaluation/judgment/holdout_v0.6.jsonl",
+    "sha256": "73cecb8c1d342634cc2dd3967dde293a8775d5147d095f740564c4ee995c7f33",
+    "manifest_path": "evaluation/judgment/holdout_v0.6.manifest.json",
+    "manifest_sha256": "c925c5a42e0fc9e11b19292f736fcb973dd67357ec7888d194b4ee9b580b31a2",
+    "records": 120,
+    "single_use": true,
+    "model_inference_count_before_protocol_freeze": 0
+  },
+  "candidate_binding": {
+    "status": "not_created",
+    "must_be_frozen_before_inference": true
+  },
+  "eligibility_thresholds": {
+    "json_contract_success_rate_min": 0.99,
+    "overcorrection_rate_max": 0.02,
+    "correction_detection_precision_min": 0.95,
+    "correction_detection_recall_min": 0.8,
+    "clear_case_handling_rate_min": 0.85,
+    "correct_withholding_rate_min": 0.8,
+    "accepted_correction_rate_min": 0.8,
+    "compound_complete_rate_min": 0.3,
+    "p95_latency_ms_max": 1500
+  },
+  "execution_policy": {
+    "labels_forbidden_in_model_requests": true,
+    "run_candidate_exactly_once": true,
+    "raw_runs_and_weights_git_ignored": true,
+    "holdout_becomes_consumed_after_first_inference": true,
+    "no_post_result_tuning_on_v0_6": true
+  },
+  "interpretation_limits": [
+    "generated_validated holdout is not Japanese expert certification",
+    "text-only evaluation does not measure pronunciation or assign STT responsibility",
+    "candidate and all thresholds must be bound before the first inference"
+  ]
+}

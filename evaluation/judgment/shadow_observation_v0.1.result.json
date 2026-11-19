@@ -1,0 +1,213 @@
+{
+  "schema_version": "judgment-shadow-observation-v0.1",
+  "generated_at": "2026-10-20T15:01:39.814931+00:00",
+  "scope": "v0.2-d_non_learner_operational_shadow",
+  "status": "passed",
+  "sample_count": 16,
+  "samples": [
+    {
+      "snapshot_at": "2026-10-20T14:57:54.823284Z",
+      "uptime_seconds": 16.465,
+      "health_sha256": "759f2aebc2bf439b5c11eaffb2331bcb98ffdc3189600bce89147d3f1cce4763",
+      "readiness_http_status": 200,
+      "readiness_reason": "ready",
+      "readiness_sha256": "bd99ba5d9e6278da47ffeb455827d077375bd8421b21aa47f89e8df6ddb3ad85"
+    },
+    {
+      "snapshot_at": "2026-10-20T14:58:09.830308Z",
+      "uptime_seconds": 31.472,
+      "health_sha256": "cbe5605c04b1f18954617af0cfa3cfd4013bb0fd7c9d327d2cfcc257077180f7",
+      "readiness_http_status": 200,
+      "readiness_reason": "ready",
+      "readiness_sha256": "bd99ba5d9e6278da47ffeb455827d077375bd8421b21aa47f89e8df6ddb3ad85"
+    },
+    {
+      "snapshot_at": "2026-10-20T14:58:24.836647Z",
+      "uptime_seconds": 46.479,
+      "health_sha256": "e7db1d55a9835dd92546f24adc3211fe332d96111562f888dd8509db3c9dc677",
+      "readiness_http_status": 200,
+      "readiness_reason": "ready",
+      "readiness_sha256": "bd99ba5d9e6278da47ffeb455827d077375bd8421b21aa47f89e8df6ddb3ad85"
+    },
+    {
+      "snapshot_at": "2026-10-20T14:58:39.847933Z",
+      "uptime_seconds": 61.49,
+      "health_sha256": "c3c4bfd7edb118abdc610d54cc9aad10e8ec91c576e91ae05a4cc3432d4c4518",
+      "readiness_http_status": 200,
+      "readiness_reason": "ready",
+      "readiness_sha256": "bd99ba5d9e6278da47ffeb455827d077375bd8421b21aa47f89e8df6ddb3ad85"
+    },
+    {
+      "snapshot_at": "2026-10-20T14:58:54.857082Z",
+      "uptime_seconds": 76.499,
+      "health_sha256": "2d3b656f1695daf768d0a680d0141552a41ddff4fa2b8cdd54f9ced1a933ee35",
+      "readiness_http_status": 200,
+      "readiness_reason": "ready",
+      "readiness_sha256": "18c7e65cf85bf075379c5bfcd589150830a98e0c06373d6ba2a7df01131380e2"
+    },
+    {
+      "snapshot_at": "2026-10-20T14:59:09.864869Z",
+      "uptime_seconds": 91.507,
+      "health_sha256": "176b91b75020298d408eb0012bbcefdd916fab896fb3a5a978a8db2439f20da7",
+      "readiness_http_status": 200,
+      "readiness_reason": "ready",
+      "readiness_sha256": "bd99ba5d9e6278da47ffeb455827d077375bd8421b21aa47f89e8df6ddb3ad85"
+    },
+    {
+      "snapshot_at": "2026-10-20T14:59:24.872681Z",
+      "uptime_seconds": 106.515,
+      "health_sha256": "f88157772095d3c38e73393e0a08fb8d6e22a5f76eff706cc2208a467b0e9af3",
+      "readiness_http_status": 200,
+      "readiness_reason": "ready",
+      "readiness_sha256": "18c7e65cf85bf075379c5bfcd589150830a98e0c06373d6ba2a7df01131380e2"
+    },
+    {
+      "snapshot_at": "2026-10-20T14:59:39.879951Z",
+      "uptime_seconds": 121.522,
+      "health_sha256": "7bfb9b3fc5d6825a093b06021efcac8e51a2753e57413dda2781f14a1c68daee",
+      "readiness_http_status": 200,
+      "readiness_reason": "ready",
+      "readiness_sha256": "bd99ba5d9e6278da47ffeb455827d077375bd8421b21aa47f89e8df6ddb3ad85"
+    },
+    {
+      "snapshot_at": "2026-10-20T14:59:54.888587Z",
+      "uptime_seconds": 136.531,
+      "health_sha256": "dd6890dc2610b82830186deed0a11fcbdbfe72b35cf0f4cfad0538caf0f1427b",
+      "readiness_http_status": 200,
+      "readiness_reason": "ready",
+      "readiness_sha256": "18c7e65cf85bf075379c5bfcd589150830a98e0c06373d6ba2a7df01131380e2"
+    },
+    {
+      "snapshot_at": "2026-10-20T15:00:09.896676Z",
+      "uptime_seconds": 151.539,
+      "health_sha256": "23fd1c6bd2e0061b08d792297ae540084ba66ec287e80fe931d72760c1e45b70",
+      "readiness_http_status": 200,
+      "readiness_reason": "ready",
+      "readiness_sha256": "bd99ba5d9e6278da47ffeb455827d077375bd8421b21aa47f89e8df6ddb3ad85"
+    },
+    {
+      "snapshot_at": "2026-10-20T15:00:24.904688Z",
+      "uptime_seconds": 166.547,
+      "health_sha256": "4b4777766dfdc28cb489a9485265524c1a1e67cf17e9bbcf0a0f747ccf72456d",
+      "readiness_http_status": 200,
+      "readiness_reason": "ready",
+      "readiness_sha256": "18c7e65cf85bf075379c5bfcd589150830a98e0c06373d6ba2a7df01131380e2"
+    },
+    {
+      "snapshot_at": "2026-10-20T15:00:39.913031Z",
+      "uptime_seconds": 181.555,
+      "health_sha256": "465b276da40edd823e121aabc47fd6bf6259e8745ea2eca6ec19eb5425db7867",
+      "readiness_http_status": 200,
+      "readiness_reason": "ready",
+      "readiness_sha256": "bd99ba5d9e6278da47ffeb455827d077375bd8421b21aa47f89e8df6ddb3ad85"
+    },
+    {
+      "snapshot_at": "2026-10-20T15:00:54.921512Z",
+      "uptime_seconds": 196.564,
+      "health_sha256": "de37d0e050cb0da7ab2ddac6d64b7c0910a7f215277a1c342ec12e657c9b509a",
+      "readiness_http_status": 200,
+      "readiness_reason": "ready",
+      "readiness_sha256": "18c7e65cf85bf075379c5bfcd589150830a98e0c06373d6ba2a7df01131380e2"
+    },
+    {
+      "snapshot_at": "2026-10-20T15:01:09.930585Z",
+      "uptime_seconds": 211.573,
+      "health_sha256": "38c5183b698741efc1d0c3b1e67b999ab8412df19683365acce4b4bddd67503c",
+      "readiness_http_status": 200,
+      "readiness_reason": "ready",
+      "readiness_sha256": "bd99ba5d9e6278da47ffeb455827d077375bd8421b21aa47f89e8df6ddb3ad85"
+    },
+    {
+      "snapshot_at": "2026-10-20T15:01:24.938777Z",
+      "uptime_seconds": 226.581,
+      "health_sha256": "72f1c927efec2dbd0d066bf346bf72a8e12dd14bad93bbb7aedb4425c3be73c9",
+      "readiness_http_status": 200,
+      "readiness_reason": "ready",
+      "readiness_sha256": "bd99ba5d9e6278da47ffeb455827d077375bd8421b21aa47f89e8df6ddb3ad85"
+    },
+    {
+      "snapshot_at": "2026-10-20T15:01:39.806536Z",
+      "uptime_seconds": 241.449,
+      "health_sha256": "f661f0227e4e4bd2095d57758a86ba1f61a2ad9f9c4fd96ddd613b1282e0f2d7",
+      "readiness_http_status": 200,
+      "readiness_reason": "ready",
+      "readiness_sha256": "bd99ba5d9e6278da47ffeb455827d077375bd8421b21aa47f89e8df6ddb3ad85"
+    }
+  ],
+  "direct_judgment_delta": {
+    "request_total": 0,
+    "model_invocation_total": 0,
+    "success_total": 0,
+    "failure_total": 0,
+    "retry_used_total": 0,
+    "retry_recovered_total": 0,
+    "decision_counts": {},
+    "failure_categories": {},
+    "rejection_counts": {}
+  },
+  "analyze_shadow_delta": {
+    "scheduled_total": 100,
+    "enqueued_total": 100,
+    "model_invocation_total": 100,
+    "success_total": 100,
+    "failure_total": 0,
+    "dropped_total": 0,
+    "expired_total": 0,
+    "shutdown_dropped_total": 0,
+    "sampled_out_total": 0,
+    "retry_used_total": 0,
+    "retry_recovered_total": 0,
+    "decision_counts": {
+      "acceptable": 100
+    },
+    "failure_categories": {}
+  },
+  "metrics": {
+    "completed": 100,
+    "contract_success_rate": 1.0,
+    "retry_rate": 0.0,
+    "latency_ms": {
+      "scope": "process_cumulative_at_final_sample",
+      "sample_count": 100,
+      "p50": 598.08,
+      "p95": 644.084,
+      "max": 746.519
+    }
+  },
+  "acceptance": {
+    "thresholds": {
+      "minimum_completed": 100,
+      "minimum_contract_success_rate": 0.99,
+      "maximum_retry_rate": 0.05,
+      "maximum_p95_latency_ms": 2500.0,
+      "maximum_dropped_items": 0
+    },
+    "checks": {
+      "same_process": true,
+      "counters_monotonic": true,
+      "readiness_all_samples": true,
+      "shadow_enabled_at_end": true,
+      "shadow_configuration_valid": true,
+      "content_free_monitor_contract": true,
+      "minimum_completed": true,
+      "contract_success_rate": true,
+      "retry_rate": true,
+      "p95_latency": true,
+      "no_dropped_items": true,
+      "queue_drained": true,
+      "terminal_accounting_balanced": true
+    },
+    "passed": true
+  },
+  "privacy": {
+    "contains_request_or_response_content": false,
+    "contains_user_or_utterance_ids": false,
+    "contains_raw_model_output": false
+  },
+  "interpretation": {
+    "quality_metrics_available": false,
+    "learner_exposure_approved": false,
+    "pronunciation_or_stt_quality_assessed": false,
+    "note": "Operational contract evidence only; no gold labels or audio are used."
+  }
+}

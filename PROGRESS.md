@@ -1241,3 +1241,172 @@ venv/bin/python -m pip check
 - 운영 승인 모델은 `null`, `FEEDBACK_AUDIT_ENABLED=false`, 학습자 노출·자동 재학습·자동 v0.10 학습은 모두 금지 상태다.
 - 소비 완료 holdout v0.7~v0.11은 향후 모델 선택에 재사용하지 않는다. 새 독립 라벨 근거나 구조적으로 다른 아키텍처 변경이 있을 때만 연구를 재개한다.
 - 정책 검증 22/22가 통과했으며 최신 내용 없는 검증 결과에는 shadow alias `feedback-qwen3-8b-v08-stage2-recovery-style`과 정책 해시를 기록했다.
+
+## 2026-10-21 feedback-v0.8 비동의·검수불가 분기 실모델 점검
+
+- 새 격리 SQLite에서 합성 운영 사례 2건을 실제 v0.8 worker 경로로 처리해 `disagree` 1건과 `unreviewable` 1건을 각각 확인했다.
+- `disagree`에는 권장 판단이 존재하고 `unreviewable`에는 권장 판단이 없는 계약을 모두 만족했다. job 2건과 audit 2건은 모두 성공했다.
+- 보호된 관리자 HTTP 검증은 비인증 401, 성공 job 재시도 409, 모델 비가용·기능 비활성 503을 확인했다. 감사 DB는 검증 전후 동일했다.
+- 집계에는 원문이나 요청 내용을 포함하지 않는다. 이 결과는 운영 배선·접근 제어 증거이며 언어 품질 또는 학습자 노출 승인 근거가 아니다.
+- 전체 회귀 테스트 `478/478`, 프로젝트·Qwen3 PEFT 환경 `pip check`, 체크포인트 감사가 통과했다. 기능 플래그는 계속 OFF이며 커밋·푸시는 수행하지 않았다.
+
+## 2026-10-21 듀얼 모델 fail-closed lifecycle 실측
+
+- `manage_feedback_user_staging.py`에 판단 모델 → 피드백 모델 → API 순차 기동, alias·OpenAPI 준비 확인, worker 미기동, 역순 종료와 실패 롤백을 구현했다.
+- 최초 실측은 기존 API preflight가 비활성 판단 플래그를 거부해 실패했으며 네 서비스를 모두 자동 롤백했다. 기존 strict profile은 유지하고 피드백 user unit에만 명시적 `--allow-disabled`를 적용했다.
+- 재실행에서 managed start preflight가 통과했다. 판단·피드백·API만 활성화됐고 worker와 `JUDGMENT_ENABLED`, `JUDGMENT_SHADOW_ENABLED`, `FEEDBACK_AUDIT_ENABLED`는 계속 비활성이었다.
+- managed stop 후 네 서비스와 1234·1235·8001 포트가 모두 비활성이고, staging DB SHA-256은 전후 `d63b1c2992df82834216f0ecf861b0e874faa9645a579139f55e6c33fa4356ae`로 동일했다.
+- 전체 회귀 테스트 `489/489`, 두 환경 `pip check`, 46개 변경 경로 감사와 `git diff --check`가 통과했다. 커밋·푸시는 수행하지 않았다.
+
+## 2026-10-21 고정 2건 bounded shadow 통합 실행
+
+- lifecycle 기동·종료와 실제 feedback-v0.8 분기 검증을 하나의 `run_feedback_bounded_shadow.py`로 묶었다. 비공개 SQLite는 Git 밖에서만 허용하고 기존 파일 덮어쓰기를 거부한다.
+- 감사 활성화는 실행 프로세스에만 일시 적용되며 private env 파일과 systemd 서비스의 기능 플래그는 변경하지 않는다. 성공·실패와 관계없이 lifecycle stop을 호출한다.
+- 실제 실행은 합성 운영 사례 정확히 2건만 처리해 `disagree` 1건, `unreviewable` 1건과 audit 2건을 생성했다. worker는 시작하지 않았다.
+- staging DB SHA-256은 전후 `d63b1c2992df82834216f0ecf861b0e874faa9645a579139f55e6c33fa4356ae`로 동일했고 종료 후 네 서비스와 관련 포트는 모두 비활성이었다.
+- 전체 회귀 테스트 `494/494`, 두 환경 `pip check`, 50개 변경 경로 감사와 `git diff --check`가 통과했다. 이 결과는 운영 배선 증거일 뿐 언어 품질·학습자 노출 승인이 아니며 커밋·푸시는 수행하지 않았다.
+
+## 2026-10-21 실제 판단 bounded batch 입장 게이트
+
+- 기존 200건 actual shadow는 변경하지 않고, 실제 GPU 판단을 최대 10건까지만 허용하는 읽기 전용 `admit_feedback_bounded_batch.py`를 추가했다.
+- 모델·어댑터·`gpu_bf16` provenance·N4/N5·비어 있지 않은 STT 조건을 모두 만족하는 행만 ID 커서 이후에서 선택하며, 요구 수량을 정확히 채우지 못하면 selection hash도 만들지 않는다.
+- 실제 staging DB에는 utterance 342건이 있지만 provenance가 있는 적격 판단은 1건뿐이었다. 요청 5건을 충족하지 못해 `admitted=false`로 종료했고 lifecycle 시작과 모델 추론은 모두 0회다.
+- DB SHA-256은 전후 `d63b1c2992df82834216f0ecf861b0e874faa9645a579139f55e6c33fa4356ae`로 동일하며 서비스·기능 플래그·관련 포트는 계속 비활성이다.
+- 전체 회귀 테스트 `499/499`, 두 환경 `pip check`, 54개 변경 경로 감사와 `git diff --check`가 통과했다. 커밋·푸시는 수행하지 않았다.
+
+## 2026-10-21 비중복 실제 저장 STT 5건 판단→피드백 제한 배치
+
+- 기존 actual shadow 200행의 파일 해시를 manifest와 대조해 인증했다. 실제 중복 발화 때문에 고유 입력은 143종이었으며, 이 고유 fingerprint 집합과 겹치지 않는 최신 저장 STT 5건을 Git 밖 비공개 입력으로 고정했다.
+- Qwen3-4B `judgment-v0.2-D`와 Qwen3-8B `feedback-v0.8`을 fail-closed lifecycle로 기동해 5건을 정확히 한 번 처리했다. 판단 전송·계약은 5/5, 보존 재시도는 0건, 피드백 job·audit은 5/5 성공했고 verdict는 `agree` 5건이었다.
+- 판단 p95는 1860.089ms, 피드백 p95는 1038.213ms였다. 중복 job·audit은 0건이고 격리 DB의 판단 snapshot은 피드백 전후 동일했다.
+- 원본 staging DB SHA-256은 전후 `d63b1c2992df82834216f0ecf861b0e874faa9645a579139f55e6c33fa4356ae`로 동일했다. 종료 후 네 서비스와 1234·1235·8001 포트는 비활성이고 세 기능 플래그도 모두 OFF다.
+- 추적 manifest와 결과에는 원문·사용자 ID·비공개 경로를 넣지 않았다. 라벨이 없는 5건 운영 shadow이므로 언어 정확도나 학습자 노출 승인 근거로 사용하지 않는다.
+- 전체 회귀 테스트 `502/502`, 프로젝트·Qwen3 PEFT 환경 `pip check`, 57개 체크포인트 경로와 내외부 해시 감사, `git diff --check`가 통과했다. 커밋·푸시는 수행하지 않았다.
+
+## 2026-10-22 누적 비중복 실제 저장 STT 10건 제한 배치
+
+- 입력 생성기를 여러 private snapshot의 해시·manifest를 인증해 누적 제외할 수 있도록 확장했다. 기존 200행의 고유 143종과 첫 제한 배치 5종, 합계 148종을 제외한 새 저장 STT 10건을 고정했다.
+- 동일한 Qwen3-4B `judgment-v0.2-D`와 Qwen3-8B `feedback-v0.8`으로 정확히 한 번 실행했다. 판단 전송·계약 10/10, 피드백 job·audit 10/10, verdict `agree` 10건이며 재시도·계약 실패·중복 job/audit은 모두 0건이다.
+- 판단 결과 분포는 `acceptable` 7건, `needs_correction` 1건, `insufficient_evidence` 2건이다. 판단 p95는 1114.527ms, 피드백 p95는 1041.43ms였다.
+- 원본 staging DB SHA-256은 전후 `d63b1c2992df82834216f0ecf861b0e874faa9645a579139f55e6c33fa4356ae`로 동일했다. 종료 후 네 서비스와 관련 포트는 비활성이고 세 기능 플래그도 OFF다.
+- 누적 15건 모두 운영 계약에는 성공했지만 정답 라벨이 없으므로 언어 정확도·피드백 정확도·운영 승인 또는 학습자 노출 근거로 사용하지 않는다.
+- 전체 회귀 테스트 `502/502`, 두 환경 `pip check`, 59개 체크포인트 경로 감사와 `git diff --check`가 통과했다. 커밋·푸시는 수행하지 않았다.
+
+## 2026-10-22 피드백 관리자 검수 후보 자동 집계
+
+- 기존 `issue_groups`를 기반으로 `candidate_snapshot`을 추가했다. `disagree`, `unreviewable`, 최종 audit 실패를 원문·교정문·사용자 ID 없이 결정론적 그룹으로 집계한다.
+- 서로 다른 판단이 3건 이상인 반복 비동의만 `feedback_model_reviewed_candidate`가 될 수 있다. 단발성 비동의, `unreviewable`, audit 실패는 관리자 경고로만 남고 자동 학습·자동 배포는 항상 금지한다.
+- Bearer 인증이 필요한 `GET /admin/feedback/candidates`를 추가하고 staging readiness가 이 경로를 확인하도록 보강했다. 기능 비활성 시 기존처럼 503이며 기본 플래그는 OFF다.
+- 기존 비공개 분기 smoke DB를 읽기 전용으로 집계한 결과 관리자 경고는 3그룹이었다. `false_positive` 1건, `nonminimal_correction` 1건, `unreviewable` 1건이며 모두 단발성이어서 학습 후보는 0건이다.
+- 결과 export 전후 source DB SHA-256은 `ee62f559a074754e35845200de13df0c91bcfef745bb4108d952ed9ba948be39`로 동일하다. 추적 결과에는 요청 원문이나 사용자 ID가 없다.
+- 임시 Uvicorn 두 프로세스로 실제 HTTP smoke를 수행했다. Swagger/OpenAPI와 후보 경로 존재, 비인증 401, 인증 후보 조회 200, 모델 미가용 readiness 503, 기능 비활성 503, 후보 원문 비노출과 DB 불변성을 모두 확인했으며 임시 포트는 종료됐다.
+- 전체 회귀 테스트 `507/507`, 두 환경 `pip check`, 67개 체크포인트 경로 감사와 `git diff --check`가 통과했다. 서비스와 기능 플래그는 모두 비활성이며 커밋·푸시는 수행하지 않았다.
+
+## 2026-10-22 피드백 학습 데이터 admission gate
+
+- 반복 비동의 그룹의 판단 ID를 합집합으로 계산해 같은 판단이 여러 issue code에 포함돼도 한 번만 세는 `training_admission`을 추가했다. 기준은 서로 다른 적격 판단 100건으로 고정했다.
+- 99건에서는 `not_ready`, 100건부터 데이터셋 생성만 허용되는 단위 테스트를 추가했다. 기준을 통과해도 자동 학습·자동 배포는 금지하며 새 holdout을 먼저 봉인해야 한다.
+- 보호 API `GET /admin/feedback/training-readiness`와 읽기 전용 검사기를 추가했다. 현재 비공개 분기 DB의 실측 결과는 적격 그룹 0개·고유 판단 0/100으로 `not_ready`이며 데이터셋 생성도 차단됐다.
+- 실제 HTTP smoke에서 Swagger 경로, 인증 조회 200, 내용 비노출을 확인했다. 비인증 401과 기능 비활성 503 경계는 유지되고 source DB 해시는 전후 동일하다.
+- 전체 회귀 테스트 `509/509`, 두 환경 `pip check`, 69개 체크포인트 경로 감사와 `git diff --check`가 통과했다. 서비스·포트·기능 플래그는 모두 비활성이며 커밋·푸시는 수행하지 않았다.
+
+## 2026-10-22 admission 연동 학습 JSONL materializer
+
+- `scripts/materialize_feedback_training_jsonl.py`를 추가했다. `training_admission`이 정확히 `ready`이고 데이터셋 생성이 허용된 경우에만 적격 판단과 계약 유효 `disagree` 권장안을 판단모델 `judgment-v0.2` ChatML로 만든다.
+- materializer는 후보 그룹과 실제 audit의 결정론적 group key를 다시 대조하고, 최신 유효 권장안만 사용한다. 누락 판단·빈 원문·계약 불일치·중복 모델 입력·admission 수 불일치가 있으면 fail closed한다.
+- 출력은 같은 디렉터리의 권한 `0600` 임시 파일에 먼저 기록하고 `fsync` 후 원자적으로 교체한다. 기존 출력은 덮어쓰지 않으며 source DB는 SQLite 읽기 전용으로 열고 전후 SHA-256 동일성을 확인한다.
+- 기록된 source SHA-256 `ee62f559...be39`와 일치하는 실제 격리 DB의 0/100 `not_ready` CLI 검증에서 `materialized=false`, `output_created=false`, `record_count=0`이었고 학습 JSONL과 상위 출력 디렉터리가 모두 생성되지 않았다.
+- 합성된 적격 비동의 100건에서는 정확히 100개의 고유 입력·계약 유효 ChatML이 생성되고 기존 학습 로더가 전부 읽는 것을 검증했다. 이는 생성기 동작 검증일 뿐 실제 학습 허용이나 품질 승인이 아니다.
+- `ready` 산출물은 이제 JSONL 단독이 아니라 내용·사용자 식별자를 포함하지 않는 provenance manifest를 필수 commit marker로 함께 생성한다. manifest에는 원본 DB·후보 집합·데이터셋 해시와 judgment/audit 행 출처를 기록한다.
+- `scripts/mix_feedback_training_anchors.py`를 추가해 admission 데이터와 `user_reviewed` 안전 앵커를 seed 42의 결정론적 순서로 1:1 혼합한다. 앵커 ChatML은 검수 원본과 manifest의 상태·해시·입력·정답을 행 단위로 재검증하며, 입력 중복·양쪽 중첩·해시 불일치·앵커 부족은 모두 fail closed한다.
+- 혼합 결과도 자동 학습·자동 배포를 허용하지 않으며, 새 미사용 holdout이 필요하다는 상태를 manifest에 유지한다.
+- 실제 0/100 DB 재검증 결과 JSONL·provenance manifest·상위 출력 디렉터리 모두 생성되지 않았다.
+- 전체 회귀 테스트 `518/518`, API·Qwen3 PEFT 두 환경 `pip check`, 79개 체크포인트 경로 감사와 `git diff --check`가 통과했다. 미분류 경로와 실제 학습 산출물은 없으며 커밋·푸시는 수행하지 않았다.
+
+
+## 2026-10-22 피드백 재학습용 holdout v0.6 사전 봉인
+
+- 실제 피드백 학습 admission이 0/100이므로 데이터나 학습 설정을 임의 생성하지 않고, 후보 학습 전에 필요한 새 미사용 시험지를 먼저 봉인했다.
+- `evaluation/judgment/holdout_v0.6.jsonl`은 `generated_validated` 120문항이며 `acceptable` 50, `needs_correction` 50, `insufficient_evidence` 20으로 구성된다. 사람·일본어 전문가 검수로 표시하지 않는다.
+- 기존 holdout v0.1~v0.5, 판단 학습 데이터, RAG JSON을 대상으로 정규화 정확 중복과 문자 3-gram Jaccard 0.85 이상 근접 중복을 검사해 모두 0건임을 확인했다.
+- 데이터 SHA-256은 `73cecb8c1d342634cc2dd3967dde293a8775d5147d095f740564c4ee995c7f33`이다. manifest SHA-256은 `c925c5a42e0fc9e11b19292f736fcb973dd67357ec7888d194b4ee9b580b31a2`, protocol SHA-256은 `6ef8b25bc7afec7444d094f02b6df4c9362b9e5fb36022c839db0db49ed3d8b8`이다.
+- protocol 상태는 `sealed_waiting_for_candidate_binding`, 모델 추론은 0회다. admission 100건과 혼합 데이터가 준비된 뒤 후보·설정·임계값 해시를 첫 추론 전에 결합해야 하며, 결과 확인 후 v0.6에 맞춘 재학습은 금지한다.
+- 전체 회귀 테스트 `522/522`, API·Qwen3 PEFT 두 환경 `pip check`, 84개 체크포인트 경로 감사와 `git diff --check`가 통과했다. 최대 근접 점수는 0.8333으로 차단 기준 0.85 미만이며 커밋·푸시는 수행하지 않았다.
+
+
+## 2026-10-22 피드백 기반 판단모델 재학습 preflight
+
+- `scripts/prepare_feedback_retraining_plan.py`를 추가했다. 실제 admission이 `ready`가 아니면 다른 산출물 경로를 읽기 전에 중단하며, 현재 0/100 DB에서는 계획 파일과 상위 디렉터리를 모두 생성하지 않는다.
+- ready 이후에는 admission candidate set과 materialization manifest, 50% 이상 `user_reviewed` 앵커 혼합, 검수 원본과 일치하는 pilot_dev, holdout v0.6의 데이터·manifest·protocol 해시, 베이스 모델 manifest, 신규 adapter 출력 경로를 모두 검증한다.
+- train/eval/holdout 입력 중복, 해시 변조, 이미 사용·결합된 holdout, 기존 adapter 경로는 fail closed한다. 생성되는 계획은 원문과 사용자 ID를 포함하지 않고 수동 학습 승인만 허용하며 자동 학습·자동 배포는 계속 금지한다.
+- 합성 admission 100건 경로에서는 200행 혼합 train과 60행 사용자 검수 dev를 참조하는 내용 비노출 계획이 생성됐고, holdout protocol 변조 시 계획 0건임을 검증했다. 실제 admission은 여전히 0/100이며 실제 계획·학습·모델 추론은 수행하지 않았다.
+- 전체 회귀 테스트 `526/526`, API·Qwen3 PEFT 두 환경 `pip check`, 86개 체크포인트 경로 감사와 `git diff --check`가 통과했다. 미분류 경로는 0개이며 커밋·푸시는 수행하지 않았다.
+
+
+## 2026-10-22 수동 재학습 계획 전용 실행기
+
+- `training/judgment/train_feedback_retraining_plan.py`를 추가했다. 내용 비노출 수동 계획의 스키마·안전 정책·train/dev·베이스 모델·holdout v0.6 해시와 행 수를 실행 직전에 다시 검증한다.
+- `--validate-only`는 계획 검증 결과만 반환하며 adapter 디렉터리를 만들지 않는다. 실제 GPU 학습에는 `--acknowledge-manual-training`이 필수이고 기존 adapter 출력 경로는 덮어쓰지 않는다.
+- 학습 성공 시에도 자동 배포는 금지되며 계획 SHA-256과 run manifest SHA-256을 별도 receipt에 기록한다. holdout 추론은 수행하지 않고 이후 후보 결합 단계로 분리한다.
+- 현재 admission 0/100으로 실제 계획이 없으므로 실제 학습·adapter·receipt는 모두 생성되지 않았다. 합성 계획 검증, train 변조 차단, 기존 출력 차단, 승인 없는 실행 차단과 validate-only 무학습을 테스트했다.
+- 전체 회귀 테스트 `531/531`, API·Qwen3 PEFT 두 환경 `pip check`, 88개 체크포인트 경로 감사와 `git diff --check`가 통과했다. 미분류 경로는 0개이며 커밋·푸시는 수행하지 않았다.
+
+
+## 2026-10-22 holdout v0.6 후보 결합기
+
+- `scripts/bind_feedback_retraining_candidate.py`를 추가했다. 학습 계획, adapter 4개 필수 파일, run manifest와 수동 학습 receipt 해시가 모두 일치할 때만 별도의 candidate-bound protocol을 생성한다.
+- 원본 `holdout_v0.6.protocol.json`은 수정하지 않는다. 결합 protocol에는 adapter 개별 SHA-256과 결정론적 fingerprint, 계획·run manifest·receipt 해시를 기록한다.
+- smoke adapter, plan 불일치 receipt, 이미 사용되거나 결합된 holdout, 기존 출력은 fail closed한다. 결합 후에도 모델 추론 0회, holdout 미소비, 자동 추론·자동 배포 금지 상태를 유지한다.
+- 실제 admission 0/100으로 실제 plan과 adapter가 없으므로 실제 후보 결합 파일은 생성하지 않았다. 합성 adapter로만 원본 봉인 불변성과 차단 경계를 검증했다.
+- 전체 회귀 테스트 `535/535`, API·Qwen3 PEFT 두 환경 `pip check`, 90개 체크포인트 경로 감사와 `git diff --check`가 통과했다. 미분류 경로는 0개이며 커밋·푸시는 수행하지 않았다.
+
+## 2026-10-22 holdout v0.6 단일 실행·소비 경계
+
+- `scripts/execute_feedback_holdout_v0_6_once.py`를 추가했다. 후보 결합 protocol, 원본 봉인 protocol, 학습 계획, adapter 4개 파일, holdout 데이터·manifest의 해시와 모델 alias를 실행 직전에 다시 검증한다.
+- 실제 추론 전에 권한 `0600`의 원자적 claim을 먼저 생성한다. claim 이후 실행·채점이 성공하면 raw run·채점 결과·소비 receipt의 해시를 고정하고, 채점 단계가 실패해도 `consumed_failed` receipt를 남겨 같은 holdout의 자동 재실행을 금지한다.
+- 모델 요청은 `text`, `context`, `learner_level`만 포함하는 기존 `judgment-v0.2` 계약을 사용한다. raw 모델 출력은 Git 작업공간 밖에만 저장할 수 있고 자동 배포는 결과와 무관하게 금지한다.
+- 합성 transport로 120문항 전체 1회 실행, 라벨 비노출, 전체 채점, 성공 후 재실행 차단, 채점 실패 후 재실행 차단, adapter 변조 시 claim 생성 전 차단을 검증했다. 이는 실행 경계 테스트일 뿐 실제 후보의 성능 측정이 아니다.
+- 실제 admission은 0/100이므로 실제 plan·adapter·bound protocol이 없고, v0.6 실제 모델 추론은 여전히 0회다. 전체 회귀 테스트 `539/539`, API·Qwen3 PEFT 두 환경 `pip check`, 92개 체크포인트 경로 감사와 `git diff --check`가 통과했다. 미분류 경로는 0개이며 커밋·푸시는 수행하지 않았다.
+
+## 2026-10-22 피드백 재학습 파이프라인 읽기 전용 상태 검사
+
+- `scripts/check_feedback_retraining_state.py`를 추가했다. admission부터 materialize, 50% 안전 앵커 혼합, 수동 계획, adapter 학습, 후보 결합, 단일 holdout 실행까지 표준 산출물의 순서를 읽기 전용으로 판정한다.
+- admission 이전 후속 파일, 불완전 JSONL/manifest 쌍, 부분 adapter, claim 없는 실행 결과는 fail closed한다. claim 이후 receipt가 없거나 `consumed_failed`인 경우에는 조사 대상으로 표시하고 재실행 가능 상태로 되돌리지 않는다.
+- 실제 격리 DB를 검사한 결과 `awaiting_admission`, 적격 고유 판단 `0/100`, 다음 행동 `accumulate_distinct_eligible_disagreements`였다. source DB SHA-256은 전후 `ee62f559...be39`로 동일하고 실제 run root와 학습·평가 산출물은 생성되지 않았다.
+- 단계 전이, out-of-order 차단, 실패 소비 재실행 차단, DB·run root 불변성을 5개 테스트로 검증했다. 전체 회귀 테스트 `544/544`, 두 환경 `pip check`, 94개 체크포인트 경로 감사와 `git diff --check`가 통과했다. 자동 학습·자동 holdout 실행·자동 배포는 모두 계속 금지하며 커밋·푸시는 수행하지 않았다.
+
+## 2026-10-22 세 번째 비중복 실제 STT 제한 배치
+
+- 인증된 기준 200행의 고유 143종과 기존 제한 배치 5종·10종을 누적 제외하고, 추가 저장 STT 10건을 `bounded_actual_v0.3`으로 고정했다. 제외한 고유 입력은 총 158종이며 새 표본과의 정확 중복은 0건이다.
+- 기존 GPU Qwen3-4B `judgment-v0.2-D`와 Qwen3-8B `feedback-v0.8`로 정확히 한 번 처리했다. 판단 전송·계약 10/10, feedback job·audit 10/10, 재시도·계약 실패·중복 job/audit은 0건이었다.
+- 판단 분포는 `acceptable` 5건, `needs_correction` 5건이고 피드백 verdict는 `agree` 10건이다. 판단 p95는 1377.314ms, 피드백 p95는 1833.476ms였다. 정답 라벨이 없는 운영 shadow이므로 언어 정확도나 학습자 노출 근거로 사용하지 않는다.
+- 원본 staging DB SHA-256은 전후 `d63b1c29...4356ae`로 동일했다. 종료 후 1234·1235·8001 포트는 비활성, GPU 메모리는 1MiB이고 네 서비스와 세 기능 플래그는 모두 OFF다.
+- 누적 제한 배치는 25건 모두 계약 성공·피드백 `agree`다. 새 격리 DB의 재학습 admission도 적격 불일치 0/100이므로 실제 재학습 데이터·계획·adapter는 생성하지 않았다. 전체 회귀 테스트 `544/544`, 두 환경 `pip check`, 96개 체크포인트 경로 감사와 `git diff --check`가 통과했다. 미분류 경로는 0개이며 커밋·푸시는 수행하지 않았다.
+
+## 2026-10-22 저장 STT 비중복 표본 소진 배치
+
+- 기준 snapshot의 고유 143종과 앞선 제한 배치 25종을 인증·제외한 결과 10건 요청에는 7건만 남아 있어 첫 시도는 산출물 없이 차단됐다. 남은 7건 전량을 `bounded_actual_v0.4`로 고정해 정확 중복 0건을 확인했다.
+- 기존 GPU Qwen3-4B `judgment-v0.2-D`와 Qwen3-8B `feedback-v0.8`로 정확히 한 번 처리했다. 판단 전송·계약 7/7, feedback job·audit 7/7, 재시도·계약 실패·중복 job/audit은 0건이었다. 판단 분포는 `acceptable` 3건, `insufficient_evidence` 4건이고 feedback verdict는 `agree` 7건이다.
+- 누적 제한 배치는 총 32건이며 모두 판단 계약 성공·피드백 `agree`다. 전체 인증 snapshot을 다시 제외한 1건 probe는 `found 0`으로 산출물 없이 종료되어 현재 staging DB의 추가 고유 저장 STT가 없음을 확인했다.
+- 원본 staging DB SHA-256은 전후 `d63b1c29...4356ae`로 동일했다. 종료 후 관련 포트는 비활성, GPU 메모리는 1MiB이며 기능 플래그도 OFF다. 격리 DB admission은 여전히 0/100이고 정답 라벨이 없으므로 품질·운영 승인 근거로 사용하지 않는다. 전체 회귀 테스트 `544/544`, 두 환경 `pip check`, 98개 체크포인트 경로 감사와 `git diff --check`가 통과했다. 미분류 경로는 0개이며 커밋·푸시는 수행하지 않았다.
+
+## 2026-10-22 신규 저장 STT 가용성 사전 검사
+
+- `scripts/check_feedback_actual_input_availability.py`를 추가했다. 원본 staging DB와 private snapshot/내용 비노출 manifest를 읽기 전용으로 인증한 뒤, 모델을 기동하기 전에 신규 비중복 입력 수와 다음 배치 크기만 반환한다.
+- 출력에는 원문·사용자 ID가 없고 snapshot이나 실행 파일을 생성하지 않는다. snapshot 해시 변조는 fail closed하며 자동 배치 실행과 품질 주장은 금지한다.
+- 실제 기준 snapshot 1개와 제한 배치 4개, 총 5개 snapshot의 고유 175종을 제외한 결과는 `status=exhausted`, `available_unique_input_count=0`, `next_bounded_batch_size=0`이었다. 원본 DB SHA-256 `d63b1c29...4356ae`는 전후 동일했고 모델 추론은 0회다.
+- 준비됨·소진·manifest 변조·직접 실행 경계를 4개 테스트로 검증했다. 전체 회귀 테스트 `548/548`, 두 환경 `pip check`, 100개 체크포인트 경로 감사와 `git diff --check`가 통과했다. 이후 새 STT가 들어오면 이 검사를 먼저 실행하고 반환 크기가 1 이상일 때만 새 snapshot과 격리 shadow를 만든다. 미분류 경로는 0개이며 커밋·푸시는 수행하지 않았다.
+
+## 2026-10-22 판단·피드백 운영 체크포인트 통합
+
+- `docs/MODEL_SYSTEM_STATUS_2026-10-22.md`에 현재 선택 모델, 미채택 후보, 판단·피드백 검증, 실제 STT 제한 배치 32건, 신규 입력 소진, feedback admission 0/100과 holdout v0.6 미소비 상태를 통합했다.
+- 피드백 Stage 2 실패 3건은 이미 worker 최대 3회 재시도를 모두 거친 영구 계약 실패임을 재확인했다. 즉시 재시도를 추가하지 않고 v0.8 shadow-only·v0.9 미채택 정책을 유지한다.
+- 정책 JSON, admission 결과, 네 제한 배치 집계와 문서의 핵심 수치가 일치하는 회귀 테스트를 추가했다. 문서는 전문가 인증·음성 평가·운영 승인으로 표현하지 않는다.
+- 다음 실행 트리거는 신규 실제 STT 1건 이상 또는 실제 반복 불일치 admission 증가다. 그 전에는 합성 불일치 생성, 자동 학습, holdout 실행, 모델 alias 변경을 금지한다. 전체 회귀 테스트 `550/550`, 두 환경 `pip check`, 102개 체크포인트 경로 감사와 `git diff --check`가 통과했다. 미분류 경로는 0개이며 커밋·푸시는 수행하지 않았다.
+
+## 2026-10-22 커밋 전 최종 경로 분류
+
+- 누적 작업 트리 108개 변경 경로를 전용 감사기로 다시 분류했다. GPU 판단·피드백 체크포인트 후보는 104개, Raspberry Pi 후속 보류는 4개이며 미분류 경로는 0개다.
+- 가중치·원시 모델 출력·SQLite·오디오·환경 비밀값은 후보에 없고, 10 MiB 초과 변경 파일·비밀 패턴·내외부 보호 해시 불일치도 0건이다. 감사기는 읽기 전용이며 `mutations_performed=false`를 확인했다.
+- `training/feedback/FEEDBACK_V0.3_CHECKPOINT_AUDIT.md`를 최신 모델 상태와 커밋 경계로 갱신하고 문서 수치가 실제 감사 결과와 일치하는 회귀 테스트를 추가했다.
+- 전체 회귀 테스트 `551/551`, API·Qwen3 PEFT 두 환경 `pip check`, `git diff --check`가 통과했다. 스테이징·커밋·푸시는 수행하지 않았다.

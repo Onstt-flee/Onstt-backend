@@ -4,6 +4,7 @@ import subprocess
 import sys
 import unittest
 import tempfile
+from unittest.mock import patch
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
@@ -73,6 +74,14 @@ class FeedbackAdminProjectionTests(unittest.TestCase):
         self.assertEqual(issues[0]["status"], "emerging")
         self.assertNotIn("秘密の原文", json.dumps(issues, ensure_ascii=False))
 
+        candidates = feedback_admin.candidate_snapshot(self.db)
+        self.assertEqual(candidates["review_alert_count"], 1)
+        self.assertEqual(candidates["training_candidate_count"], 0)
+        self.assertEqual(candidates["excluded_group_counts"]["emerging"], 1)
+        self.assertFalse(candidates["automatic_training_allowed"])
+        self.assertFalse(candidates["automatic_deployment_allowed"])
+        self.assertNotIn("秘密の原文", json.dumps(candidates, ensure_ascii=False))
+
     def test_detail_is_content_bearing_but_excludes_source_and_success_cannot_retry(self):
         detail = feedback_admin.audit_detail(self.db, self.judgment_id)
         self.assertEqual(detail["recommended_judgment"]["corrected_text"], "修正文")
@@ -133,6 +142,53 @@ class FeedbackAdminProjectionTests(unittest.TestCase):
         serialized = json.dumps(issues, ensure_ascii=False)
         self.assertNotIn("秘密の原文", serialized)
         self.assertNotIn("非公開", serialized)
+
+    def test_only_recurrent_disagreements_become_training_candidates(self):
+        groups = [
+            {
+                "group_key": "a" * 64, "kind": "model_disagreement",
+                "issue_code": "false_positive", "error_category": None,
+                "runtime": "gpu_bf16", "existing_decision": "needs_correction",
+                "recommended_decision": "acceptable", "count": 3,
+                "judgment_ids": [1, 2, 3], "status": "recurrent",
+            },
+            {
+                "group_key": "b" * 64, "kind": "unreviewable",
+                "issue_code": None, "error_category": None,
+                "runtime": "gpu_bf16", "existing_decision": "acceptable",
+                "recommended_decision": None, "count": 10,
+                "judgment_ids": list(range(10)), "status": "systemic",
+            },
+        ]
+        with patch.object(feedback_admin, "issue_groups", return_value=groups):
+            result = feedback_admin.candidate_snapshot(self.db)
+        self.assertEqual(result["training_candidate_count"], 1)
+        self.assertEqual(result["training_candidates"][0]["group_key"], "a" * 64)
+        self.assertTrue(result["training_candidates"][0]["requires_admin_approval"])
+        self.assertEqual(result["excluded_group_counts"]["unreviewable"], 1)
+
+    def test_training_admission_counts_distinct_judgments_and_fails_closed(self):
+        repeated_ids = list(range(1, 100))
+        candidates = [{
+            "group_key": "a" * 64, "count": 99, "status": "systemic",
+            "judgment_ids": repeated_ids,
+        }, {
+            "group_key": "b" * 64, "count": 99, "status": "systemic",
+            "judgment_ids": repeated_ids,
+        }]
+        snapshot = {"training_candidates": candidates, "training_candidate_count": 2}
+        with patch.object(feedback_admin, "candidate_snapshot", return_value=snapshot):
+            result = feedback_admin.training_admission(self.db)
+        self.assertEqual(result["status"], "not_ready")
+        self.assertEqual(result["eligible_distinct_judgment_count"], 99)
+        self.assertFalse(result["dataset_generation_allowed"])
+        candidates[0]["judgment_ids"].append(100)
+        with patch.object(feedback_admin, "candidate_snapshot", return_value=snapshot):
+            ready = feedback_admin.training_admission(self.db)
+        self.assertEqual(ready["status"], "ready")
+        self.assertEqual(ready["eligible_distinct_judgment_count"], 100)
+        self.assertTrue(ready["dataset_generation_allowed"])
+        self.assertFalse(ready["automatic_training_allowed"])
 
     def test_verifier_direct_execution_resolves_project_modules(self):
         script = (

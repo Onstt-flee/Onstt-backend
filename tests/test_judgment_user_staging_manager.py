@@ -2,6 +2,7 @@
 
 import json
 import os
+import sqlite3
 import stat
 import subprocess
 import tempfile
@@ -14,6 +15,7 @@ from scripts.manage_judgment_user_staging import (
     MODEL_LIST,
     MODEL_SERVICE,
     UserStagingPaths,
+    backup_database,
     environment_enabled,
     environment_flag,
     set_environment_enabled,
@@ -97,6 +99,34 @@ class JudgmentUserStagingManagerTests(unittest.TestCase):
         self.assertEqual(stat.S_IMODE(self.environment.stat().st_mode), 0o600)
         set_environment_enabled(self.environment, False)
         self.assertFalse(environment_enabled(self.environment))
+
+    def test_backup_is_private_consistent_and_content_free_in_report(self):
+        self.database.unlink()
+        connection = sqlite3.connect(self.database)
+        connection.execute("CREATE TABLE private_rows (value TEXT)")
+        connection.execute("INSERT INTO private_rows VALUES ('비공개 문장')")
+        connection.commit()
+        connection.close()
+        self.database.chmod(0o600)
+
+        result = backup_database(
+            self.paths, generated_at="20261020T120000Z"
+        )
+        backup = self.database.parent / "backups" / result["backup_filename"]
+        self.assertTrue(backup.is_file())
+        self.assertEqual(stat.S_IMODE(backup.stat().st_mode), 0o600)
+        self.assertEqual(result["sqlite_quick_check"], "ok")
+        self.assertTrue(result["backup_contains_private_data"])
+        self.assertFalse(result["report_contains_request_content"])
+        serialized = json.dumps(result, ensure_ascii=False)
+        self.assertNotIn("비공개 문장", serialized)
+        copied = sqlite3.connect(f"file:{backup}?mode=ro", uri=True)
+        self.assertEqual(
+            copied.execute("SELECT COUNT(*) FROM private_rows").fetchone()[0], 1
+        )
+        copied.close()
+        with self.assertRaises(FileExistsError):
+            backup_database(self.paths, generated_at="20261020T120000Z")
 
     def test_rejects_insecure_duplicate_and_symlink_environment(self):
         self.environment.chmod(0o644)

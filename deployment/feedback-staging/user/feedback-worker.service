@@ -1,0 +1,24 @@
+[Unit]
+Description=Persistent feedback audit worker (user session)
+After=feedback-vllm.service stt-api-feedback-staging.service
+Requires=feedback-vllm.service
+Wants=stt-api-feedback-staging.service
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/stt-api/judgment-staging.env
+EnvironmentFile=%h/.config/stt-api/feedback-staging.env
+Environment=PYTHONPATH=%h/stt_api
+WorkingDirectory=%h/stt_api
+UMask=0077
+ExecStartPre=%h/stt_api/venv/bin/python -B %h/stt_api/scripts/validate_feedback_model_policy.py
+ExecStart=%h/stt_api/venv/bin/python -B %h/stt_api/scripts/run_feedback_worker.py
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=45
+KillSignal=SIGINT
+NoNewPrivileges=true
+PrivateTmp=true
+
+# Deliberately no [Install] section: staging is started manually and is not
+# enabled at login.

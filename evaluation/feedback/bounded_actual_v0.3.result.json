@@ -1,0 +1,81 @@
+{
+  "schema_version": "actual-stored-stt-feedback-shadow-result-v0.1",
+  "bounded_sample_size": 10,
+  "scope": "actual_stored_stt_operational_shadow_only",
+  "quality_claim_allowed": false,
+  "source_runtime": "gpu_bf16",
+  "input_count": 10,
+  "inputs_sha256": "3ea3c3f87443f8490f2bc9a812649fc7e629089b64c24aa9434babaf796f628f",
+  "raw_judgment_sha256": "a28fdc9181377a24966f8af33c4882996e381b4b89ba74234288917cf2d0ca4f",
+  "judgment": {
+    "model": "judgment-v02d",
+    "adapter": "judgment-qwen3-4b-failure-focus-v0.2-d",
+    "adapter_sha256": "2e758256afe68c3005b595f9f664b5f76734606b923dbb2c7bc858e81e9e55c6",
+    "strategy": "d_only_with_single_preservation_retry",
+    "model_calls": 10,
+    "transport_success": 10,
+    "contract_valid": 10,
+    "contract_invalid": 0,
+    "retry_attempts": 0,
+    "retry_recoveries": 0,
+    "retry_failures": 0,
+    "retry_rate": 0.0,
+    "decision_counts": {
+      "acceptable": 5,
+      "needs_correction": 5
+    },
+    "latency_ms": {
+      "p50": 1164.213,
+      "p95": 1377.314
+    }
+  },
+  "feedback": {
+    "model": "feedback-qwen3-8b-v08-stage2-recovery-style",
+    "adapter": "feedback-verifier-v0.8-stage2-recovery-style",
+    "adapter_sha256": "c2f5901f97474337617f8e81fa61257f5e5d556f8b61a19ab57cb3e5e91e6180",
+    "queued": 10,
+    "attempted_once": 10,
+    "job_status_counts": {
+      "succeeded": 10
+    },
+    "audit_count": 10,
+    "verdict_counts": {
+      "agree": 10
+    },
+    "issue_counts": {},
+    "stratum_verdict_counts": {
+      "stored_stt_unlabeled_bounded": {
+        "agree": 10
+      }
+    },
+    "latency_ms": {
+      "p50": 1012.695,
+      "p95": 1833.476
+    }
+  },
+  "integrity": {
+    "judgment_snapshot_before_sha256": "19efa06b4c53cd317f7d60245a08b77511d153d61e1b188d7b1231e04c1d8ac8",
+    "judgment_snapshot_after_sha256": "19efa06b4c53cd317f7d60245a08b77511d153d61e1b188d7b1231e04c1d8ac8",
+    "judgments_unchanged": true,
+    "duplicate_job_count": 0,
+    "duplicate_audit_count": 0,
+    "feedback_input_excludes_runtime_and_model_identity": true
+  },
+  "lifecycle": {
+    "preflight_passed": true,
+    "worker_started": false,
+    "all_services_stopped": true,
+    "feature_flags_remained_disabled": true
+  },
+  "source_integrity": {
+    "database_sha256_before": "d63b1c2992df82834216f0ecf861b0e874faa9645a579139f55e6c33fa4356ae",
+    "database_sha256_after": "d63b1c2992df82834216f0ecf861b0e874faa9645a579139f55e6c33fa4356ae",
+    "database_unchanged": true
+  },
+  "private_artifacts": {
+    "paths_tracked": false,
+    "isolated_database_sha256": "30a1694ef6c1d630d44e0894f75d51b1476ea0e41dc20be76ed91690974b45d4"
+  },
+  "contains_source_text": false,
+  "contains_user_ids": false
+}

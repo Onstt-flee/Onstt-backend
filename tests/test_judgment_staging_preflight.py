@@ -53,6 +53,13 @@ def _opener(payloads):
 
 
 class JudgmentStagingPreflightTests(unittest.TestCase):
+    def test_disabled_configuration_requires_explicit_inert_profile(self):
+        disabled = {**VALID_ENVIRONMENT, "JUDGMENT_ENABLED": "false"}
+        self.assertFalse(check_configuration(disabled)["passed"])
+        result = check_configuration(disabled, require_enabled=False)
+        self.assertTrue(result["passed"])
+        self.assertFalse(result["effective"]["enabled"])
+
     def test_configuration_requires_locked_local_staging_values(self):
         self.assertTrue(check_configuration(VALID_ENVIRONMENT)["passed"])
         invalid = dict(VALID_ENVIRONMENT)

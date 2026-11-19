@@ -29,7 +29,9 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def check_configuration(environment: dict[str, str]) -> dict[str, Any]:
+def check_configuration(
+    environment: dict[str, str], *, require_enabled: bool = True
+) -> dict[str, Any]:
     enabled = environment.get("JUDGMENT_ENABLED", "false").strip().lower()
     endpoint = environment.get("JUDGMENT_ENDPOINT", DEFAULT_JUDGMENT_ENDPOINT)
     model = environment.get("JUDGMENT_MODEL", DEFAULT_MODEL)
@@ -41,7 +43,7 @@ def check_configuration(environment: dict[str, str]) -> dict[str, Any]:
     shadow_admission_rps_raw = environment.get("JUDGMENT_SHADOW_ADMISSION_RPS", "1")
     shadow_admission_burst_raw = environment.get("JUDGMENT_SHADOW_ADMISSION_BURST", "1")
     errors = []
-    if enabled not in {"1", "true", "yes", "on"}:
+    if require_enabled and enabled not in {"1", "true", "yes", "on"}:
         errors.append("JUDGMENT_ENABLED is not enabled for staging")
     if endpoint != DEFAULT_JUDGMENT_ENDPOINT:
         errors.append(f"JUDGMENT_ENDPOINT must be {DEFAULT_JUDGMENT_ENDPOINT}")
@@ -203,9 +205,10 @@ def run_preflight(
     api_base: str,
     environment: dict[str, str],
     skip_live: bool = False,
+    require_enabled: bool = True,
     opener: Opener = urllib.request.urlopen,
 ) -> dict[str, Any]:
-    configuration = check_configuration(environment)
+    configuration = check_configuration(environment, require_enabled=require_enabled)
     database = database_snapshot(database_path)
     live = None
     if not skip_live and configuration["passed"]:
@@ -230,6 +233,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", type=Path, default=Path("stt_data.db"))
     parser.add_argument("--api-base", default=DEFAULT_API_BASE)
+    parser.add_argument(
+        "--allow-disabled", action="store_true",
+        help="validate an inert API profile without enabling judgment calls",
+    )
     parser.add_argument("--skip-live", action="store_true")
     args = parser.parse_args()
     result = run_preflight(
@@ -237,6 +244,7 @@ def main() -> None:
         api_base=args.api_base,
         environment=dict(os.environ),
         skip_live=args.skip_live,
+        require_enabled=not args.allow_disabled,
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
     if not result["passed"]:
