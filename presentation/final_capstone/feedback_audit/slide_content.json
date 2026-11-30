@@ -1,0 +1,654 @@
+[
+  {
+    "n": 1,
+    "title": "GPU 피드백 평가·검수모델",
+    "sub": "판단 결과를 다시 검수하는 비동기 감사 모델 · 개발·선정·실증 전체 보고",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §1,12",
+    "blocks": [
+      [
+        "상세 설명",
+        "최종 내부 모델\nQwen3-8B BF16\nfeedback-verifier-v0.8\nStage 2 recovery-style LoRA"
+      ],
+      [
+        "상세 설명",
+        "핵심 성과\n봉인 holdout 모든 기준 통과\n2단계 검수 구조 확립\n실제 STT 비동기 연결 확인"
+      ],
+      [
+        "상세 설명",
+        "현재 지위\n관리자용 내부 shadow\n기능 플래그 기본 OFF\n운영 승인·학습자 노출 보류"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 2,
+    "title": "보고서 전체 구성",
+    "sub": "본문은 발표용으로 재구성하고, 원문 10쪽을 부록에 전부 수록",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §1–13",
+    "blocks": [
+      [
+        "상세 설명",
+        "영역 | 다룰 내용\n역할·설계 | 판단모델 관계도 / 입력·출력 계약 / 2단계 분리\n개발·선정 | 8B 베이스 이유 / v0.1~v0.9 변경 / 시행착오\n정량 평가 | 베이스 대비 효과 / 버전 비교 / 최종 holdout / 실제 STT\n제작·운영 | 데이터 / 학습 설정 / queue·장애 / 관리자 API / 재학습 조건\n한계·근거 | 최종 정책 / 재현 해시 / 근거 문서 / 원문 전체"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 3,
+    "title": "판단모델과 평가모델의 관계",
+    "sub": "빠른 1차 판단과 별도 비동기 검수 · 검수 결과는 기존 판단을 덮어쓰지 않음",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §2.1,9",
+    "blocks": [
+      [
+        "상세 설명",
+        "Stage 1 agree/unreviewable은 검수 저장으로 종료. disagree만 Stage 2 호출 후 저장. 실패 시 queue에서 재시도·격리."
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 4,
+    "title": "입력 → Stage 1 → Stage 2 한눈에 보기",
+    "sub": "Stage 2는 disagree일 때만 호출 · 아래는 필드 형식이며 실제 검수 사례가 아님",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §2.2–2.3",
+    "blocks": [
+      [
+        "상세 설명",
+        "입력 | Stage 1 출력 | Stage 2 출력\n원문 또는 STT 텍스트 | verdict | decision\n선택 문맥 · 학습자 수준 | agree / disagree / unreviewable | acceptable / needs_correction / insufficient_evidence\n기존 decision · corrected_text | issue_codes[] | corrected_text\n기존 error_types · reason_ko | review_reason_ko | error_types[] · reason_ko\n출처·모델·양자화는 provenance에만 | 기존 판단의 타당성 검수 | 권장 판단과 최소 교정 생성"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 5,
+    "title": "출력 계약과 데이터 경계",
+    "sub": "JSON 형식뿐 아니라 필드 사이의 의미 일관성까지 검증",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §2.3",
+    "blocks": [
+      [
+        "상세 설명",
+        "Stage 1 계약\nverdict: 검수 판정\nissue_codes: 문제 유형\nreview_reason_ko: 검수 근거\n\n동의·보류는 여기서 종료"
+      ],
+      [
+        "상세 설명",
+        "Stage 2 계약\ndecision: 권장 판단\ncorrected_text: 교정문\nerror_types: 오류 유형\nreason_ko: 판단 근거"
+      ],
+      [
+        "상세 설명",
+        "백엔드 책임\n숫자 confidence 사용 안 함\nedit 위치는 Unicode diff 계산\n출력 임의 보정 금지\n최대 3회 재시도 후 격리"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 6,
+    "title": "왜 Qwen3-8B BF16인가",
+    "sub": "새로운 베이스 전수 비교가 아닌, 보유·검증된 Qwen 계열 안에서의 실무 선택",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §3",
+    "blocks": [
+      [
+        "상세 설명",
+        "선정 관점 | 선택 이유 | 해석 범위\n검수 역량 | 4B보다 큰 용량 / 앞선 언어 판단 상한 약간 우세 | 독립 오류 탐지를 기대한 설계\nGPU 자원 | A6000 48GB에서 4B와 별도 vLLM 동시 실행 | 실행 가능성 확보\n기술 호환 | 같은 tokenizer·서빙 스택 / LoRA·OpenAI 호환 API | 개발·운영 부담 완화\n비용 | 14B보다 온라인 비동기 검수 비용 낮음 | 비용 수치 전수 벤치마크는 아님\n추가 학습 필요 | 베이스는 장문 reasoning·JSON 계약 문제 | 베이스 단독으로 채택하지 않음"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 7,
+    "title": "LoRA 적용 효과 | 베이스 vs v0.3",
+    "sub": "동일 holdout v0.4 후향 비교 · 운영 승인 근거가 아닌 LoRA 효과 진단",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §3",
+    "blocks": [
+      [
+        "상세 설명",
+        "그래프: [('계약 성공률', [41.67, 99.17], 100, '%', None), ('불일치 재현율', [18.57, 98.57], 100, '%', None), ('p95 지연시간', [12.252, 2.617], 15, '초', None)]"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 8,
+    "title": "베이스 대비 개선 수치 전체",
+    "sub": "단일 응답 구조의 v0.3 · 동일 holdout v0.4",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §3",
+    "blocks": [
+      [
+        "상세 설명",
+        "지표 | 8B 베이스 | v0.3 LoRA | 변화\n계약 성공 | 50/120 · 41.67% | 119/120 · 99.17% | +57.50%p\n허위 불일치 | 2.00% | 0% | −2.00%p\n불일치 정밀도 | 92.86% | 100% | +7.14%p\n불일치 재현율 | 18.57% | 98.57% | +80.00%p\n권장 decision | 18.57% | 94.29% | +75.71%p\n허용 교정문 | 20% | 85.71% | +65.71%p\np95 | 12.252초 | 2.617초 | −9.635초"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 9,
+    "title": "성능 개선 변경 과정 ① | v0.1~v0.5",
+    "sub": "형식 문제를 해결한 뒤 정상 판단을 잘못 비판하는 문제를 줄임",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §4",
+    "blocks": [
+      [
+        "상세 설명",
+        "후보 | 변경 내용 | 결과·결정\nv0.1 | 자동 검증 600건 첫 LoRA | strict 계약 0/120 → 미채택\nv0.1 + parser | qwen3 reasoning parser / 새 holdout | 계약 118/120, 허위 불일치 51.61% → 미채택\nv0.2 | 정상·오류·보류 사례 보강 | 계약 100%, 허위 불일치 15% → 미채택\nv0.3 | hard negative·검수 유형 균형 / 1,782건 | holdout v0.4 모든 내부 기준 통과\nv0.4 | 존재 장소 조사 오류 집중 보강 | 계약 96.67%, 허용 교정 70% → 미채택\nv0.5 | 존재 조사·보류 경계 추가 보강 | 권장 decision 76.67%, 교정 53.33% → 미채택"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 10,
+    "title": "성능 개선 변경 과정 ② | 2단계 전환",
+    "sub": "프롬프트 분리만으로는 부족했고, 단계별 계약을 데이터에 학습시켜야 했음",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §4,8",
+    "blocks": [
+      [
+        "상세 설명",
+        "후보 | 변경 내용 | 결과·결정\n최초 two-stage | v0.5 가중치 유지 / 프롬프트만 2단계 | S1 계약 50%, S2 호출 0건 → 실패\nv0.6 | S1 2,322건 / S2 1,249건으로 재표현 | 양쪽 계약 100%, 재현율 66.67% → 미채택\nv0.7 | 잘못된 교정·의미 변경·과도 교정 쌍 보강 | 재현율 91.67%, S2 계약 94.55% → 미채택\nv0.8 | v0.7 유지 + 복구·보류·문체 140건 | holdout 모든 기준 통과 → 내부 shadow 선택\nv0.9 | v0.8 + 계약 안정성 120건 | S2 계약 76/80 · 95% → 미채택, v0.8 유지"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 11,
+    "title": "시행착오 한 장 요약",
+    "sub": "문제 → 시도 → 관측 → 얻은 교훈",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §4,8",
+    "blocks": [
+      [
+        "상세 설명",
+        "문제 | 시도 | 관측 결과 | 교훈\nreasoning + JSON 충돌 | 래퍼 제거 / parser | v0.1 strict 0%; parser 후 품질 실패 | 사후 보정 점수로 채택 금지\n정상 판단을 잘못 비판 | 사례 다양화 v0.2 | 정상 6/40을 잘못 비판 | 형식 성공 ≠ 검수 품질\n단일 응답 역할 과다 | 프롬프트 2단계 분리 | S1 계약 50%, S2 0건 | 가중치도 단계별 학습 필요\n특정 오류 추가 학습 | v0.4·v0.5 집중 보강 | 교정 품질 70% → 53.33% | 데이터 증가 ≠ 일반화 향상\n실제 S2 계약 실패 | v0.9 안정성 120건 추가 | 새 holdout S2 계약 95% | 후속 버전도 기준 실패 시 미채택"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 12,
+    "title": "왜 두 단계로 분리했는가",
+    "sub": "기존 결합 JSON의 불필요한 생성과 필드 간 모순을 줄이기 위한 구조 변경",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §4.3",
+    "blocks": [
+      [
+        "상세 설명",
+        "초기 단일 응답\nverdict·issue code·권장 판단·교정문·오류·근거를 한 번에 생성\n\n동의하는 문장에도 권장안 생성\n필드 사이 의미 충돌 반복"
+      ],
+      [
+        "상세 설명",
+        "Stage 1 · 검수\n기존 판단이 타당한가?\n\nagree / unreviewable → 종료\ndisagree → Stage 2\n\n불필요한 2차 생성 억제"
+      ],
+      [
+        "상세 설명",
+        "Stage 2 · 권장안\n어떤 판단과 교정이 타당한가?\n\n최소 교정·원문 의미·문체 보존\n\n검수 오류와 교정 오류를 분리해 추적"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 13,
+    "title": "만들었던 모델과 최종 v0.8 비교 ①",
+    "sub": "탐지 품질 변화 · 각 후보는 서로 다른 봉인 holdout에서 평가",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §5",
+    "blocks": [
+      [
+        "상세 설명",
+        "그래프: [('불일치 재현율 ↑', [None, 79.78, 100, 98.57, 90, 80, 66.67, 91.67, 100, 100], 100, '%', 80), ('허위 불일치율 ↓', [None, 51.61, 15, 0, 1.67, 0, 0, 0, 0, 0], 60, '%', 2)]"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 14,
+    "title": "만들었던 모델과 최종 v0.8 비교 ②",
+    "sub": "2단계 전용 학습 이후 · 주황선은 사전 기준",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §5,7,8",
+    "blocks": [
+      [
+        "상세 설명",
+        "그래프: [('Stage 2 계약 ↑', [100, 94.55, 100, 95], 100, '%', 99), ('권장 decision ↑', [66.67, 86.67, 95, 93.75], 100, '%', 90), ('허용 교정문 ↑', [50, 75, 100, 100], 100, '%', 80)]"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 15,
+    "title": "버전별 응답 지연시간",
+    "sub": "p95: 요청 95%가 이 시간 이내에 완료 · 2단계 모델은 조건부 전체 시간",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §5",
+    "blocks": [
+      [
+        "상세 설명",
+        "그래프: [('p95 지연시간 ↓', [2.488, 2.692, 2.87, 2.617, 2.413, 2.462, 2.807, 2.808, 2.782, 2.888], 4, '초', None)]"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 16,
+    "title": "버전별 정량 성능 전체 ①",
+    "sub": "S1/S2 분리 이전 · “기준 통과/실패”만 있는 항목은 임의 수치화하지 않음",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §5",
+    "blocks": [
+      [
+        "상세 설명",
+        "후보 / holdout | 계약 | 허위 불일치 | 정밀도 / 재현율 | 권장 / 교정 | p95\nv0.1 / v0.1 | 0/120 | 측정 불가 | 측정 불가 | 측정 불가 | 2.488초\nparser / v0.2 | 118/120 | 51.61% | 81.61 / 79.78% | 기준 실패 | 2.692초\nv0.2 / v0.3 | 120/120 | 15% | 93.02 / 100% | 기준 통과 | 2.870초\nv0.3 / v0.4 | 119/120 | 0% | 100 / 98.57% | 94.29 / 85.71% | 2.617초\nv0.4 / v0.5 | 116/120 | 1.67% | 98.18 / 90% | 90 / 70% | 2.413초\nv0.5 / v0.6 | 118/120 | 0% | 100 / 80% | 76.67 / 53.33% | 2.462초"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 17,
+    "title": "버전별 정량 성능 전체 ②",
+    "sub": "단계별 전용 학습 · v0.8만 최종 내부 shadow 모델로 유지",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §5",
+    "blocks": [
+      [
+        "상세 설명",
+        "후보 / holdout | S1 / S2 계약 | 정밀도 / 재현율 | 권장 / 교정 | p95 | 판정\nv0.6 / v0.8 | 100 / 100% | 100 / 66.67% | 66.67 / 50% | 2.807초 | 미채택\nv0.7 / v0.9 | 99.17 / 94.55% | 100 / 91.67% | 86.67 / 75% | 2.808초 | 미채택\nv0.8 / v0.10 | 100 / 100% | 100 / 100% | 95 / 100% | 2.782초 | 내부 shadow\nv0.9 / v0.11 | 100 / 95% | 100 / 100% | 93.75 / 100% | 2.888초 | 미채택"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 18,
+    "title": "최종 v0.8 | 실패 유형을 겨냥한 140건 추가",
+    "sub": "v0.7 단계별 데이터 3,731건 유지 → 총 3,871건",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §6.1",
+    "blocks": [
+      [
+        "상세 설명",
+        "추가 유형 | Stage 1 | Stage 2 | 합계\n불필요한 보류 / 정당한 보류 경계 | 40 | 0 | 40\n정상 원문 복구 | 0 | 40 | 40\n정중 과거형 보존 | 0 | 40 | 40\n장소 의미 보존 최소 교정 | 0 | 20 | 20\n합계 | 40 | 100 | 140"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 19,
+    "title": "최종 학습 데이터 구성과 검증 범위",
+    "sub": "모든 추가 자료는 generated_validated · 사람·일본어 전문가 검수 데이터가 아님",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §6.1",
+    "blocks": [
+      [
+        "상세 설명",
+        "구분 | Stage 1 | Stage 2 | 합계\ntrain | 2,264 | 1,213 | 3,477\ninternal eval | 258 | 136 | 394\n전체 | 2,522 | 1,349 | 3,871\n봉인 holdout과 중복 | 정확 입력 중복 0건 | 원문 중복 0건 | 중복 차단"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 20,
+    "title": "최종 v0.8 학습 명세",
+    "sub": "GPU 전용 · Qwen3-8B BF16 + feedback-verifier-v0.8-stage2-recovery-style",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §6.2",
+    "blocks": [
+      [
+        "상세 설명",
+        "항목 | 설정 / 결과\nGPU / LoRA | RTX A6000 / rank 16 · alpha 32 · dropout 0.05\n학습 설정 | seed 42 · epoch 1 · learning rate 2e-4\n데이터 / optimizer steps | train 3,477 · eval 394 / 435 steps\ntrain / eval loss | 0.135701 / 0.005595\n학습 / 전체 시간 | 1,481.472초 / 1,522.511초\n어댑터 크기 | 174,655,536 bytes · 약 166.6 MiB"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 21,
+    "title": "최종 v0.8 | 봉인 holdout 사전 기준 ①",
+    "sub": "holdout v0.10 · 자동 생성·검증 자료",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §7.1",
+    "blocks": [
+      [
+        "상세 설명",
+        "지표 | 결과 | 기준 | 판정\nStage 1 계약 | 120/120 · 100% | ≥99% | 통과\n허위 불일치 | 0/60 · 0% | ≤2% | 통과\n불일치 정밀도 | 60/60 · 100% | ≥95% | 통과\n불일치 재현율 | 60/60 · 100% | ≥80% | 통과\n보류 정확도 | 10/10 · 100% | ≥90% | 통과"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 22,
+    "title": "최종 v0.8 | 봉인 holdout 사전 기준 ②",
+    "sub": "권장 decision 3건은 원문 복구 후에도 needs_correction으로 분류한 오류",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §7.1",
+    "blocks": [
+      [
+        "상세 설명",
+        "지표 | 결과 | 기준 | 판정\nStage 2 호출 규율 | 120/120 · 100% | 100% | 통과\nStage 2 계약 | 60/60 · 100% | ≥99% | 통과\n권장 decision | 57/60 · 95% | ≥90% | 통과\n허용 교정문 | 40/40 · 100% | ≥80% | 통과\n조건부 전체 p95 | 2.782초 | ≤10초 | 통과"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 23,
+    "title": "실제 STT 200건 | 검수 연결 결과",
+    "sub": "독립 정답 라벨과 음성 근거가 없어 문법 검수 정확도는 측정하지 않음",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §7.2",
+    "blocks": [
+      [
+        "상세 설명",
+        "단계 | 결과 | 해석\n판단 전송 | 200/200 | 요청 전달 성공\n판단 계약 | 198/200 · 99.0% | 유효 판단 198건만 audit job 생성\naudit 성공 | 195/198 · 98.48% | 사전 coverage 99% 기준 미달\n격리 | 3건 | 모두 Stage 2 계약 실패 / 최대 3회 재시도\n성공 verdict | agree 187 / disagree 8 | 총 195건 · 정확도 지표가 아님\n피드백 p95 | 1,424.558 ms · 약 1.425초 | 성공 audit 195건 기준"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 24,
+    "title": "합성 평가 통과와 실제 연결 통과는 다르다",
+    "sub": "평가 대상·분모가 다른 지표를 구분해서 해석",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §7.1–7.2",
+    "blocks": [
+      [
+        "상세 설명",
+        "그래프: [('holdout S2 계약', [100], 100, '%', 99), ('실제 STT coverage', [98.48], 100, '%', 99)]"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 25,
+    "title": "실제 STT에서 확인한 안전장치",
+    "sub": "성공률 미달을 숨기지 않고 실패 결과를 격리",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §7.2–7.3",
+    "blocks": [
+      [
+        "상세 설명",
+        "200건 검증\n중복 job / audit: 0 / 0\n기존 판단 변경: 0건\n\nStage 2 실패 3건은\n잘못된 부분 결과 저장 없이 격리"
+      ],
+      [
+        "상세 설명",
+        "추가 비중복 32건\n5 + 10 + 10 + 7건 배치\n판단 계약 32/32\naudit 32/32 · 모두 agree\n중복·원본 DB·snapshot 변경 0건"
+      ],
+      [
+        "상세 설명",
+        "해석 범위\n라벨 없는 실제 STT\n운영 계약·배선 안정성 관찰\n문법 정확도 주장 불가\n저장 snapshot 추가 비중복 입력 없음"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 26,
+    "title": "왜 v0.9가 아니라 v0.8인가",
+    "sub": "v0.9는 계약 안정성 120건을 더했지만 자신의 필수 기준을 실패",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §8",
+    "blocks": [
+      [
+        "상세 설명",
+        "지표 | v0.8 / holdout v0.10 | v0.9 / holdout v0.11\nStage 1 계약 | 100% | 100%\n불일치 정밀도 / 재현율 | 100% / 100% | 100% / 100%\nStage 2 계약 | 60/60 · 100% | 76/80 · 95% → 기준 99% 미달\n권장 decision / 허용 교정문 | 95% / 100% | 93.75% / 100%\n조건부 p95 | 2.782초 | 2.888초\n판정 | 내부 shadow 유지 | 미채택 / alias 변경 안 함"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 27,
+    "title": "운영 구조 | 영속 queue와 장애 처리",
+    "sub": "검수 실패가 1차 판단 경로로 전파되지 않도록 설계",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §9.1",
+    "blocks": [
+      [
+        "상세 설명",
+        "작업 생성·획득\n판단 저장 + audit job 생성\n같은 DB 트랜잭션\n\n별도 worker가 pending 작업을\nlease 방식으로 획득"
+      ],
+      [
+        "상세 설명",
+        "재시도·중복 방지\n실패 시 1 → 5 → 30 간격\n최대 3회 재시도\n\n판단·모델·계약 고유키로\n중복 실행 방지"
+      ],
+      [
+        "상세 설명",
+        "결과 보존\nfeedback_audits 별도 저장\njudgment_results 변경 금지\n\n실패는 격리\n기존 API 응답 유지"
+      ],
+      [
+        "상세 설명",
+        "재시도 간격의 시간 단위는 보고서에 명시되지 않아 추가하지 않음."
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 28,
+    "title": "관리자 접근과 기능 플래그",
+    "sub": "내부 검수 결과를 학습자에게 자동 노출하지 않음",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §9.2–9.3",
+    "blocks": [
+      [
+        "상세 설명",
+        "관리자 API\n보호된 API에서만 확인\n별도 32자 이상 Bearer token\n목록 응답 원문 기본 제외\n\n검수 결과·반복 문제 집계"
+      ],
+      [
+        "상세 설명",
+        "서빙 설정\nFEEDBACK_AUDIT_ENABLED\n= false\n\nFEEDBACK_MAX_CONCURRENCY\n= 1"
+      ],
+      [
+        "상세 설명",
+        "모델 alias\nFEEDBACK_MODEL\n= feedback-qwen3-8b-v08-\nstage2-recovery-style\n\n장애 시 기존 판단 수정 없음"
+      ],
+      [
+        "상세 설명",
+        "정확 alias: FEEDBACK_MODEL=feedback-qwen3-8b-v08-stage2-recovery-style"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 29,
+    "title": "자동 재학습 안전장치",
+    "sub": "피드백 불일치를 바로 학습 데이터로 넣지 않음",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §10",
+    "blocks": [
+      [
+        "상세 설명",
+        "항목 | 현재 상태 | 의미\n최소 적격 판단 | 서로 다른 100건 | admission 조건\n현재 적격 판단 | 0건 | 상태 not_ready\n데이터 생성 | false | materializer가 학습 JSONL 생성 안 함\n자동 학습 | false | 학습 계획·새 어댑터 생성 안 함\n자동 배포 | false | 합성 불일치를 운영 불일치로 위장하지 않음"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 30,
+    "title": "사용 가능한 범위와 아직 남은 한계",
+    "sub": "합성 holdout의 성과와 실제 사용자 환경에서의 검증 수준을 분리",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §11",
+    "blocks": [
+      [
+        "상세 설명",
+        "현재 사용 가능\n내부 비동기 shadow 검수\n관리자 오류 후보·반복 문제 집계\n후속 연구용 실패 유형 분석\nqueue·재시도·격리·API 검증"
+      ],
+      [
+        "상세 설명",
+        "아직 주장 불가\n학습자 자동 피드백 수정\n실제 문법 검수 정확도\n일본어 전문가 수준\n음성 발음 평가\nPi 결과와 품질 동등성"
+      ],
+      [
+        "상세 설명",
+        "다음 검증 과제\n실제 STT coverage 기준 미달\n독립 정답·음성 근거 없음\n자동 재학습·배포 불허\n\n“정확도 100% 모델” 표현 금지"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 31,
+    "title": "최종 선택 | v0.8 내부 shadow 유지",
+    "sub": "봉인 holdout 통과 + 실제 coverage 미달 → 운영 모델 승격 보류",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §12",
+    "blocks": [
+      [
+        "상세 설명",
+        "선택 근거\n베이스 대비 계약·탐지·교정 개선\n2단계로 오류·호출 비용 분리\n봉인 holdout 모든 기준 통과\nv0.9는 필수 계약 기준 실패"
+      ],
+      [
+        "상세 설명",
+        "최종 정책\nproduction_model = null\nv08_shadow_only = true\nlearner_exposure_allowed = false"
+      ],
+      [
+        "상세 설명",
+        "지켜야 할 경계\n기능 플래그 기본 OFF\n기존 판단 자동 덮어쓰기 금지\n관리자 내부 검수만 허용\n\n실제 audit coverage 98.48%"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 32,
+    "title": "부록 | 재현 산출물 SHA-256",
+    "sub": "원문 기록을 그대로 보존 · 모델·데이터·설정의 재현 식별자",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §6.3",
+    "blocks": [
+      [
+        "상세 설명",
+        "산출물 | SHA-256\n생성기 | 00c9f365458bacef8df198e83ebe6a4014a4f1228a0552334a027f9e9ca1e8cd\n학습 설정 | b8fd543fbffe80dfa8a3fb2bbfbea417822ada14db7ec3f1ad64c9e9d9959e6a\n원천 데이터 | 07ae62567c5448066b107bd07b96372c65548146a7c3c542cc6cec542090ab6d\ntrain ChatML | 71cabbdc57fd791a946797553339bdbe4dcf758a06d506deeddfbb18ba5cbc49\neval ChatML | 0efe383190ad578c4b5b7eb301dad41eeec1201899730667341bb5f197a63a52"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 33,
+    "title": "부록 | 재현 산출물 SHA-256",
+    "sub": "원문 기록을 그대로 보존 · 모델·데이터·설정의 재현 식별자",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §6.3",
+    "blocks": [
+      [
+        "상세 설명",
+        "산출물 | SHA-256\n데이터 manifest | a8a95034da970e9aa37450f9f4756627a51423568952a12a97544ca40bbc634b\nLoRA adapter | c2f5901f97474337617f8e81fa61257f5e5d556f8b61a19ab57cb3e5e91e6180\nadapter conﬁg | 33cdee4522aff5293c2263d55a903597fb6b32e0401d43918742d4d5f32abb87\nrun manifest | 99445e0f031ebd960f9463113bcb66ccfbbfea2c05a969a41f95d79900da96e9"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 34,
+    "title": "부록 | 보고서의 근거 문서 목록",
+    "sub": "보고서 §13에 열거된 문서명 · 해당 원문 링크는 첨부 PDF에서 확인",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / §13",
+    "blocks": [
+      [
+        "상세 설명",
+        "설계·초기 실험\n듀얼모델 전체 설계\nfeedback-v0.1 첫 결과 / reasoning parser 재평가\nfeedback-v0.2 결과\nfeedback-v0.3 학습 결과 / holdout 결과\nQwen3-8B 베이스와 v0.3 비교"
+      ],
+      [
+        "상세 설명",
+        "구조 변경·후속 실험\nfeedback-v0.4 결과 / v0.5 결과\ntwo-stage 최초 실험\nfeedback-v0.6 결과 / v0.7 결과\nfeedback-v0.8 설계·학습 / holdout / 실제 STT shadow"
+      ],
+      [
+        "상세 설명",
+        "선정·정책\nfeedback-v0.9 최종 결과\n피드백 연구 동결 정책 / 현재 전체 모델 정책"
+      ]
+    ],
+    "notes": "수치는 원문 기준. 서로 다른 holdout 결과는 동일 조건의 모델 순위로 해석하지 않음. 내부 shadow 선택이며 운영 승인 아님."
+  },
+  {
+    "n": 35,
+    "title": "원문 전체 수록 | 01 / 10",
+    "sub": "세부 문구·표·재현 해시 확인용 · 확대해서 읽을 수 있는 원본 보존 부록",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / 원문 p.1",
+    "blocks": [
+      [
+        "상세 설명",
+        "원문 페이지 전체를 이미지로 수록. 원문 텍스트 전체는 이 슬라이드 발표자 노트에 보존."
+      ]
+    ],
+    "notes": "GPU 피드백 평가·검수모델 개발·선정 보고서\n작성일: 2026-11-27\n대상: 기본 일본어 판단모델의 결과를 비동기로 재검수하는 GPU 전용 평가모델\n최종 내부 shadow 모델: Qwen3-8B + feedback-verifier-v0.8-stage2-recovery-style LoRA\n현재 지위: 관리자용 내부 shadow 전용, 기능 플래그 기본 비활성\n중요: 운영 승인 모델, 학습자용 채점모델 또는 일본어 전문가 인증 모델이 아니다.\n1. 한눈에 보는 결론\n이 프로젝트에서 “평가모델”은 학생의 일본어 실력을 직접 점수화하는 모델이 아니다. 먼저 실행된 Qwen3-4B + judgment-v0.2-D 판\n단모델의 결과를 다시 읽고, 판단이 타당한지 검수하는 피드백 감사(audit) 모델이다.\n최종적으로 유지한 모델은 Qwen3-8B BF16 + feedback-verifier-v0.8 LoRA다. 단일 응답으로 동의 여부와 대체 교정안을 동시에 생성\n하던 구조에서 반복적으로 계약 오류가 발생해, 다음과 같은 2단계 구조로 변경했다.\n1. Stage 1: 기존 판단에 동의하는지 먼저 결정\n2. Stage 2: Stage 1이 disagree 인 경우에만 권장 판단과 최소 교정문 생성\nv0.8은 자동 생성·검증된 봉인 holdout v0.10에서 모든 사전 기준을 통과했다. 그러나 실제 저장 STT 200건 shadow에서는 피드백\naudit coverage가 195/198 = 98.48% 로 99% 기준에 미달했다. 따라서 최종 선택은 “운영 모델 승인”이 아니라 현재 가장 성능이 좋은\n내부 shadow 검수모델의 고정이다.\n구분\n결과\n해석\n봉인 holdout Stage 1 계약\n120/120, 100%\n검수 판정 출력 형식 통과\n허위 불일치\n0/60, 0%\n올바른 판단을 잘못 비판한 사례 없음\n불일치 탐지 정밀도/재현율\n100% / 100%\n자동 생성·검증 holdout 기준\n보류 정확도\n10/10, 100%\n판단 불가 경계 처리\nStage 2 계약\n60/60, 100%\n조건부 권장 판단 출력 형식 통과\n권장 decision\n57/60, 95%\n세 건은 원문 복구 후 decision 분류 오류\n허용 교정문\n40/40, 100%\n자동 생성·검증 정답 후보 기준\n조건부 전체 p95\n2.782초\nStage 1과 필요한 Stage 2를 합친 지연시간\n실제 STT 판단 계약\n198/200, 99.0%\n1차 판단모델 결과\n실제 STT 피드백 coverage\n195/198, 98.48%\n사전 99% 기준 실패\n실제 STT 피드백 p95\n1.425초\n성공 audit 195건 기준\n실제 STT shadow에는 독립 정답 라벨과 음성 근거가 없으므로 문법 검수 정확도·정밀도·재현율을 주장하지 않는다.\n"
+  },
+  {
+    "n": 36,
+    "title": "원문 전체 수록 | 02 / 10",
+    "sub": "세부 문구·표·재현 해시 확인용 · 확대해서 읽을 수 있는 원본 보존 부록",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / 원문 p.2",
+    "blocks": [
+      [
+        "상세 설명",
+        "원문 페이지 전체를 이미지로 수록. 원문 텍스트 전체는 이 슬라이드 발표자 노트에 보존."
+      ]
+    ],
+    "notes": "2. 평가모델의 역할과 안전 경계\n2.1 판단모델과 평가모델의 관계\nSTT \u0000본어 텍스트\n      │\n      ▼\nQwen3-4B + judgment-v0.2-D\n      │\n      ├─ 기존 판단은 judgment_results에 저장\n      └─ feedback_audit_job을 별도 생성\n                         │\n                         ▼\n             Qwen3-8B + feedback-v0.8\n                         │\n                         ├─ agree\n                         ├─ disagree + 권장 판단\n                         └─ unreviewable\n                         │\n                         ▼\n                 feedback_audits에 별도 저장\n평가모델은 기존 판단을 자동으로 덮어쓰지 않는다. 평가가 실패해도 판단 API 응답은 그대로 유지되며, 감사 작업은 별도 worker가 비동\n기로 처리한다. 따라서 8B 평가모델의 지연이나 장애가 학습자의 1차 판단 요청을 실패시키지 않는다.\n2.2 입력\n평가모델에는 다음 정보만 전달한다.\n원문 또는 STT 텍스트\n선택적 문맥과 학습자 수준\n판단모델의 decision\n판단모델의 corrected_text\nerror_types\nreason_ko\nGPU/Pi 출처, 모델명, 양자화 정보는 모델 입력에 넣지 않고 provenance에만 보존한다. 이는 평가모델이 실행 환경을 보고 결과를 다르게\n내는 편향을 줄이기 위한 조치다.\n2.3 출력 계약\nStage 1은 기존 판단에 대한 검수만 수행한다.\n{\n  \"verdict\": \"agree | disagree | unreviewable\",\n  \"issue_codes\": [\"wrong_correction\"],\n  \"review_reason_ko\": \"검수 근거\"\n}\nStage 1이 disagree 일 때만 Stage 2를 호출한다.\n"
+  },
+  {
+    "n": 37,
+    "title": "원문 전체 수록 | 03 / 10",
+    "sub": "세부 문구·표·재현 해시 확인용 · 확대해서 읽을 수 있는 원본 보존 부록",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / 원문 p.3",
+    "blocks": [
+      [
+        "상세 설명",
+        "원문 페이지 전체를 이미지로 수록. 원문 텍스트 전체는 이 슬라이드 발표자 노트에 보존."
+      ]
+    ],
+    "notes": "{\n  \"decision\": \"acceptable | needs_correction | insufficient_evidence\",\n  \"corrected_text\": \"권장 원문 또는 최소 교정문\",\n  \"error_types\": [\"particle_misuse\"],\n  \"reason_ko\": \"권장 판단 근거\"\n}\n숫자 confidence와 모델 생성 edit 위치는 사용하지 않는다. edit는 백엔드가 Unicode diff로 계산한다. 계약 위반 출력은 임의로 보정하\n지 않고 최대 3회 재시도 후 격리한다.\n3. Qwen3-8B 베이스 선택\n평가모델은 4B 판단모델과 독립적으로 오류를 찾아야 하므로 더 큰 Qwen3-8B BF16을 사용했다. 8B는 앞선 판단모델 비교에서 4B보다\n언어 판단 상한이 약간 높았고, A6000 48GB 환경에서 4B 판단모델과 별도 vLLM 프로세스로 함께 실행할 수 있었다.\n이 선택은 여러 평가모델 베이스를 새로 전수 비교한 결과는 아니다. 프로젝트에서 이미 검증·보유한 Qwen 계열 중 다음 조건을 만족하는\n실무 선택이었다.\n판단모델보다 큰 용량으로 독립 검수 능력 확보\n같은 tokenizer·서빙 스택 사용\nLoRA 학습과 vLLM OpenAI 호환 API 지원\nA6000에서 판단모델과 병행 실행 가능\n14B보다 온라인 비동기 검수 비용이 낮음\n베이스 단독은 장문 reasoning과 출력 계약 문제 때문에 검수기로 사용하기 어려웠다. holdout v0.4에서 Qwen3-8B 베이스와 v0.3\nLoRA를 같은 조건으로 비교하면 LoRA 효과가 명확했다.\n지표\nQwen3-8B 베이스\nfeedback-v0.3 LoRA\n변화\n계약 성공률\n50/120 (41.67%)\n119/120 (99.17%)\n+57.50%p\n허위 불일치율\n2.00%\n0.00%\n-2.00%p\n불일치 정밀도\n92.86%\n100.00%\n+7.14%p\n불일치 재현율\n18.57%\n98.57%\n+80.00%p\n권장 decision\n18.57%\n94.29%\n+75.71%p\n허용 교정문\n20.00%\n85.71%\n+65.71%p\np95 지연시간\n12.252초\n2.617초\n-9.635초\n이 비교는 베이스 실행이 LoRA 공식 평가 후에 이뤄진 후향 비교이므로 운영 승인 근거가 아니라 LoRA 적용 효과의 진단 근거로만 사용했\n다.\n4. 주요 시행착오와 변경 과정\n단계\n문제 또는 가설\n적용한 변경\n결과와 판단\nv0.1\nQwen3 reasoning과 원하는 JSON\n을 한 번에 제어\n600건 자동 검증 데이터로 첫 LoRA 학\n습\n베이스와 LoRA 모두 strict 계약 0/120; 빈 <think>\n</think> 래퍼 때문에 미채택\n"
+  },
+  {
+    "n": 38,
+    "title": "원문 전체 수록 | 04 / 10",
+    "sub": "세부 문구·표·재현 해시 확인용 · 확대해서 읽을 수 있는 원본 보존 부록",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / 원문 p.4",
+    "blocks": [
+      [
+        "상세 설명",
+        "원문 페이지 전체를 이미지로 수록. 원문 텍스트 전체는 이 슬라이드 발표자 노트에 보존."
+      ]
+    ],
+    "notes": "단계\n문제 또는 가설\n적용한 변경\n결과와 판단\nv0.1 parser\n재평가\nreasoning 래퍼만 제거하면 해결될\n것이라는 가설\nqwen3 reasoning parser 적용, 새\nholdout v0.2 사용\n계약 118/120이나 허위 불일치 51.61%, 정밀도 81.61%;\n구조만 고쳐서는 부족\nv0.2\n다양한 정상·오류·보류 사례 보강\nfeedback-v0.2 학습\n계약 100%, 재현율 100%지만 정상 6/40을 잘못 비판해 허\n위 불일치 15%; 미채택\nv0.3\n정상 문장 hard negative와 검수 유\n형 균형 강화\n1,782건으로 LoRA 재학습\nholdout v0.4 모든 내부 기준 통과; GPU shadow 후보 획\n득\nv0.4\n존재 장소 조사 오류 집중 보강\n별도 v0.4 후보 학습\n계약 96.67%, 허용 교정 70%; 존재 표현 일반화 실패로 미\n채택\nv0.5\n존재 조사와 보류 경계를 추가 보강\n별도 v0.5 후보 학습\n계약 98.33%, 권장 decision 76.67%, 허용 교정 53.33%;\n추가 학습이 일반화를 보장하지 않음\n최초 two-\nstage\n결합 JSON이 너무 복잡하므로 프롬\n프트만 두 단계로 분리\nv0.5 가중치를 재사용해 Stage 1/2 호\n출\nStage 1 계약 50%, Stage 2 호출 0건; 가중치도 단계별 계\n약을 학습해야 함을 확인\nv0.6\n단계별 전용 학습이 계약 문제를 해결\n할 것\n같은 원천을 Stage 1 2,322건, Stage\n2 1,249건으로 재표현\n양쪽 계약 100%, 그러나 Stage 1이 불일치 20건을 놓쳐 재\n현율 66.67%; 미채택\nv0.7\nStage 1의 교정문 비교 능력 보강\n잘못된 교정·의미 변경·과도 교정 쌍\n추가\n재현율 91.67%로 개선, Stage 2 계약 94.55%, 권장\ndecision 86.67%; 미채택\nv0.8\n불필요한 보류, 원문 복구, 정중체 보\n존 실패만 집중 보강\nv0.7 유지 + 140건 추가\nholdout v0.10 모든 기준 통과, 내부 shadow 모델로 선택\nv0.9\n실제 shadow의 Stage 2 계약 실패를\n추가 학습으로 제거\nv0.8 + 계약 안정성 120건\nholdout v0.11 Stage 2 계약 76/80(95%)로 오히려 실패;\n미채택, v0.8 유지\n4.1 첫 번째 핵심 시행착오: reasoning 출력과 JSON 계약 충돌\nQwen3-8B 베이스는 긴 reasoning을 출력해 512토큰을 소진했고, 첫 LoRA는 원하는 JSON 앞에 빈 <think></think> 를 붙였다. 사\n람이 보면 JSON 내용이 맞더라도 시스템 계약은 “JSON 객체 하나”만 허용하므로 전부 실패했다.\n비공식으로 래퍼만 제거하면 v0.1 LoRA가 좋은 수치를 보였지만, 이미 나온 출력을 사후 보정한 수치는 공식 채택 근거로 사용하지 않았\n다. 이후 vLLM qwen3 reasoning parser를 고정하고 새로운 holdout에서 다시 검증했다.\n4.2 두 번째 핵심 시행착오: 계약 성공과 검수 품질은 다름\nv0.2는 strict 계약 120/120과 불일치 재현율 100%를 달성했지만 정상 일본어 6건을 오류라고 판단했다. 허위 불일치율은 15%, 정밀도\n는 93.02%로 안전 기준을 실패했다.\n이 결과로 “JSON이 잘 나오는가”와 “올바른 판단만 비판하는가”를 별도 평가해야 함을 확인했다. 이후 모든 후보는 계약·허위 불일치·정\n밀도·재현율·권장 판단·교정문을 동시에 통과해야 채택하도록 기준을 고정했다.\n4.3 세 번째 핵심 시행착오: 단일 응답에 너무 많은 역할을 부여\n초기 모델은 verdict , issue code, 권장 decision, 교정문, 오류 유형, 근거를 한 번에 생성했다. 동의하는 문장에도 불필요한 권장안을\n만들거나, issue code와 권장 decision이 서로 모순되는 문제가 반복됐다.\n최종 구조는 역할을 분리했다.\nStage 1: 기존 판단을 검수할 필요가 있는가?\n    ├─ agree / unreviewable → 종료\n    └─ disagree → Stage 2 호출\nStage 2: 그렇다면 어떤 판단과 교정이 맞는가?\n"
+  },
+  {
+    "n": 39,
+    "title": "원문 전체 수록 | 05 / 10",
+    "sub": "세부 문구·표·재현 해시 확인용 · 확대해서 읽을 수 있는 원본 보존 부록",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / 원문 p.5",
+    "blocks": [
+      [
+        "상세 설명",
+        "원문 페이지 전체를 이미지로 수록. 원문 텍스트 전체는 이 슬라이드 발표자 노트에 보존."
+      ]
+    ],
+    "notes": "이 구조는 불필요한 2차 생성을 줄이고, 오류가 검수 판정 단계인지 권장 교정 단계인지 분리해 추적할 수 있게 했다.\n5. 버전별 정량 성능 변화\n평가셋은 버전마다 새로 봉인했으므로 행 간 직접적인 절대 비교에는 난이도 차이가 포함된다. 각 결과는 해당 holdout의 사전 기준 통과\n여부를 중심으로 해석한다.\n후보\n평가\n계약\n허위 불일\n치\n정밀도\n재현율\n권장\ndecision\n허용 교정\n문\np95\n판정\nv0.1\nholdout v0.1\n0/120\n측정 불가\n측정 불\n가\n측정 불\n가\n측정 불가\n측정 불가\n2.488\n초\n미채택\nv0.1 + parser\nholdout v0.2\n118/120\n51.61%\n81.61%\n79.78%\n기준 실패\n기준 실패\n2.692\n초\n미채택\nv0.2\nholdout v0.3\n120/120\n15.00%\n93.02%\n100%\n기준 통과\n기준 통과\n2.870\n초\n미채택\nv0.3\nholdout v0.4\n119/120\n0%\n100%\n98.57%\n94.29%\n85.71%\n2.617\n초\n내부 기준 통과\nv0.4\nholdout v0.5\n116/120\n1.67%\n98.18%\n90%\n90%\n70%\n2.413\n초\n미채택\nv0.5\nholdout v0.6\n118/120\n0%\n100%\n80%\n76.67%\n53.33%\n2.462\n초\n미채택\nv0.6 two-\nstage\nholdout v0.8\nS1/S2 100%\n0%\n100%\n66.67%\n66.67%\n50%\n2.807\n초\n미채택\nv0.7 two-\nstage\nholdout v0.9\nS1 99.17% / S2\n94.55%\n0%\n100%\n91.67%\n86.67%\n75%\n2.808\n초\n미채택\nv0.8 two-\nstage\nholdout\nv0.10\nS1/S2 100%\n0%\n100%\n100%\n95%\n100%\n2.782\n초\n내부 shadow 선\n택\nv0.9 two-\nstage\nholdout\nv0.11\nS1 100% / S2 95%\n0%\n100%\n100%\n93.75%\n100%\n2.888\n초\n미채택\n6. 최종 내부 shadow 모델 v0.8 제작 명세\n6.1 데이터 구성\nv0.8은 v0.7 단계별 데이터 3,731건을 유지하고, 세 가지 실패 구조를 겨냥한 140건을 추가했다.\n추가 유형\nStage 1\nStage 2\n합계\n불필요한 보류/정당한 보류 경계\n40\n0\n40\n정상 원문 복구\n0\n40\n40\n정중 과거형 보존\n0\n40\n40\n장소 의미 보존 최소 교정\n0\n20\n20\n합계\n40\n100\n140\n"
+  },
+  {
+    "n": 40,
+    "title": "원문 전체 수록 | 06 / 10",
+    "sub": "세부 문구·표·재현 해시 확인용 · 확대해서 읽을 수 있는 원본 보존 부록",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / 원문 p.6",
+    "blocks": [
+      [
+        "상세 설명",
+        "원문 페이지 전체를 이미지로 수록. 원문 텍스트 전체는 이 슬라이드 발표자 노트에 보존."
+      ]
+    ],
+    "notes": "전체 데이터\nStage 1\nStage 2\n합계\ntrain\n2,264\n1,213\n3,477\ninternal eval\n258\n136\n394\n전체\n2,522\n1,349\n3,871\n봉인된 holdout과 정확 입력 및 원문 중복은 0건이다. 모든 추가 자료는 generated_validated 이며 사람 또는 일본어 전문가 검수 자\n료가 아니다.\n6.2 학습 설정\n항목\n설정\n베이스 모델\nQwen3-8B BF16\n어댑터\nfeedback-verifier-v0.8-stage2-recovery-style\nLoRA\nrank 16, alpha 32, dropout 0.05\n학습\nseed 42, epoch 1, learning rate 2e-4\ntrain/internal eval\n3,477 / 394\noptimizer steps\n435\ntrain/eval loss\n0.135701 / 0.005595\n학습/전체 시간\n1,481.472초 / 1,522.511초\n어댑터 크기\n174,655,536 bytes, 약 166.6 MiB\n실행 환경\nNVIDIA RTX A6000, GPU 전용\nloss는 토큰 예측 손실이며 검수 정확도나 운영 안전성을 직접 뜻하지 않는다.\n6.3 재현 해시\n산출물\nSHA-256\n생성기\n00c9f365458bacef8df198e83ebe6a4014a4f1228a0552334a027f9e9ca1e8cd\n학습 설정\nb8fd543fbffe80dfa8a3fb2bbfbea417822ada14db7ec3f1ad64c9e9d9959e6a\n원천 데이터\n07ae62567c5448066b107bd07b96372c65548146a7c3c542cc6cec542090ab6d\ntrain ChatML\n71cabbdc57fd791a946797553339bdbe4dcf758a06d506deeddfbb18ba5cbc49\neval ChatML\n0efe383190ad578c4b5b7eb301dad41eeec1201899730667341bb5f197a63a52\n데이터 manifest\na8a95034da970e9aa37450f9f4756627a51423568952a12a97544ca40bbc634b\nLoRA adapter\nc2f5901f97474337617f8e81fa61257f5e5d556f8b61a19ab57cb3e5e91e6180\nadapter config\n33cdee4522aff5293c2263d55a903597fb6b32e0401d43918742d4d5f32abb87\nrun manifest\n99445e0f031ebd960f9463113bcb66ccfbbfea2c05a969a41f95d79900da96e9\n"
+  },
+  {
+    "n": 41,
+    "title": "원문 전체 수록 | 07 / 10",
+    "sub": "세부 문구·표·재현 해시 확인용 · 확대해서 읽을 수 있는 원본 보존 부록",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / 원문 p.7",
+    "blocks": [
+      [
+        "상세 설명",
+        "원문 페이지 전체를 이미지로 수록. 원문 텍스트 전체는 이 슬라이드 발표자 노트에 보존."
+      ]
+    ],
+    "notes": "7. v0.8 성능 상세\n7.1 봉인 holdout v0.10\n지표\n결과\n사전 기준\n판정\nStage 1 계약\n120/120 (100%)\n≥99%\n통과\n허위 불일치\n0/60 (0%)\n≤2%\n통과\n불일치 정밀도\n60/60 (100%)\n≥95%\n통과\n불일치 재현율\n60/60 (100%)\n≥80%\n통과\n보류 정확도\n10/10 (100%)\n≥90%\n통과\nStage 2 호출 규율\n120/120 (100%)\n100%\n통과\nStage 2 계약\n60/60 (100%)\n≥99%\n통과\n권장 decision\n57/60 (95%)\n≥90%\n통과\n허용 교정문\n40/40 (100%)\n≥80%\n통과\n조건부 전체 p95\n2.782초\n≤10초\n통과\n권장 decision 오차 3건은 의미를 추가한 교정문을 원문으로 복구하면서 최종 decision을 acceptable 이 아닌 needs_correction 으\n로 둔 사례다. 교정문 자체는 허용 정답과 일치했다.\n7.2 실제 저장 STT 200건 shadow\n항목\n결과\n입력\n200\n판단 전송 성공\n200/200\n판단 계약 성공\n198/200 (99.0%)\n피드백 job\n198\n성공 audit\n195\n최대 3회 실패 후 격리\n3\naudit coverage\n195/198 (98.48%)\n피드백 p95\n1,424.558 ms\nverdict\nagree 187 / disagree 8\n중복 job/audit\n0/0\n기존 판단 변경\n0건\n세 실패는 모두 Stage 1을 통과한 뒤 Stage 2 권장 판단·교정안 계약에서 발생했다. 최대 3회 재시도 후 잘못된 부분 결과를 저장하지 않\n고 격리했다. 운영 안전장치는 의도대로 작동했지만 coverage 기준은 실패했다.\n7.3 추가 비중복 실제 STT 32건\n이후 5건, 10건, 10건, 7건의 네 비중복 배치를 추가로 관찰했다.\n판단 계약: 32/32\n"
+  },
+  {
+    "n": 42,
+    "title": "원문 전체 수록 | 08 / 10",
+    "sub": "세부 문구·표·재현 해시 확인용 · 확대해서 읽을 수 있는 원본 보존 부록",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / 원문 p.8",
+    "blocks": [
+      [
+        "상세 설명",
+        "원문 페이지 전체를 이미지로 수록. 원문 텍스트 전체는 이 슬라이드 발표자 노트에 보존."
+      ]
+    ],
+    "notes": "피드백 audit: 32/32\nverdict: 모두 agree\n중복 job/audit: 0건\n원본 DB 및 판단 snapshot 변경: 0건\n다만 모두 라벨 없는 실제 STT이므로 32건 성공을 문법 검수 정확도라고 해석하지 않는다. 현재 저장 snapshot에는 추가 비중복 입력이\n남아 있지 않다.\n8. 왜 v0.9가 아니라 v0.8인가\nv0.9는 실제 shadow에서 발생한 Stage 2 계약 실패를 줄이기 위해 v0.8 데이터 3,871건에 계약 안정성 120건을 추가한 후속 모델이다.\n새 holdout v0.11에서 탐지 정밀도·재현율, 권장 판단, 교정문은 기준을 통과했다.\n그러나 Stage 2 계약이 76/80 = 95% 로 필수 기준 99%에 미달했다. 실패는 미완성 발화를 검수하는 과정에서 Stage 1 issue code와\nStage 2 권장 decision이 의미상 충돌한 네 건이었다.\n지표\nv0.8\nv0.9\nStage 1 계약\n100%\n100%\n불일치 정밀도/재현율\n100% / 100%\n100% / 100%\nStage 2 계약\n100%\n95%\n권장 decision\n95%\n93.75%\n허용 교정문\n100%\n100%\n조건부 p95\n2.782초\n2.888초\n판정\n내부 shadow 선택\n미채택\n평가셋이 서로 달라 단순 우열 비교에는 제한이 있지만, v0.9는 자신의 사전 기준을 실패했다. 따라서 운영 alias를 바꾸지 않고 v0.8을 유\n지했다.\n9. 운영 구조와 장애 처리\n9.1 비동기 영속 queue\n판단 저장과 feedback_audit_job 생성을 같은 DB 트랜잭션에서 처리\n별도 worker가 pending 작업을 lease 방식으로 가져감\n실패 시 1분 → 5분 → 30분 간격으로 최대 3회 재시도\n고유키로 같은 판단·모델·계약의 중복 실행 방지\n성공 결과는 feedback_audits 에 별도 저장\n기존 judgment_results 는 변경하지 않음\n9.2 관리자 전용 확인\n검수 결과와 반복 문제는 보호된 관리자 API에서만 확인한다. 목록 응답에는 원문을 기본 포함하지 않으며, 별도 32자 이상 Bearer token\n이 필요하다. 학습자 화면에는 검수 경고를 노출하지 않는다.\n"
+  },
+  {
+    "n": 43,
+    "title": "원문 전체 수록 | 09 / 10",
+    "sub": "세부 문구·표·재현 해시 확인용 · 확대해서 읽을 수 있는 원본 보존 부록",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / 원문 p.9",
+    "blocks": [
+      [
+        "상세 설명",
+        "원문 페이지 전체를 이미지로 수록. 원문 텍스트 전체는 이 슬라이드 발표자 노트에 보존."
+      ]
+    ],
+    "notes": "9.3 기능 플래그\nFEEDBACK_AUDIT_ENABLED=false\nFEEDBACK_MODEL=feedback-qwen3-8b-v08-stage2-recovery-style\nFEEDBACK_MAX_CONCURRENCY=1\n기본값은 계속 비활성이다. v0.8 장애가 발생해도 1차 판단 API를 실패시키거나 기존 판단을 수정하지 않는다.\n10. 자동 재학습 안전장치\n피드백 불일치를 곧바로 판단모델 학습 데이터로 사용하지 않는다. 현재 admission 조건은 서로 다른 적격 불일치 판단 100건이다.\n항목\n현재 상태\n최소 적격 판단\n100건\n현재 적격 판단\n0건\n상태\nnot_ready\n데이터 생성 허용\nfalse\n자동 학습 허용\nfalse\n자동 배포 허용\nfalse\n현재 실제 추가 shadow는 모두 agree 였고, 합성 불일치를 실제 운영 불일치로 위장하지 않는다. admission이 준비되지 않았으므로\nmaterializer는 학습 JSONL, 학습 계획 또는 새 어댑터를 만들지 않는다.\n11. 객관적 한계와 사용 가능 범위\n사용할 수 있는 범위\nGPU 판단모델 결과의 내부 비동기 shadow 검수\n관리자용 오류 후보와 반복 문제 집계\n판단모델 후속 연구를 위한 실패 유형 분석\nqueue, 재시도, 격리, 중복 방지, 관리자 API 검증\n아직 주장할 수 없는 범위\n학습자 대상 자동 피드백 수정\n실제 운영 문법 검수 정확도\n일본어 전문가 수준의 평가\n실제 음성 발음 평가\nPi 판단 결과와의 품질 동등성\n피드백 결과를 이용한 자동 재학습·자동 배포\n내부 holdout 수치는 자동 생성·검증 자료에 대한 성능이다. 실제 저장 STT 200건은 운영 계약과 배선 안정성만 측정했으며, coverage\n98.48%로 사전 기준을 실패했다. 따라서 “정확도 100% 평가모델”이라고 표현해서는 안 된다.\n"
+  },
+  {
+    "n": 44,
+    "title": "원문 전체 수록 | 10 / 10",
+    "sub": "세부 문구·표·재현 해시 확인용 · 확대해서 읽을 수 있는 원본 보존 부록",
+    "source": "FEEDBACK_AUDIT_MODEL_REPORT.pdf / 원문 p.10",
+    "blocks": [
+      [
+        "상세 설명",
+        "원문 페이지 전체를 이미지로 수록. 원문 텍스트 전체는 이 슬라이드 발표자 노트에 보존."
+      ]
+    ],
+    "notes": "12. 최종 판정\n최종 내부 평가·검수모델은 Qwen3-8B + feedback-verifier-v0.8-stage2-recovery-style LoRA 다.\n선택 근거는 다음과 같다.\n1. Qwen3-8B 베이스보다 계약, 탐지, 권장 판단, 교정문, 지연시간을 크게 개선\n2. Stage 1/Stage 2 역할 분리로 오류 위치와 호출 비용을 명확히 제어\n3. 봉인 holdout v0.10의 모든 사전 기준 통과\n4. 정상 판단 허위 불일치 0%, 탐지 정밀도·재현율 100%\n5. 권장 decision 95%, 허용 교정문 100%\n6. 후속 v0.9가 Stage 2 계약 기준을 실패해 v0.8을 대체하지 못함\n그러나 실제 STT shadow audit coverage가 98.48%로 99% 기준을 통과하지 못했다. 따라서 모델 정책은 다음과 같이 유지한다.\nproduction_model = null\nv08_shadow_only = true\nlearner_exposure_allowed = false\n기능 플래그 기본 OFF\n기존 판단 자동 덮어쓰기 금지\n13. 근거 문서\n듀얼모델 전체 설계\nfeedback-v0.1 첫 결과\nv0.1 reasoning parser 재평가\nfeedback-v0.2 결과\nfeedback-v0.3 학습 결과\nfeedback-v0.3 holdout 결과\nQwen3-8B 베이스와 v0.3 비교\nfeedback-v0.4 결과\nfeedback-v0.5 결과\ntwo-stage 최초 실험\nfeedback-v0.6 결과\nfeedback-v0.7 결과\nfeedback-v0.8 설계·학습\nfeedback-v0.8 holdout 결과\nfeedback-v0.8 실제 STT shadow\nfeedback-v0.9 최종 결과\n피드백 연구 동결 정책\n현재 전체 모델 정책\n"
+  }
+]

@@ -1,0 +1,20 @@
+Create a polished Korean-language system architecture and data-flow infographic for a university capstone final presentation, landscape 16:9, high-resolution. Flat vector-like graphic on white background, deep navy headers, periwinkle blue accents, very pale lavender rounded panels, thin precise orthogonal arrows, generous white space, crisp readable Korean sans-serif typography. No decorative photos, no invented metrics. Title: "일본어 학습 지원 시스템 · 아키텍처와 데이터 흐름". Subtitle: "현재 구현 경로와 향후 계층형 RAG 설계".
+
+Draw clearly separated horizontal swimlanes with concise labels and no confusing crossing arrows:
+
+LANE 1 "① 사용자 입력·서비스" at top: left-to-right nodes "학습자 음성" → "마이크 제어 · VAD" → "STT 전사" → "FastAPI". From FastAPI split into two explicitly labeled parallel routes in lane2. The node text is short; no tiny text.
+
+LANE 2 "② 현재 구현된 분석·판단 경로" middle, two parallel rows:
+upper row labeled "기존 분석 경로": FastAPI → "/analyze" → "기존 RAG\n문법·오류·예문 검색" → "Base Qwen3-4B" → "기존 대시보드".
+lower row labeled "신규 판단 경로 · 제한적 staging/shadow": FastAPI → "/judgment" → "Qwen3-4B + LoRA v0.2-D\n허용 / 교정 / 판단 보류" → "계약 검증 · Unicode diff" → "판단 결과 DB".
+Draw an arrow from "계약 검증 · Unicode diff" to a small node "판단 API 응답". DO NOT connect this new judgment route to the old dashboard as if already integrated. Existing RAG does NOT feed the new judgment model in current implementation.
+
+LANE 3 "③ 비동기 피드백 검수 · 내부 shadow" beneath: From judgment DB above arrow down → "Audit 작업 큐" → "Qwen3-8B + LoRA v0.8" → "Stage 1\n동의 / 불일치 / 검수 불가" → small condition-label "불일치일 때만" → "Stage 2\n권장 판단·교정문" → "검수 결과 DB · 관리자 확인". A thin direct branch from Stage 1 to final audit DB labeled "동의·검수 불가" bypasses stage2. Prominent small footer note within this lane: "검수 결과는 기존 판단을 자동으로 덮어쓰지 않음". No arrow back modifying original DB.
+
+BOTTOM ROW has two separate distinct panels, not a sequential processing pipeline:
+Left panel solid teal edge, heading "④ Raspberry Pi · 별도 실증 경로": "4B 판단모델 + 동일 LoRA" → "GGUF 변환 · Q4 양자화" → "Pi 5 · llama.cpp". Caption "GPU 모델의 엣지 파생본 · 운영 자동 대체 아님". These arrows mean deployment conversion, NOT user request processing.
+Right panel dashed periwinkle edge heading "⑤ 향후 확장 · 계층형 RAG": "언어 특징·관계 분석" → "규칙 검색·충돌 검사" → "근거 1~2개 압축". Caption "v0.2-D 판단모델 결합 → 동일 조건 A/B 평가". Use dashed outlines and arrows to distinguish planned architecture. If connecting to upper judgment model would create crossing arrows do not connect; caption clearly explains intended integration.
+At bottom narrow legend: solid blue line "현재 구현" ; teal line "엣지 실증" ; dashed blue line "향후 설계". Also small note "구현·평가 결과와 운영 승인 여부는 구분".
+Maintain exact logical structure and readable labels. Prioritize spatial clarity and compact phrases over excessive prose. All text Korean except technical names. Make diagram clean enough to insert directly into the existing white-and-blue slide deck.
+
+Final correction: route 판단 결과 DB to Audit 작업 큐, never directly to Stage 2. Generated and edited using built-in image_gen.

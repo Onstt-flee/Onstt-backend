@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1296pt" height="729pt" viewBox="0 0 1296 729" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-29T11:13:08.704812</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 729
+L 1296 729
+L 1296 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 103.68 503.01
+L 1192.32 503.01
+L 1192.32 182.25
+L 103.68 182.25
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 16px; font-family: 'NanumGothic'; text-anchor: middle" x="243.50161" y="526.706" transform="rotate(-0 243.50161 526.706)">판단 정확도</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 16px; font-family: 'NanumGothic'; text-anchor: middle" x="513.167203" y="526.706" transform="rotate(-0 513.167203 526.706)">교정 탐지 정밀도</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 16px; font-family: 'NanumGothic'; text-anchor: middle" x="782.832797" y="526.706" transform="rotate(-0 782.832797 526.706)">교정 탐지 재현율</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 16px; font-family: 'NanumGothic'; text-anchor: middle" x="1052.49839" y="526.706" transform="rotate(-0 1052.49839 526.706)">허용 교정문 일치율</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5">
+      <path d="M 103.68 503.01
+L 1192.32 503.01
+" clip-path="url(#p9e2c0219fb)" style="fill: none; stroke: #e6e9f0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_5">
+      <text style="font-size: 14px; font-family: 'NanumGothic'; text-anchor: end" x="93.68" y="509.002" transform="rotate(-0 93.68 509.002)">0%</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7">
+      <path d="M 103.68 433.88069
+L 1192.32 433.88069
+" clip-path="url(#p9e2c0219fb)" style="fill: none; stroke: #e6e9f0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_6">
+      <text style="font-size: 14px; font-family: 'NanumGothic'; text-anchor: end" x="93.68" y="439.87269" transform="rotate(-0 93.68 439.87269)">25%</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_9">
+      <path d="M 103.68 364.751379
+L 1192.32 364.751379
+" clip-path="url(#p9e2c0219fb)" style="fill: none; stroke: #e6e9f0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_7">
+      <text style="font-size: 14px; font-family: 'NanumGothic'; text-anchor: end" x="93.68" y="370.743379" transform="rotate(-0 93.68 370.743379)">50%</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_11">
+      <path d="M 103.68 295.622069
+L 1192.32 295.622069
+" clip-path="url(#p9e2c0219fb)" style="fill: none; stroke: #e6e9f0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_8">
+      <text style="font-size: 14px; font-family: 'NanumGothic'; text-anchor: end" x="93.68" y="301.614069" transform="rotate(-0 93.68 301.614069)">75%</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_13">
+      <path d="M 103.68 226.492759
+L 1192.32 226.492759
+" clip-path="url(#p9e2c0219fb)" style="fill: none; stroke: #e6e9f0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14"/>
+     <g id="text_9">
+      <text style="font-size: 14px; font-family: 'NanumGothic'; text-anchor: end" x="93.68" y="232.484759" transform="rotate(-0 93.68 232.484759)">100%</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 103.68 503.01
+L 1192.32 503.01
+" style="fill: none; stroke: #ccd3df; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 153.163636 503.01
+L 236.75997 503.01
+L 236.75997 251.840172
+L 153.163636 251.840172
+z
+" clip-path="url(#p9e2c0219fb)" style="fill: #287e83"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 422.82923 503.01
+L 506.425564 503.01
+L 506.425564 232.7697
+L 422.82923 232.7697
+z
+" clip-path="url(#p9e2c0219fb)" style="fill: #287e83"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 692.494823 503.01
+L 776.091157 503.01
+L 776.091157 265.205172
+L 692.494823 265.205172
+z
+" clip-path="url(#p9e2c0219fb)" style="fill: #287e83"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 962.160416 503.01
+L 1045.75675 503.01
+L 1045.75675 276.265862
+L 962.160416 276.265862
+z
+" clip-path="url(#p9e2c0219fb)" style="fill: #287e83"/>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 13px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(170.153131 226.562828)">90.83%</text>
+    <text style="font-size: 13px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(168.892741 242.812828)">109/120</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 13px; font-family: 'NanumGothic'; text-anchor: middle; fill: #252b36" x="464.627397" y="225.367355" transform="rotate(-0 464.627397 225.367355)">97.73%</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 13px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(709.484318 239.927828)">86.00%</text>
+    <text style="font-size: 13px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(716.101115 256.177828)">43/50</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 13px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(979.149911 250.988517)">82.00%</text>
+    <text style="font-size: 13px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(985.766708 267.238517)">41/50</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 250.24325 503.01
+L 333.839584 503.01
+L 333.839584 242.622931
+L 250.24325 242.622931
+z
+" clip-path="url(#p9e2c0219fb)" style="fill: #535bcb"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 519.908843 503.01
+L 603.505177 503.01
+L 603.505177 232.493183
+L 519.908843 232.493183
+z
+" clip-path="url(#p9e2c0219fb)" style="fill: #535bcb"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 789.574436 503.01
+L 873.17077 503.01
+L 873.17077 254.144483
+L 789.574436 254.144483
+z
+" clip-path="url(#p9e2c0219fb)" style="fill: #535bcb"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 1059.24003 503.01
+L 1142.836364 503.01
+L 1142.836364 326.038966
+L 1059.24003 326.038966
+z
+" clip-path="url(#p9e2c0219fb)" style="fill: #535bcb"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 13px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(267.232745 217.345586)">94.17%</text>
+    <text style="font-size: 13px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(265.972354 233.595586)">113/120</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 13px; font-family: 'NanumGothic'; text-anchor: middle; fill: #252b36" x="561.70701" y="225.090838" transform="rotate(-0 561.70701 225.090838)">97.83%</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 13px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(806.563932 228.867138)">90.00%</text>
+    <text style="font-size: 13px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(813.180728 245.117138)">45/50</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 13px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(1076.229525 300.761621)">64.00%</text>
+    <text style="font-size: 13px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(1082.846322 317.011621)">32/50</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_12">
+     <path d="M 510.314375 142.682
+L 538.314375 142.682
+L 538.314375 132.882
+L 510.314375 132.882
+z
+" style="fill: #287e83"/>
+    </g>
+    <g id="text_18">
+     <text style="font-size: 14px; font-family: 'NanumGothic'; text-anchor: start" x="549.514375" y="142.682" transform="rotate(-0 549.514375 142.682)">Holdout v0.3</text>
+    </g>
+    <g id="patch_13">
+     <path d="M 662 142.682
+L 690 142.682
+L 690 132.882
+L 662 132.882
+z
+" style="fill: #535bcb"/>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 14px; font-family: 'NanumGothic'; text-anchor: start" x="701.2" y="142.682" transform="rotate(-0 701.2 142.682)">Holdout v0.4</text>
+    </g>
+   </g>
+  </g>
+  <g id="line2d_15">
+   <path d="M 71.28 116.64
+L 1224.72 116.64
+" style="fill: none; stroke: #dde1eb; stroke-linecap: square"/>
+  </g>
+  <g id="line2d_16">
+   <path d="M 45.36 700.569
+L 1250.64 700.569
+" style="fill: none; stroke: #535bcb; stroke-width: 2; stroke-linecap: square"/>
+  </g>
+  <g id="text_20">
+   <text style="font-weight: 700; font-size: 27px; font-family: 'NanumGothic'; text-anchor: start; fill: #252b36" x="71.28" y="58.32" transform="rotate(-0 71.28 58.32)">최종 선택 모델 D | 독립 평가에서 드러난 성과와 한계</text>
+  </g>
+  <g id="text_21">
+   <text style="font-size: 15px; font-family: 'NanumGothic'; text-anchor: start; fill: #657184" x="71.28" y="99.144" transform="rotate(-0 71.28 99.144)">동일한 v0.2-D 모델의 서로 다른 봉인 holdout 결과 · 모델 간 우열 또는 시간에 따른 향상으로 해석하지 않음</text>
+  </g>
+  <g id="text_22">
+   <text style="font-weight: 700; font-size: 18px; font-family: 'NanumGothic'; text-anchor: start; fill: #535bcb" x="103.68" y="568.62" transform="rotate(-0 103.68 568.62)">정상 문장 과교정: 두 평가 모두 0/50</text>
+  </g>
+  <g id="text_23">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'NanumGothic'; text-anchor: start; fill: #252b36" x="103.68" y="606.528" transform="rotate(-0 103.68 606.528)">그러나 v0.4의 허용 교정문 일치율은 64%로 기준 80% 미달 → 최종 운영 승격 보류</text>
+  </g>
+  <g id="text_24">
+   <text style="font-size: 12px; font-family: 'NanumGothic'; text-anchor: start; fill: #657184" x="103.68" y="646.623" transform="rotate(-0 103.68 646.623)">실제 STT 별도 검증: 계약 성공 99/100, 성공 요청 p95 1.109초. 정답 라벨이 없어 문법 정확도로 해석하지 않음.</text>
+  </g>
+  <g id="text_25">
+   <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: start; fill: #657184" x="71.28" y="685.26" transform="rotate(-0 71.28 685.26)">출처: BASE_JAPANESE_JUDGMENT_MODEL_REPORT.pdf  p.5–7  |  v0.3·v0.4는 평가셋이 다름 / 최종 선택: 제한적 staging·shadow 기준</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9e2c0219fb">
+   <rect x="103.68" y="182.25" width="1088.64" height="320.76"/>
+  </clipPath>
+ </defs>
+</svg>

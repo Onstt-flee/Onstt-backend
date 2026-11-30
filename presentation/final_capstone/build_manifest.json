@@ -1,0 +1,916 @@
+{
+  "starred_pages": [
+    1,
+    2,
+    5,
+    7,
+    8,
+    9,
+    15,
+    19,
+    20,
+    23,
+    26,
+    30,
+    33,
+    35,
+    36
+  ],
+  "source_page_count": 48,
+  "variant_count": 45,
+  "charts": [
+    {
+      "page": 15,
+      "title": "가중치 크기 비교",
+      "unit": "GiB",
+      "max": 30,
+      "labels": [
+        "Qwen3-4B",
+        "Qwen3-8B",
+        "Qwen3-14B"
+      ],
+      "values": [
+        7.71,
+        15.27,
+        27.52
+      ],
+      "labels_value": [
+        "7.71 GiB",
+        "15.27 GiB",
+        "27.52 GiB"
+      ]
+    },
+    {
+      "page": 17,
+      "title": "D 학습 데이터 분할",
+      "unit": "문항",
+      "max": 750,
+      "labels": [
+        "Train",
+        "Internal dev",
+        "전체"
+      ],
+      "values": [
+        594,
+        154,
+        748
+      ],
+      "labels_value": [
+        "594",
+        "154",
+        "748"
+      ]
+    },
+    {
+      "page": 20,
+      "title": "동일 D 모델, 서로 다른 봉인 평가셋",
+      "unit": "%",
+      "max": 100,
+      "labels": [
+        "v0.3 판단",
+        "v0.3 교정문",
+        "v0.4 판단",
+        "v0.4 교정문"
+      ],
+      "values": [
+        90.83,
+        82,
+        94.17,
+        64
+      ],
+      "labels_value": [
+        "90.83% · 109/120",
+        "82% · 41/50",
+        "94.17% · 113/120",
+        "64% · 32/50"
+      ]
+    },
+    {
+      "page": 22,
+      "title": "실제 STT 100건 처리 결과",
+      "unit": "건",
+      "max": 100,
+      "labels": [
+        "계약 성공",
+        "계약 실패"
+      ],
+      "values": [
+        99,
+        1
+      ],
+      "labels_value": [
+        "99건 · 99%",
+        "1건 · 차단"
+      ]
+    },
+    {
+      "page": 26,
+      "title": "실제 STT 검수 처리 수량",
+      "unit": "건",
+      "max": 200,
+      "labels": [
+        "입력",
+        "판단 계약 성공",
+        "검수 성공",
+        "최종 격리"
+      ],
+      "values": [
+        200,
+        198,
+        195,
+        3
+      ],
+      "labels_value": [
+        "200",
+        "198",
+        "195",
+        "3"
+      ]
+    },
+    {
+      "page": 30,
+      "title": "실제 Pi 응답시간과 사전 목표",
+      "unit": "초",
+      "max": 120,
+      "labels": [
+        "관측 p50",
+        "목표 p95 상한",
+        "관측 p95"
+      ],
+      "values": [
+        16.227,
+        45,
+        102.379
+      ],
+      "labels_value": [
+        "16.227초",
+        "45초",
+        "102.379초"
+      ]
+    },
+    {
+      "page": 45,
+      "title": "x86 CPU 사전 회귀 p95",
+      "unit": "초",
+      "max": 14,
+      "labels": [
+        "Q4_K_M",
+        "Q5_K_M"
+      ],
+      "values": [
+        7.63,
+        11.574
+      ],
+      "labels_value": [
+        "7.630초",
+        "11.574초"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "deck": "main",
+      "page": 1,
+      "source_page": 1,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 16
+    },
+    {
+      "deck": "main",
+      "page": 2,
+      "source_page": 2,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 3,
+      "source_page": 3,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 4,
+      "source_page": 4,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 5,
+      "source_page": 5,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 6,
+      "source_page": 6,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 7,
+      "source_page": 7,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 8,
+      "source_page": 8,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 9,
+      "source_page": 9,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 10,
+      "source_page": 10,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 11,
+      "source_page": 11,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 12,
+      "source_page": 12,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 13,
+      "source_page": 13,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 14,
+      "source_page": 14,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 15,
+      "source_page": 15,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 16,
+      "source_page": 16,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 17,
+      "source_page": 17,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 18,
+      "source_page": 18,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 19,
+      "source_page": 19,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 20,
+      "source_page": 20,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 21,
+      "source_page": 21,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 22,
+      "source_page": 22,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 23,
+      "source_page": 23,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 24,
+      "source_page": 24,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 25,
+      "source_page": 25,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 26,
+      "source_page": 26,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 27,
+      "source_page": 27,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 28,
+      "source_page": 28,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 29,
+      "source_page": 29,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 30,
+      "source_page": 30,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 31,
+      "source_page": 31,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 32,
+      "source_page": 32,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 33,
+      "source_page": 33,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 34,
+      "source_page": 34,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 35,
+      "source_page": 35,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 36,
+      "source_page": 36,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 37,
+      "source_page": 37,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 38,
+      "source_page": 38,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 39,
+      "source_page": 39,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 40,
+      "source_page": 40,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 41,
+      "source_page": 41,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 42,
+      "source_page": 42,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 43,
+      "source_page": 43,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 44,
+      "source_page": 44,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 45,
+      "source_page": 45,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 46,
+      "source_page": 46,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 47,
+      "source_page": 47,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "main",
+      "page": 48,
+      "source_page": 48,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 1,
+      "source_page": 1,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 16
+    },
+    {
+      "deck": "variants",
+      "page": 2,
+      "source_page": 1,
+      "variant": "B",
+      "overflow": 0,
+      "min_font_px": 16
+    },
+    {
+      "deck": "variants",
+      "page": 3,
+      "source_page": 1,
+      "variant": "C",
+      "overflow": 0,
+      "min_font_px": 16
+    },
+    {
+      "deck": "variants",
+      "page": 4,
+      "source_page": 2,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 5,
+      "source_page": 2,
+      "variant": "B",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 6,
+      "source_page": 2,
+      "variant": "C",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 7,
+      "source_page": 5,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 8,
+      "source_page": 5,
+      "variant": "B",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 9,
+      "source_page": 5,
+      "variant": "C",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 10,
+      "source_page": 7,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 11,
+      "source_page": 7,
+      "variant": "B",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 12,
+      "source_page": 7,
+      "variant": "C",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 13,
+      "source_page": 8,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 14,
+      "source_page": 8,
+      "variant": "B",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 15,
+      "source_page": 8,
+      "variant": "C",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 16,
+      "source_page": 9,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 17,
+      "source_page": 9,
+      "variant": "B",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 18,
+      "source_page": 9,
+      "variant": "C",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 19,
+      "source_page": 15,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 20,
+      "source_page": 15,
+      "variant": "B",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 21,
+      "source_page": 15,
+      "variant": "C",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 22,
+      "source_page": 19,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 23,
+      "source_page": 19,
+      "variant": "B",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 24,
+      "source_page": 19,
+      "variant": "C",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 25,
+      "source_page": 20,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 26,
+      "source_page": 20,
+      "variant": "B",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 27,
+      "source_page": 20,
+      "variant": "C",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 28,
+      "source_page": 23,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 29,
+      "source_page": 23,
+      "variant": "B",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 30,
+      "source_page": 23,
+      "variant": "C",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 31,
+      "source_page": 26,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 32,
+      "source_page": 26,
+      "variant": "B",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 33,
+      "source_page": 26,
+      "variant": "C",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 34,
+      "source_page": 30,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 35,
+      "source_page": 30,
+      "variant": "B",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 36,
+      "source_page": 30,
+      "variant": "C",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 37,
+      "source_page": 33,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 38,
+      "source_page": 33,
+      "variant": "B",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 39,
+      "source_page": 33,
+      "variant": "C",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 40,
+      "source_page": 35,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 41,
+      "source_page": 35,
+      "variant": "B",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 42,
+      "source_page": 35,
+      "variant": "C",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 43,
+      "source_page": 36,
+      "variant": "A",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 44,
+      "source_page": 36,
+      "variant": "B",
+      "overflow": 0,
+      "min_font_px": 13
+    },
+    {
+      "deck": "variants",
+      "page": 45,
+      "source_page": 36,
+      "variant": "C",
+      "overflow": 0,
+      "min_font_px": 13
+    }
+  ]
+}

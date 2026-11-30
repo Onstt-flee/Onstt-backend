@@ -39,14 +39,14 @@ venv/bin/python -m evaluation.judgment.runner \
   --temperature 0 --top-p 1 --max-tokens 512 --timeout 120
 ```
 
-Pi에서는 Q5 후보 환경을 명시적으로 선택하고 기존 벤치마크 스크립트를 실행한다.
+Pi에서는 Q5 후보 환경을 `$HOME/.config/stt-api/judgment-pi5.env`에 적용하고 권한을
+`600`으로 설정한다. `judgment-pi5-llama.service`가 실행 중인 상태에서 다음 단일
+명령을 실행한다. 래퍼는 Q5 해시, manifest, 로컬 model alias와 50건 게이트를
+모두 확인한다.
 
 ```bash
-cd /home/cap-minsung/stt_api
-set -a
-source deployment/judgment-pi5/pi5-q5-candidate.env
-set +a
-deployment/judgment-pi5/run-benchmark-50.sh "$HOME/pi5-evaluation/feedback-pairs-v01"
+cd "$HOME/stt_api"
+deployment/judgment-pi5/run-feedback-pairs-50.sh
 ```
 
 Pi에서 생성된 다음 두 파일만 private network의 GPU 서버
@@ -75,17 +75,9 @@ shard 하나나 디렉터리 경로 문자열의 해시는 사용하지 않는�
 ## 3. 판단쌍 검증
 
 ```bash
-venv/bin/python -m scripts.prepare_feedback_runtime_pairs \
-  --gpu-run evaluation/feedback/intake/gpu-v02d-pi50.jsonl \
-  --gpu-run-manifest evaluation/feedback/intake/gpu-v02d-pi50.jsonl.manifest.json \
-  --pi-run evaluation/feedback/intake/pi5-q5-v02d-benchmark50.jsonl \
-  --pi-benchmark-summary evaluation/feedback/intake/pi5-q5-v02d-benchmark50.summary.json \
-  --gpu-model-sha256 86cf6cbe487216982ba0cc0adafa649925d1f2e61d86b2fc63cfe34f99f91013 \
-  --gpu-adapter-sha256 2e758256afe68c3005b595f9f664b5f76734606b923dbb2c7bc858e81e9e55c6 \
-  --pi-model-sha256 c393c664d0749b8b0e797895a284d7260bb1e813b7aeb318e04b08ae0c3f5f2f \
-  --pi-adapter-sha256 e513c35c51b02f19ece2890337dde242e019fed1b8ccff8a9b5d1a027b4749d2 \
-  --pi-quantization Q5_K_M \
-  --output evaluation/feedback/runtime-pairs-v0.1.summary.json
+deployment/feedback-staging/finalize-runtime-pairs.sh \
+  evaluation/feedback/intake/pi5-q5-v02d-benchmark50.jsonl \
+  evaluation/feedback/intake/pi5-q5-v02d-benchmark50.summary.json
 ```
 
 성공 조건은 양쪽 50건의 입력 SHA 집합 일치, 전송·계약 100%, 원시 응답 재파싱

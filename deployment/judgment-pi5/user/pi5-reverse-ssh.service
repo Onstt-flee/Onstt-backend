@@ -1,0 +1,16 @@
+[Unit]
+Description=Persistent reverse SSH tunnel from Raspberry Pi 5 to GPU server
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/stt-api/pi5-reverse-ssh.env
+ExecStart=/usr/bin/ssh -N -T -p ${GPU_SSH_PORT} -i %h/.ssh/id_ed25519_gpu_tunnel -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o StrictHostKeyChecking=yes -R ${PI5_REVERSE_FORWARD} ${GPU_SSH_TARGET}
+Restart=always
+RestartSec=10
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

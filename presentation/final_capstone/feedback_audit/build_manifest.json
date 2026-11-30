@@ -1,0 +1,227 @@
+{
+  "main_and_appendix_detail_slides": 34,
+  "source_pages": 10,
+  "total_slides": 44,
+  "checks": [
+    {
+      "page": 1,
+      "overflow": 0,
+      "title": "GPU 피드백 평가·검수모델"
+    },
+    {
+      "page": 2,
+      "overflow": 0,
+      "title": "보고서 전체 구성"
+    },
+    {
+      "page": 3,
+      "overflow": 0,
+      "title": "판단모델과 평가모델의 관계"
+    },
+    {
+      "page": 4,
+      "overflow": 0,
+      "title": "입력 → Stage 1 → Stage 2 한눈에 보기"
+    },
+    {
+      "page": 5,
+      "overflow": 0,
+      "title": "출력 계약과 데이터 경계"
+    },
+    {
+      "page": 6,
+      "overflow": 0,
+      "title": "왜 Qwen3-8B BF16인가"
+    },
+    {
+      "page": 7,
+      "overflow": 0,
+      "title": "LoRA 적용 효과 | 베이스 vs v0.3"
+    },
+    {
+      "page": 8,
+      "overflow": 0,
+      "title": "베이스 대비 개선 수치 전체"
+    },
+    {
+      "page": 9,
+      "overflow": 0,
+      "title": "성능 개선 변경 과정 ① | v0.1~v0.5"
+    },
+    {
+      "page": 10,
+      "overflow": 0,
+      "title": "성능 개선 변경 과정 ② | 2단계 전환"
+    },
+    {
+      "page": 11,
+      "overflow": 0,
+      "title": "시행착오 한 장 요약"
+    },
+    {
+      "page": 12,
+      "overflow": 0,
+      "title": "왜 두 단계로 분리했는가"
+    },
+    {
+      "page": 13,
+      "overflow": 0,
+      "title": "만들었던 모델과 최종 v0.8 비교 ①"
+    },
+    {
+      "page": 14,
+      "overflow": 0,
+      "title": "만들었던 모델과 최종 v0.8 비교 ②"
+    },
+    {
+      "page": 15,
+      "overflow": 0,
+      "title": "버전별 응답 지연시간"
+    },
+    {
+      "page": 16,
+      "overflow": 0,
+      "title": "버전별 정량 성능 전체 ①"
+    },
+    {
+      "page": 17,
+      "overflow": 0,
+      "title": "버전별 정량 성능 전체 ②"
+    },
+    {
+      "page": 18,
+      "overflow": 0,
+      "title": "최종 v0.8 | 실패 유형을 겨냥한 140건 추가"
+    },
+    {
+      "page": 19,
+      "overflow": 0,
+      "title": "최종 학습 데이터 구성과 검증 범위"
+    },
+    {
+      "page": 20,
+      "overflow": 0,
+      "title": "최종 v0.8 학습 명세"
+    },
+    {
+      "page": 21,
+      "overflow": 0,
+      "title": "최종 v0.8 | 봉인 holdout 사전 기준 ①"
+    },
+    {
+      "page": 22,
+      "overflow": 0,
+      "title": "최종 v0.8 | 봉인 holdout 사전 기준 ②"
+    },
+    {
+      "page": 23,
+      "overflow": 0,
+      "title": "실제 STT 200건 | 검수 연결 결과"
+    },
+    {
+      "page": 24,
+      "overflow": 0,
+      "title": "합성 평가 통과와 실제 연결 통과는 다르다"
+    },
+    {
+      "page": 25,
+      "overflow": 0,
+      "title": "실제 STT에서 확인한 안전장치"
+    },
+    {
+      "page": 26,
+      "overflow": 0,
+      "title": "왜 v0.9가 아니라 v0.8인가"
+    },
+    {
+      "page": 27,
+      "overflow": 0,
+      "title": "운영 구조 | 영속 queue와 장애 처리"
+    },
+    {
+      "page": 28,
+      "overflow": 0,
+      "title": "관리자 접근과 기능 플래그"
+    },
+    {
+      "page": 29,
+      "overflow": 0,
+      "title": "자동 재학습 안전장치"
+    },
+    {
+      "page": 30,
+      "overflow": 0,
+      "title": "사용 가능한 범위와 아직 남은 한계"
+    },
+    {
+      "page": 31,
+      "overflow": 0,
+      "title": "최종 선택 | v0.8 내부 shadow 유지"
+    },
+    {
+      "page": 32,
+      "overflow": 0,
+      "title": "부록 | 재현 산출물 SHA-256"
+    },
+    {
+      "page": 33,
+      "overflow": 0,
+      "title": "부록 | 재현 산출물 SHA-256"
+    },
+    {
+      "page": 34,
+      "overflow": 0,
+      "title": "부록 | 보고서의 근거 문서 목록"
+    },
+    {
+      "page": 35,
+      "overflow": 0,
+      "title": "원문 전체 수록 | 01 / 10"
+    },
+    {
+      "page": 36,
+      "overflow": 0,
+      "title": "원문 전체 수록 | 02 / 10"
+    },
+    {
+      "page": 37,
+      "overflow": 0,
+      "title": "원문 전체 수록 | 03 / 10"
+    },
+    {
+      "page": 38,
+      "overflow": 0,
+      "title": "원문 전체 수록 | 04 / 10"
+    },
+    {
+      "page": 39,
+      "overflow": 0,
+      "title": "원문 전체 수록 | 05 / 10"
+    },
+    {
+      "page": 40,
+      "overflow": 0,
+      "title": "원문 전체 수록 | 06 / 10"
+    },
+    {
+      "page": 41,
+      "overflow": 0,
+      "title": "원문 전체 수록 | 07 / 10"
+    },
+    {
+      "page": 42,
+      "overflow": 0,
+      "title": "원문 전체 수록 | 08 / 10"
+    },
+    {
+      "page": 43,
+      "overflow": 0,
+      "title": "원문 전체 수록 | 09 / 10"
+    },
+    {
+      "page": 44,
+      "overflow": 0,
+      "title": "원문 전체 수록 | 10 / 10"
+    }
+  ]
+}

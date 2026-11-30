@@ -35,3 +35,4 @@ evaluation/feedback/intake/
 deployment/judgment-pi5/*.env
 deployment/judgment-pi5/results/
 pi5-evaluation/
+.tmp_pdf_preview/

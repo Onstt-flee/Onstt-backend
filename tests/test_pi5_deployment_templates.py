@@ -51,12 +51,58 @@ class Pi5DeploymentTemplateTests(unittest.TestCase):
         self.assertNotIn("enable --now", installer)
         self.assertNotIn("systemctl --user start", installer)
 
+    def test_reverse_ssh_unit_is_loopback_only_and_restartable(self):
+        unit = (DEPLOY / "user/pi5-reverse-ssh.service").read_text()
+        for literal in (
+            "/usr/bin/ssh -N -T",
+            "-p ${GPU_SSH_PORT}",
+            "id_ed25519_gpu_tunnel",
+            "BatchMode=yes",
+            "ExitOnForwardFailure=yes",
+            "ServerAliveInterval=30",
+            "ServerAliveCountMax=3",
+            "-R ${PI5_REVERSE_FORWARD}",
+            "${GPU_SSH_TARGET}",
+            "Restart=always",
+            "RestartSec=10",
+            "WantedBy=default.target",
+        ):
+            self.assertIn(literal, unit)
+        self.assertNotIn("-R 0.0.0.0:", unit)
+        self.assertNotIn("210.110.250.32", unit)
+        env = (DEPLOY / "pi5-reverse-ssh.env.example").read_text()
+        self.assertIn("CHANGE_ME_GPU_USER@CHANGE_ME_GPU_HOST", env)
+        self.assertIn("PI5_REVERSE_FORWARD=127.0.0.1:2222:localhost:22", env)
+        self.assertNotIn("cap-minsung", env)
+        for unsupported_user_namespace_option in (
+            "PrivateTmp=yes",
+            "ProtectSystem=strict",
+            "ProtectHome=read-only",
+        ):
+            self.assertNotIn(unsupported_user_namespace_option, unit)
+
     def test_regression_and_benchmark_outputs_follow_active_quantization(self):
         for name in ("run-dev72-regression.sh", "run-benchmark-50.sh"):
             script = (DEPLOY / name).read_text()
             self.assertIn('quantization="${EDGE_QUANTIZATION:-Q4_K_M}"', script)
             self.assertIn('Q5_K_M) quantization_slug="q5"', script)
             self.assertIn("${quantization_slug}", script)
+
+    def test_feedback_pair_wrapper_requires_attested_q5_and_does_not_start_services(self):
+        script = (DEPLOY / "run-feedback-pairs-50.sh").read_text()
+        self.assertIn('EDGE_QUANTIZATION:-}" == "Q5_K_M"', script)
+        self.assertIn("--allow-candidate-q5", script)
+        self.assertIn("--live-endpoint http://127.0.0.1:1234", script)
+        self.assertIn("run-benchmark-50.sh", script)
+        self.assertNotIn("systemctl --user start", script)
+        self.assertNotIn("rsync", script)
+
+    def test_gpu_finalize_wrapper_uses_fixed_artifacts_and_private_inputs(self):
+        script = (ROOT / "deployment/feedback-staging/finalize-runtime-pairs.sh").read_text()
+        self.assertIn("prepare_feedback_runtime_pairs", script)
+        self.assertIn("gpu-v02d-pi50.jsonl", script)
+        self.assertIn("Q5_K_M", script)
+        self.assertNotIn("git add", script)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,623 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1296pt" height="729pt" viewBox="0 0 1296 729" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-29T11:13:07.962406</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 729
+L 1296 729
+L 1296 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 84.24 524.88
+L 410.080909 524.88
+L 410.080909 196.83
+L 84.24 196.83
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 342.38495 524.88
+L 395.269959 524.88
+L 395.269959 196.83
+L 342.38495 196.83
+z
+" clip-path="url(#pe104ea1a96)" style="fill: #f0f1fa; stroke: #f0f1fa; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(101.484078 544.671)">베이스</text>
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(110.328766 558.421)">4B</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(164.442422 544.671)">베이스</text>
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(173.28711 558.421)">8B</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(227.400766 544.671)">베이스</text>
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(232.912798 558.421)">14B</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(292.454267 544.671)">LoRA</text>
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(289.182626 558.421)">v0.2-C</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-weight: 700; font-size: 11px; font-family: 'NanumGothic'; fill: #535bcb" transform="translate(336.883626 544.671)">LoRA v0.2-D</text>
+      <text style="font-weight: 700; font-size: 11px; font-family: 'NanumGothic'; fill: #535bcb" transform="translate(346.607454 558.421)">최종 선택</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6">
+      <path d="M 84.24 524.88
+L 410.080909 524.88
+" clip-path="url(#pe104ea1a96)" style="fill: none; stroke: #e6e9f0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7"/>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: end" x="75.24" y="529.16" transform="rotate(-0 75.24 529.16)">0%</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8">
+      <path d="M 84.24 455.377881
+L 410.080909 455.377881
+" clip-path="url(#pe104ea1a96)" style="fill: none; stroke: #e6e9f0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9"/>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: end" x="75.24" y="459.657881" transform="rotate(-0 75.24 459.657881)">25%</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_10">
+      <path d="M 84.24 385.875763
+L 410.080909 385.875763
+" clip-path="url(#pe104ea1a96)" style="fill: none; stroke: #e6e9f0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: end" x="75.24" y="390.155763" transform="rotate(-0 75.24 390.155763)">50%</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_12">
+      <path d="M 84.24 316.373644
+L 410.080909 316.373644
+" clip-path="url(#pe104ea1a96)" style="fill: none; stroke: #e6e9f0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13"/>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: end" x="75.24" y="320.653644" transform="rotate(-0 75.24 320.653644)">75%</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_14">
+      <path d="M 84.24 246.871525
+L 410.080909 246.871525
+" clip-path="url(#pe104ea1a96)" style="fill: none; stroke: #e6e9f0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15"/>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: end" x="75.24" y="251.151525" transform="rotate(-0 75.24 251.151525)">100%</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_4">
+    <path d="M 84.24 524.88
+L 410.080909 524.88
+" style="fill: none; stroke: #ccd3df; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 99.05095 524.88
+L 134.937206 524.88
+L 134.937206 304.789958
+L 99.05095 304.789958
+z
+" clip-path="url(#pe104ea1a96)" style="fill: #aeb8cb"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 162.009294 524.88
+L 197.89555 524.88
+L 197.89555 300.928729
+L 162.009294 300.928729
+z
+" clip-path="url(#pe104ea1a96)" style="fill: #aeb8cb"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 224.967638 524.88
+L 260.853894 524.88
+L 260.853894 293.206271
+L 224.967638 293.206271
+z
+" clip-path="url(#pe104ea1a96)" style="fill: #aeb8cb"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 287.925982 524.88
+L 323.812238 524.88
+L 323.812238 273.900127
+L 287.925982 273.900127
+z
+" clip-path="url(#pe104ea1a96)" style="fill: #287e83"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 350.884326 524.88
+L 386.770582 524.88
+L 386.770582 258.455212
+L 350.884326 258.455212
+z
+" clip-path="url(#pe104ea1a96)" style="fill: #535bcb"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 11.5px; font-family: 'NanumGothic'; text-anchor: start; fill: #657184" x="84.24" y="177.147" transform="rotate(-0 84.24 177.147)">세 상태를 올바르게 판단한 비율</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(96.002125 278.350661)">79.17%</text>
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(101.600953 292.100661)">57/72</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(158.960469 274.489432)">80.56%</text>
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(164.559297 288.239432)">58/72</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(221.918813 266.766975)">83.33%</text>
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(227.517641 280.516975)">60/72</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(284.877157 247.460831)">90.28%</text>
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(290.475985 261.210831)">65/72</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'NanumGothic'; fill: #535bcb" transform="translate(347.835501 232.015915)">95.83%</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'NanumGothic'; fill: #535bcb" transform="translate(353.434329 245.765915)">69/72</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 19px; font-family: 'NanumGothic'; text-anchor: start; fill: #252b36" x="84.24" y="156.83" transform="rotate(-0 84.24 156.83)">판단 정확도 ↑</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_10">
+    <path d="M 494.799545 524.88
+L 820.640455 524.88
+L 820.640455 196.83
+L 494.799545 196.83
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 752.944495 524.88
+L 805.829504 524.88
+L 805.829504 196.83
+L 752.944495 196.83
+z
+" clip-path="url(#p27ef83449e)" style="fill: #f0f1fa; stroke: #f0f1fa; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_6">
+     <g id="line2d_16"/>
+     <g id="text_18">
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(512.043624 544.671)">베이스</text>
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(520.888311 558.421)">4B</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_17"/>
+     <g id="text_19">
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(575.001968 544.671)">베이스</text>
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(583.846655 558.421)">8B</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_18"/>
+     <g id="text_20">
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(637.960312 544.671)">베이스</text>
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(643.472343 558.421)">14B</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_19"/>
+     <g id="text_21">
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(703.013812 544.671)">LoRA</text>
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(699.742171 558.421)">v0.2-C</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_20"/>
+     <g id="text_22">
+      <text style="font-weight: 700; font-size: 11px; font-family: 'NanumGothic'; fill: #535bcb" transform="translate(747.443172 544.671)">LoRA v0.2-D</text>
+      <text style="font-weight: 700; font-size: 11px; font-family: 'NanumGothic'; fill: #535bcb" transform="translate(757.167 558.421)">최종 선택</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_6">
+     <g id="line2d_21">
+      <path d="M 494.799545 524.88
+L 820.640455 524.88
+" clip-path="url(#p27ef83449e)" style="fill: none; stroke: #e6e9f0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_22"/>
+     <g id="text_23">
+      <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: end" x="485.799545" y="529.16" transform="rotate(-0 485.799545 529.16)">0%</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_23">
+      <path d="M 494.799545 455.377881
+L 820.640455 455.377881
+" clip-path="url(#p27ef83449e)" style="fill: none; stroke: #e6e9f0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_24"/>
+     <g id="text_24">
+      <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: end" x="485.799545" y="459.657881" transform="rotate(-0 485.799545 459.657881)">6.25%</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_25">
+      <path d="M 494.799545 385.875763
+L 820.640455 385.875763
+" clip-path="url(#p27ef83449e)" style="fill: none; stroke: #e6e9f0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_26"/>
+     <g id="text_25">
+      <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: end" x="485.799545" y="390.155763" transform="rotate(-0 485.799545 390.155763)">12.5%</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_27">
+      <path d="M 494.799545 316.373644
+L 820.640455 316.373644
+" clip-path="url(#p27ef83449e)" style="fill: none; stroke: #e6e9f0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_28"/>
+     <g id="text_26">
+      <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: end" x="485.799545" y="320.653644" transform="rotate(-0 485.799545 320.653644)">18.75%</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_29">
+      <path d="M 494.799545 246.871525
+L 820.640455 246.871525
+" clip-path="url(#p27ef83449e)" style="fill: none; stroke: #e6e9f0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_30"/>
+     <g id="text_27">
+      <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: end" x="485.799545" y="251.151525" transform="rotate(-0 485.799545 251.151525)">25%</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_12">
+    <path d="M 494.799545 524.88
+L 820.640455 524.88
+" style="fill: none; stroke: #ccd3df; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 509.610496 524.88
+L 545.496752 524.88
+L 545.496752 390.088012
+L 509.610496 390.088012
+z
+" clip-path="url(#p27ef83449e)" style="fill: #aeb8cb"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 572.56884 524.88
+L 608.455096 524.88
+L 608.455096 390.088012
+L 572.56884 390.088012
+z
+" clip-path="url(#p27ef83449e)" style="fill: #aeb8cb"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 635.527184 524.88
+L 671.41344 524.88
+L 671.41344 356.390015
+L 635.527184 356.390015
+z
+" clip-path="url(#p27ef83449e)" style="fill: #aeb8cb"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 698.485528 524.88
+L 734.371784 524.88
+L 734.371784 457.484006
+L 698.485528 457.484006
+z
+" clip-path="url(#p27ef83449e)" style="fill: #287e83"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 761.443872 524.88
+L 797.330128 524.88
+L 797.330128 524.88
+L 761.443872 524.88
+z
+" clip-path="url(#p27ef83449e)" style="fill: #535bcb"/>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 11.5px; font-family: 'NanumGothic'; text-anchor: start; fill: #657184" x="494.799545" y="177.147" transform="rotate(-0 494.799545 177.147)">정상 문장을 잘못 교정한 비율</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(506.561671 363.648716)">12.12%</text>
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(515.493155 377.398716)">4/33</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(569.520015 363.648716)">12.12%</text>
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(578.451499 377.398716)">4/33</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(632.478359 329.950719)">15.15%</text>
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(641.409843 343.700719)">5/33</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(698.769359 431.04471)">6.06%</text>
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(704.368187 444.79471)">2/33</text>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'NanumGothic'; fill: #535bcb" transform="translate(761.727703 498.440703)">0.00%</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'NanumGothic'; fill: #535bcb" transform="translate(767.326531 512.190703)">0/33</text>
+   </g>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 19px; font-family: 'NanumGothic'; text-anchor: start; fill: #252b36" x="494.799545" y="156.83" transform="rotate(-0 494.799545 156.83)">과교정률 ↓</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_18">
+    <path d="M 905.359091 524.88
+L 1231.2 524.88
+L 1231.2 196.83
+L 905.359091 196.83
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 1163.504041 524.88
+L 1216.38905 524.88
+L 1216.38905 196.83
+L 1163.504041 196.83
+z
+" clip-path="url(#pe84e7cd413)" style="fill: #f0f1fa; stroke: #f0f1fa; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_5">
+    <g id="xtick_11">
+     <g id="line2d_31"/>
+     <g id="text_35">
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(922.603169 544.671)">베이스</text>
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(931.447857 558.421)">4B</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_32"/>
+     <g id="text_36">
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(985.561513 544.671)">베이스</text>
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(994.406201 558.421)">8B</text>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_33"/>
+     <g id="text_37">
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(1048.519857 544.671)">베이스</text>
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(1054.031888 558.421)">14B</text>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_34"/>
+     <g id="text_38">
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(1113.573357 544.671)">LoRA</text>
+      <text style="font-size: 11px; font-family: 'NanumGothic'" transform="translate(1110.301717 558.421)">v0.2-C</text>
+     </g>
+    </g>
+    <g id="xtick_15">
+     <g id="line2d_35"/>
+     <g id="text_39">
+      <text style="font-weight: 700; font-size: 11px; font-family: 'NanumGothic'; fill: #535bcb" transform="translate(1158.002717 544.671)">LoRA v0.2-D</text>
+      <text style="font-weight: 700; font-size: 11px; font-family: 'NanumGothic'; fill: #535bcb" transform="translate(1167.726545 558.421)">최종 선택</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_6">
+    <g id="ytick_11">
+     <g id="line2d_36">
+      <path d="M 905.359091 524.88
+L 1231.2 524.88
+" clip-path="url(#pe84e7cd413)" style="fill: none; stroke: #e6e9f0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_37"/>
+     <g id="text_40">
+      <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: end" x="896.359091" y="529.16" transform="rotate(-0 896.359091 529.16)">0%</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_38">
+      <path d="M 905.359091 455.377881
+L 1231.2 455.377881
+" clip-path="url(#pe84e7cd413)" style="fill: none; stroke: #e6e9f0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_39"/>
+     <g id="text_41">
+      <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: end" x="896.359091" y="459.657881" transform="rotate(-0 896.359091 459.657881)">25%</text>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_40">
+      <path d="M 905.359091 385.875763
+L 1231.2 385.875763
+" clip-path="url(#pe84e7cd413)" style="fill: none; stroke: #e6e9f0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_41"/>
+     <g id="text_42">
+      <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: end" x="896.359091" y="390.155763" transform="rotate(-0 896.359091 390.155763)">50%</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_42">
+      <path d="M 905.359091 316.373644
+L 1231.2 316.373644
+" clip-path="url(#pe84e7cd413)" style="fill: none; stroke: #e6e9f0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_43"/>
+     <g id="text_43">
+      <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: end" x="896.359091" y="320.653644" transform="rotate(-0 896.359091 320.653644)">75%</text>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="line2d_44">
+      <path d="M 905.359091 246.871525
+L 1231.2 246.871525
+" clip-path="url(#pe84e7cd413)" style="fill: none; stroke: #e6e9f0; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_45"/>
+     <g id="text_44">
+      <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: end" x="896.359091" y="251.151525" transform="rotate(-0 896.359091 251.151525)">100%</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_20">
+    <path d="M 905.359091 524.88
+L 1231.2 524.88
+" style="fill: none; stroke: #ccd3df; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 920.170041 524.88
+L 956.056297 524.88
+L 956.056297 349.837627
+L 920.170041 349.837627
+z
+" clip-path="url(#pe84e7cd413)" style="fill: #aeb8cb"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 983.128385 524.88
+L 1019.014641 524.88
+L 1019.014641 349.837627
+L 983.128385 349.837627
+z
+" clip-path="url(#pe84e7cd413)" style="fill: #aeb8cb"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 1046.086729 524.88
+L 1081.972985 524.88
+L 1081.972985 329.244407
+L 1046.086729 329.244407
+z
+" clip-path="url(#pe84e7cd413)" style="fill: #aeb8cb"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 1109.045073 524.88
+L 1144.931329 524.88
+L 1144.931329 318.947797
+L 1109.045073 318.947797
+z
+" clip-path="url(#pe84e7cd413)" style="fill: #287e83"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 1172.003417 524.88
+L 1207.889673 524.88
+L 1207.889673 329.244407
+L 1172.003417 329.244407
+z
+" clip-path="url(#pe84e7cd413)" style="fill: #535bcb"/>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 11.5px; font-family: 'NanumGothic'; text-anchor: start; fill: #657184" x="905.359091" y="177.147" transform="rotate(-0 905.359091 177.147)">교정 대상에서 허용 정답과 일치한 비율</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(917.121216 323.398331)">62.96%</text>
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(922.720044 337.148331)">17/27</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(980.07956 323.398331)">62.96%</text>
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(985.678388 337.148331)">17/27</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(1043.037904 302.80511)">70.37%</text>
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(1048.636732 316.55511)">19/27</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(1105.996248 292.5085)">74.07%</text>
+    <text style="font-size: 11px; font-family: 'NanumGothic'; fill: #252b36" transform="translate(1111.595076 306.2585)">20/27</text>
+   </g>
+   <g id="text_50">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'NanumGothic'; fill: #535bcb" transform="translate(1168.954592 302.80511)">70.37%</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'NanumGothic'; fill: #535bcb" transform="translate(1174.55342 316.55511)">19/27</text>
+   </g>
+   <g id="text_51">
+    <text style="font-weight: 700; font-size: 19px; font-family: 'NanumGothic'; text-anchor: start; fill: #252b36" x="905.359091" y="156.83" transform="rotate(-0 905.359091 156.83)">허용 교정문 일치율 ↑</text>
+   </g>
+  </g>
+  <g id="line2d_46">
+   <path d="M 71.28 116.64
+L 1224.72 116.64
+" style="fill: none; stroke: #dde1eb; stroke-linecap: square"/>
+  </g>
+  <g id="line2d_47">
+   <path d="M 45.36 700.569
+L 1250.64 700.569
+" style="fill: none; stroke: #535bcb; stroke-width: 2; stroke-linecap: square"/>
+  </g>
+  <g id="text_52">
+   <text style="font-weight: 700; font-size: 27px; font-family: 'NanumGothic'; text-anchor: start; fill: #252b36" x="71.28" y="58.32" transform="rotate(-0 71.28 58.32)">판단모델 성능과 해석 | 최종 선택 모델 v0.2-D</text>
+  </g>
+  <g id="text_53">
+   <text style="font-size: 15px; font-family: 'NanumGothic'; text-anchor: start; fill: #657184" x="71.28" y="99.144" transform="rotate(-0 71.28 99.144)">동일한 반복 개발셋 72문항 비교 · 진한 파란색: Qwen3-4B-Instruct-2507 + judgment-v0.2-D LoRA</text>
+  </g>
+  <g id="text_54">
+   <text style="font-weight: 700; font-size: 16px; font-family: 'NanumGothic'; text-anchor: start; fill: #535bcb" x="84.24" y="586.845" transform="rotate(-0 84.24 586.845)">선택 이유</text>
+  </g>
+  <g id="text_55">
+   <text style="font-size: 15px; font-family: 'NanumGothic'; text-anchor: start; fill: #252b36" x="207.36" y="586.845" transform="rotate(-0 207.36 586.845)">D는 C 대비 판단 정답 +4건, 과교정 -2건. 허용 교정문은 -1건으로 안전성과 교정 품질의 절충이 남음.</text>
+  </g>
+  <g id="text_56">
+   <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: start; fill: #657184" x="84.24" y="626.94" transform="rotate(-0 84.24 626.94)">해석: 개발에 반복 사용한 데이터이므로 일반화 정확도가 아님. 베이스의 원시 언어 지표와 C/D 개발 지표를 표시했으며, 초기 엄격 계약 점수와 구분.</text>
+  </g>
+  <g id="text_57">
+   <text style="font-size: 11px; font-family: 'NanumGothic'; text-anchor: start; fill: #657184" x="84.24" y="652.455" transform="rotate(-0 84.24 652.455)">최종 선택은 제한적 staging/shadow 기준 모델의 유지이며 운영 승인 아님. 과교정 패널만 0~25%, 나머지 패널은 0~100% 눈금.</text>
+  </g>
+  <g id="text_58">
+   <text style="font-size: 10px; font-family: 'NanumGothic'; text-anchor: start; fill: #657184" x="71.28" y="685.26" transform="rotate(-0 71.28 685.26)">출처: BASE_JAPANESE_JUDGMENT_MODEL_REPORT.pdf  p.3, p.5  |  14B는 이 보고서의 60/72를 사용; 중간발표의 68/72와 상이</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe104ea1a96">
+   <rect x="84.24" y="196.83" width="325.840909" height="328.05"/>
+  </clipPath>
+  <clipPath id="p27ef83449e">
+   <rect x="494.799545" y="196.83" width="325.840909" height="328.05"/>
+  </clipPath>
+  <clipPath id="pe84e7cd413">
+   <rect x="905.359091" y="196.83" width="325.840909" height="328.05"/>
+  </clipPath>
+ </defs>
+</svg>
